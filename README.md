@@ -43,8 +43,8 @@ Frame rates on the field in an exhibition, with **Crowd control** on (below), fr
 
 | Device | GPU driver | Docked (1080p) | Handheld (720p) | Notes |
 |---|---|---|---|---|
-| AYN Thor (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | about 53 fps | about 59 fps (short run) | Steady over long sessions; does not throttle |
-| Sony Xperia 1 V (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | 60 at the start, about 43 after 15 minutes (51.6 on average over 19 minutes) | 54 at the start, about 44 after 30 minutes (48.3 on average over a 39-minute game) | Throttles as it heats up, in both modes |
+| AYN Thor (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | about 53 fps; 50 at the start and about 46 later in a whole game (46.4 on average over 32 minutes) | about 59 fps (short run) | The CPU clocks stay at their tops (no throttling) |
+| Sony Xperia 1 V (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | 60 at the start, about 43 after 15 minutes (51.6 on average over 19 minutes) | 54 at the start, about 44 after 30 minutes (48.3 on average over a 39-minute game); in two later games of 51 and 55 minutes, 49 at the start and 35–39 at the end (40–42 on average) | Throttles as it heats up, in both modes |
 | Retroid Pocket Duo (Adreno 722) | Turnip Gen8 V39 | not measured on V39 (about 34 fps on T30) | about 41 fps (first run, shaders compiling; 49 without the glitch fixes) | Clean with V39 and the settings the app sets for it (since 0.2.144). On Mr. Purple T30 (about 45 fps) streamed portraits showed blocks of noise. Its CPU is the limit, not the GPU |
 
 Versions 0.2.N are [test builds](#test-builds); every fix named here is in the official app too.
