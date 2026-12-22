@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       games:
-        description: 'Title IDs, comma-separated (dm/games/<title ID>)'
+        description: 'Title IDs, comma-separated (games/<title ID>)'
         required: true
         default: '0100AA7024094000'
       app_id:
@@ -23,7 +23,7 @@ on:
         default: 'Sunflower Seeds test'
   push:
     branches: [mlb-the-show-26]
-    paths: ['.github/workflows/test-apk.yml', 'dm/games/0100AA7024094000/**', 'android/**', 'dm/host/**', 'dm/gfx/**']
+    paths: ['.github/workflows/test-apk.yml', 'games/0100AA7024094000/**', 'app/**', 'engine/**', 'packer/**', 'crates/**']
 
 permissions:
   contents: write   # the release
@@ -57,6 +57,8 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null
+      - name: Rust for the APK's pack library (crates/rust-toolchain.toml: its version and the phones' target)
+        run: cd crates && rustup toolchain install
       - name: The signing key
         env:
           KEY: ${{ secrets.SIGN_KEYSTORE_B64 }}
@@ -70,8 +72,8 @@ jobs:
           LABEL: ${{ inputs.label || 'Sunflower Seeds test' }}
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"
-          echo "sdk.dir=$ANDROID_HOME" > android/app/local.properties
-          cd android/app
+          echo "sdk.dir=$ANDROID_HOME" > app/local.properties
+          cd app
           ./gradlew --no-daemon apk -PnxApp=peanuts "-PnxAppId=$APP_ID" "-PnxLabel=$LABEL" "-PnxGames=$GAMES" -PnxPackEngine=fake \
             "-PnxVersion=$VERSION" "-PnxVersionCode=$((100 + ${{ github.run_number }}))" \
             "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/sign.keystore" -Pandroid.injected.signing.store.password=android \
@@ -82,7 +84,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sunflower-seeds-test-apk
-          path: android/app/out/sunflower-seeds-test-*.apk
+          path: app/out/sunflower-seeds-test-*.apk
           if-no-files-found: error
       - name: Release (what the app's updater offers)
         env:
@@ -90,5 +92,5 @@ jobs:
         run: |
           sh .github/scripts/release-notes.sh v "$GITHUB_SHA" > "$RUNNER_TEMP/notes.md"   # the update page's "What's new"
           cat "$RUNNER_TEMP/notes.md"
-          gh release create "v$VERSION" "android/app/out/sunflower-seeds-test-$VERSION.apk" -R "$GITHUB_REPOSITORY" \
+          gh release create "v$VERSION" "app/out/sunflower-seeds-test-$VERSION.apk" -R "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "Sunflower Seeds test $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

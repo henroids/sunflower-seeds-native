@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PEANUTS(sunflower): the Sunflower Seeds apps (-PnxAppId=sunflower…, build.gradle): the "Scoreboard" look (dev.peanuts.ui.Scoreboard), dark in both modes.
+         Near-black board, square cells with olive lines, pale green text, mint for the main button and the selection, the lavender beside it. The app's themes
+         (dev.peanuts.ui.Themes) read their colours from a PeanutsColors style: this overlay replaces Black's, and Themes.current gives Black on this look -->
+    <style name="PeanutsColors.Black" parent="">
+        <item name="pnBg">#FF060805</item>
+        <item name="pnCard">#FF0B0F09</item>
+        <item name="pnCardStroke">#FF2E3524</item>
+        <item name="pnTint">#FF141A10</item>          <!-- tonal buttons, icon tiles, chips -->
+        <item name="pnPrimary">#FFBFF2CC</item>       <!-- primary buttons: the mint -->
+        <item name="pnPrimaryDeep">#FFA9E5B9</item>
+        <item name="pnOnPrimary">#FF060805</item>
+        <item name="pnText">#FFE6EEC6</item>
+        <item name="pnText2">#FF8A937A</item>
+        <item name="pnAccent">#FFBFF2CC</item>        <!-- check boxes, switches, dialog buttons -->
+        <item name="pnLeaf">#FFD9D4F5</item>          <!-- the lavender -->
+        <item name="pnOnLeaf">#FF060805</item>
+        <item name="pnDanger">#FFFF9670</item>
+        <item name="pnDangerTint">#FF3D2016</item>
+        <item name="pnWarnTint">#FF262A14</item>
+    </style>
+    <color name="sb_icon_background">#FF151A1D</color>   <!-- the icon's board -->
+</resources>
