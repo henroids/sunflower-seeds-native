@@ -1909,6 +1909,7 @@ static void img_dead_sweep_locked(uint64_t cur_frame) {
     if (atomic_fetch_add(&nlog, 1) < 64)
         VLOG("dead GPU-written images: %d superseded (%.1f MiB), %d orphaned (%.1f MiB)%s; %d live, %.0f MiB of images (DM_VK_IMG_DEAD=%d)",
              n2, b2 / 1048576.0, n1, b1 / 1048576.0, on ? ", evicted" : ", kept", g_nlive, after / 1048576.0, on);
+}
 // PEANUTS(sunflower): for ReadTexels (vka_tex_sync.c gpb_read_texels): the newest GPU-written image over t's storage, while the storage itself is all zero: one of t's
 // shape (same_shape), else (*twin = 1) one of its texel (or block) size and extent in texels (or blocks) and target. Taken with a reference and a hold (vka_tex_drop)
 vka_img *vka_tex_gpu_over(const tex_t *t, const vka_img *except, int *twin) {
@@ -1945,7 +1946,7 @@ static vka_img *take_src(const vka_img *im) {
             && o->depth == im->depth && o->samples == 1 && !o->par && (c || o->f.vk != im->f.vk || o->d.target != im->d.target) && (!best || o->wgen > best->wgen)) best = o;
     return best;
 }
-static vka_img *take_img_of(int id) { smap_ent *e = id > 0 && id < g_ntreg && g_treg[id].t.serial ? map_get(g_treg[id].t.serial) : NULL; return e ? e->im : NULL; }
+static vka_img *take_img_of(int id) { const treg_ent *r = id > 0 ? treg_lookup(id) : NULL; smap_ent *e = r && r->t.serial ? map_get(r->t.serial) : NULL; return e ? e->im : NULL; }
 int vka_tex_id_take_pending(int id) {
     pthread_mutex_lock(&g_tmu);
     vka_img *im = take_img_of(id); int r = im && take_src(im);
@@ -1973,7 +1974,6 @@ void vka_tex_id_take(int id, VkCommandBuffer cb) {
     if (n) vka_img_written(im);   // (its wgen past the source's: taken again only after the next write through it)
 }
 // PEANUTS end
-}
 
 static void img_written_core(vka_img *im, int color_level, int bc_mode, const bc_rect *rc, const char *file, int line) {   // bc_mode 0=full, 1=rect, 2=deferred
     if (!im) return;
