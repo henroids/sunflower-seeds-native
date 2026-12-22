@@ -46,7 +46,7 @@ final class LogUpload {
         key.setHint(on(a) ? "Key saved (paste a new one to replace it)" : "github_pat_…");
         int p = Math.round(20 * a.getResources().getDisplayMetrics().density);
         android.widget.FrameLayout box = new android.widget.FrameLayout(a); box.setPadding(p, 0, p, 0); box.addView(key);
-        PadFocus.Builder b = new PadFocus.Builder(a);
+        dev.peanuts.ui.Sheet b = new dev.peanuts.ui.Sheet(a);
         b.setTitle("Send logs to GitHub").setView(box)
          .setMessage("Each finished session's log goes to the private repository " + REPO + " by itself. Paste a fine-grained key that can write that repository only.")
          .setPositiveButton("Save", (d, w) -> {
