@@ -130,6 +130,11 @@ class Compiles(unittest.TestCase):
     def test_android_classes(self):
         srcs = [TAB, LIST, INGAME / 'Look.java', PEA / 'Bridge.java', STATE, PEA / 'local/RoomCode.java', PEA / 'local/LanAddress.java', PEA / 'local/LocalGame.java']
         with tempfile.TemporaryDirectory() as d:
+            # PEANUTS(sunflower): Look's colours follow the scoreboard look (ui/Scoreboard.ON), read from the build's generated BuildConfig: a stand-in for it
+            gen = Path(d) / 'gen/dev/peanuts/app'
+            gen.mkdir(parents=True)
+            (gen / 'BuildConfig.java').write_text('package dev.peanuts.app;\npublic final class BuildConfig { public static final String APPLICATION_ID = "dev.nxnative.android.sunflowertest"; }\n', encoding='utf-8')
+            srcs.append(gen / 'BuildConfig.java')
             c = subprocess.run(['javac', '-encoding', 'UTF-8', '-Xlint:all', '-Werror', '-implicit:none', '-sourcepath', str(APP / 'main/java'), '-cp', str(jar()), '-d', d] + [str(s) for s in srcs], capture_output=True, text=True)
             self.assertEqual(c.returncode, 0, c.stderr)
 

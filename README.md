@@ -39,13 +39,13 @@ draws into memory through one texture and reads it through another.
 ### Tested devices
 
 Frame rates on the field in an exhibition, with **Crowd control** on (below), from the logs of the app's builds of
-2026-11-25 (official 1.0.34 and the matching test builds); the Retroid Pocket Duo's from a whole game on 0.2.182
-(2026-12-23, after the move to the newer Peanuts Native base).
+2026-11-25 (official 1.0.34 and the matching test builds), with the first games on the newer Peanuts Native base
+(2026-12-23 and 24: the Duo on 0.2.182, the Thor on 0.2.190, the Xperia on 0.2.196).
 
 | Device | GPU driver | Docked (1080p) | Handheld (720p) | Notes |
 |---|---|---|---|---|
-| AYN Thor (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | about 53 fps; 50 at the start and about 46 later in a whole game (46.4 on average over 32 minutes) | about 59 fps (short run) | The CPU clocks stay at their tops (no throttling) |
-| Sony Xperia 1 V (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | 60 at the start, about 43 after 15 minutes (51.6 on average over 19 minutes) | 54 at the start, about 44 after 30 minutes (48.3 on average over a 39-minute game) | Throttles as it heats up, in both modes |
+| AYN Thor (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | about 52 fps over an 11-minute game on the newer base (slowest tenth of the time 45; 45 over 29 minutes on the old one), and it stays cool | about 59 fps (short run) | The CPU clocks stay at their tops (no throttling) |
+| Sony Xperia 1 V (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | 60 at the start, about 43 after 15 minutes (51.6 on average over 19 minutes) | 54 at the start, about 44 after 30 minutes (48.3 on average over a 39-minute game); about 51 over a short game on the newer base, as before | Throttles as it heats up, in both modes |
 | Retroid Pocket Duo (Adreno 722) | Turnip Gen8 V39 | not measured on V39 (about 34 fps on T30) | about 47 fps over a 15-minute game (slowest tenth of the time 41 fps), and it stays cool | Clean with V39 and the settings the app sets for it (since 0.2.144). On Mr. Purple T30 (about 45 fps) streamed portraits showed blocks of noise. Its GPU is the limit (about 17 ms a frame) |
 
 Versions 0.2.N are [test builds](#test-builds); every fix named here is in the official app too.
@@ -90,6 +90,8 @@ of noise over the portraits the game makes as it plays; T23 and T26 do not start
   the new base kept the screen at 120 Hz while playing, and split each frame's GPU work into more submissions (its new
   way of timing the game's GPU timestamps). Both put back as before (0.2.180: 60 Hz while playing; 0.2.182: the game's
   timestamps one per submission): 47.0 fps over a 15-minute game, the best run on the Duo, with the device cool all game.
+  On the newer base with both, the Thor runs about 7 fps faster than before (52 against 45 at the plate) and the Xperia as
+  before; none of the three got warm in a game.
 - **The limit now** is the game's own main thread on the CPU on the Thor (about 16 ms a frame), the GPU on the Duo
   (about 17 ms a frame against 9 ms of recording). Heat is the Xperia's limit.
 - **Still open:** the sound can stay off after a phone call comes in during a game.
@@ -112,6 +114,12 @@ Home's scoreboard row is five buttons (on a phone held upright it scrolls sidewa
   each app to balance them). A device with one screen shows N/A.
 
 Changes to Crowd control and Mode apply from the next start of the game; 2nd screen at once.
+
+## Supported games
+
+MLB The Show 26 (`0100AA7024094000`), update 1.0.19, and nothing else: the apps show only the games whose profile this
+fork carries. Peanuts Native's list of the games it runs is kept in
+[peanuts-docs/players/supported-games.md](peanuts-docs/players/supported-games.md).
 
 ## What you need
 
@@ -210,6 +218,12 @@ In the app, **Settings** › **Library** › **Rescan**. MLB The Show 26 appears
 After an app update that changes the shader chain, the release notes say so: run step 4 again with the same `.nup`
 (no need to repeat step 3).
 
+### Saves
+
+The game saves in the app's saves folder, one folder per game. Beside each save the app keeps
+working files that a sync app should leave out: `*.lock`, `*.work`, `*.new`, `*.re`, `*.restore`, `*.restore-set`,
+`*.old`, `*.pend1`, `*.pend2` and `.*.copying` (in Syncthing, the folder's Ignore Patterns).
+
 ## Test builds
 
 The branch `mlb-the-show-26` builds a separate test app (`v0.2.N`) on every push, from the
@@ -254,7 +268,8 @@ If you use code from here, treat it as you would any untested contribution: read
 ## Credits and license
 
 - [Peanuts Native](https://github.com/igawa6/peanuts-native) by igawa6 and its contributors: the app, the library, the
-  importer and the PC builder this fork uses (builder by intermission88).
+  importer and the PC builder this fork uses (builder by intermission88). Its contributors are named in
+  [CONTRIBUTORS.md](peanuts-docs/project/CONTRIBUTORS.md), what each brought in [CONTRIBUTORS.md, Features](peanuts-docs/project/CONTRIBUTORS.md#features).
 - [Banana Native](https://git.eden-emu.dev/moceure/BananaNative) by moceure: running Switch games natively on Android.
 - [nxnative](https://github.com/seedds/nxnative) by seedds (MIT): the base of it all.
 - [nx2android](https://github.com/shirai91/nx2android) (MIT): fixes adapted upstream.

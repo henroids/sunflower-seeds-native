@@ -52,6 +52,22 @@ def contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
+
+def plain(src):
+    """PEANUTS(sunflower): the source without the scoreboard look's square corners (dev.peanuts.ui.Scoreboard.radius(x) read as x): the Sunflower Seeds apps
+    wrap every corner radius in it, 0 on their look and x elsewhere, so the shapes these checks read stay Peanuts' own"""
+    for w in ('dev.peanuts.ui.Scoreboard.radius(', 'Scoreboard.radius('):
+        while True:
+            i = src.find(w)
+            if i < 0:
+                break
+            j, depth = i + len(w), 1
+            while depth:
+                depth += {'(': 1, ')': -1}.get(src[j], 0)
+                j += 1
+            src = src[:i] + src[i + len(w):j - 1] + src[j:]
+    return src
+
 class ThemeColours(unittest.TestCase):
     def test_every_bn_colour_is_a_theme_colour_list_day_and_night(self):
         names = upstream().keys()
@@ -250,7 +266,9 @@ class GameArtAndPictures(unittest.TestCase):
         self.assertIn('m.icon != null && !dev.peanuts.ui.GamePictures.ownCover(a, id)', hook[0])
         self.assertTrue(hook[0].rstrip().endswith('// a cover the player chose stays (dev.peanuts.ui.GamePictures)'))
         page = (self.UI / 'GamePage.java').read_text(encoding='utf-8')
-        self.assertIn('icon != null && !chosen && cover.getDrawable() == null', page)
+        # PEANUTS(sunflower): the cover goes through icon(), which keeps a cover already there unless it is the app's seed
+        self.assertIn('if (icon != null && !chosen) icon(cover, icon);', page)
+        self.assertIn('if (cover.getDrawable() != null && cover.getTag() != SEED) return;', page)
 
 
 
@@ -320,7 +338,7 @@ class StartFrame(unittest.TestCase):
     COVER = 'ThemeParts.radius(c, ThemeParts.Part.COVER, '
 
     def src(self, name):
-        return (self.UI / name).read_text(encoding='utf-8')
+        return plain((self.UI / name).read_text(encoding='utf-8'))
 
     def keys(self):
         """Themes' constants, name to key"""

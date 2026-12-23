@@ -30,6 +30,7 @@ typedef struct { int gpu_owned; } vka_img;
 static vka_img g_img; static int g_have_img, g_gpu_calls; static NVNcopyRegion g_gpu_r;
 static int vka_ok(void) { return 1; }
 static vka_img *vka_tex_acquire(uint64_t serial) { (void)serial; return g_have_img ? &g_img : NULL; }
+static vka_img *vka_tex_gpu_over(const tex_t *t, const vka_img *except, int *twin) { (void)t; (void)except; *twin = 0; return NULL; }   // PEANUTS(sunflower): no GPU-written image over the storage here
 static void vka_tex_drop(vka_img *im) { (void)im; }
 static int pool_sparse(void *pool) { (void)pool; return 0; }
 static void nvn_sparse_copy(void *pool, uint8_t *out, uint64_t a, uint64_t n) { (void)pool; (void)out; (void)a; (void)n; }
