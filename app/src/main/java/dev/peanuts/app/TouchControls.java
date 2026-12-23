@@ -186,6 +186,9 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
         keepOldSize();
         readPrefs();
         rule.wake(android.os.SystemClock.uptimeMillis());
+        // PEANUTS(sunflower): on a handheld with its own controller (the AYN Thor, the Retroid Pocket Duo), Auto starts hidden, as after the controller's first input;
+        // a touch on the game's screen still brings them back
+        if (host && builtInPad()) rule.padInput();
         shown = !host || prefs().getBoolean("shown", true);   // the preview shows the controls even when they were hidden in a game
         line.setStyle(Paint.Style.STROKE);
         text.setTextAlign(Paint.Align.CENTER);
@@ -267,6 +270,12 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
     private void note(String line) { if (host) Native.note(line); }
 
     private boolean touchPlays;
+    /** PEANUTS(sunflower): a handheld whose own controller is always there (AYN Thor, Retroid Pocket Duo) */
+    static boolean builtInPad() {
+        String d = ((android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER) + " " + (android.os.Build.MODEL == null ? "" : android.os.Build.MODEL)).toLowerCase(java.util.Locale.ROOT);
+        return d.contains("thor") || d.contains("retroid pocket duo");
+    }
+
     /** The controls can be drawn in this game (the host took their layout) */
     boolean available() { return available; }
     /** The Players window gave the controls player 1 beside controllers (CtrlScreen): while it holds they stay shown in Auto, a controller's input does not hide them */
