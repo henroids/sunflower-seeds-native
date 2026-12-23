@@ -43,7 +43,7 @@ import dev.peanuts.touch.TimedButtons;
  * drives, a control (its buttons and sticks go to the game as the handheld controller, dm_input_set) or the game's touchscreen, so a touch on a control never reaches the
  * touchscreen. The view reads back what each control holds to draw it and to give a haptic tick on each press.
  * The small button at the top centre (faint, its touch area larger than its drawing) shows or hides the controls; holding it opens the in-game panel. Settings ›
- * On-screen controller › Show / hide button turns it off: the controls then always show (in Auto, until a controller is used).
+ * On-screen controller › Show / hide button turns it off: the controls then always show (in Auto, once a touch brings them, until a controller is used).
  * Show (Settings › On-screen controller, the in-game panel; for every game): Auto (the default) draws nothing from the first input of a real controller (AutoHide),
  * not even the show / hide button or the panel's handle (Back or the gamepad's Home button opens the panel), and everything comes back when the last controller
  * disconnects; On keeps them with a controller too; Off never draws them, and every touch is the game's touchscreen. Hide after no touch (Settings) hides them in
@@ -186,9 +186,7 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
         keepOldSize();
         readPrefs();
         rule.wake(android.os.SystemClock.uptimeMillis());
-        // PEANUTS(sunflower): on a handheld with its own controller (the AYN Thor, the Retroid Pocket Duo), Auto starts hidden, as after the controller's first input;
-        // a touch on the game's screen still brings them back
-        if (host && builtInPad()) rule.padInput();
+        if (host) rule.hideUntilTouch();   // PEANUTS(sunflower): Auto starts hidden on every device; a touch on the game's screen brings them back
         shown = !host || prefs().getBoolean("shown", true);   // the preview shows the controls even when they were hidden in a game
         line.setStyle(Paint.Style.STROKE);
         text.setTextAlign(Paint.Align.CENTER);
@@ -270,12 +268,6 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
     private void note(String line) { if (host) Native.note(line); }
 
     private boolean touchPlays;
-    /** PEANUTS(sunflower): a handheld whose own controller is always there (AYN Thor, Retroid Pocket Duo) */
-    static boolean builtInPad() {
-        String d = ((android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER) + " " + (android.os.Build.MODEL == null ? "" : android.os.Build.MODEL)).toLowerCase(java.util.Locale.ROOT);
-        return d.contains("thor") || d.contains("retroid pocket duo");
-    }
-
     /** The controls can be drawn in this game (the host took their layout) */
     boolean available() { return available; }
     /** The Players window gave the controls player 1 beside controllers (CtrlScreen): while it holds they stay shown in Auto, a controller's input does not hide them */
@@ -305,7 +297,7 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
 
     static final int MODE_AUTO = 0, MODE_ON = 1, MODE_OFF = 2;
     static final String[] MODE_NAMES = {"Auto", "On", "Off"};
-    /** Show: Auto (hidden once a controller is used, until it disconnects), On or Off; a game's own when it has one (titleId null: every game's) */
+    /** Show: Auto (hidden at the start and once a controller is used, until a touch or the controller disconnects), On or Off; a game's own when it has one (titleId null: every game's) */
     static int mode(Context c, String titleId) {
         SharedPreferences p = Prefs.open(c, "touch_controls");
         int m = p.getInt(ControllerSettings.own(p.getAll().keySet(), "mode", titleId), MODE_AUTO);

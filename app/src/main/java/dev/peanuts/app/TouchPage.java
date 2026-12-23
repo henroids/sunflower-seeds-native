@@ -290,7 +290,7 @@ public final class TouchPage extends Activity {
 
     /** Show's value: what each choice does */
     private static String modeLabel(int m) {
-        return m == TouchControls.MODE_AUTO ? "Auto: hides when you use a controller, back when it disconnects"
+        return m == TouchControls.MODE_AUTO ? "Auto: hidden until you touch the screen, and when you use a controller"
                 : m == TouchControls.MODE_ON ? "On: also while you use a controller" : "Off: never shown";
     }
 
