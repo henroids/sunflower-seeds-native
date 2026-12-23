@@ -101,7 +101,6 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         super.onCreate(saved);
         activeInstance = this;
         dev.peanuts.ui.Scoreboard.init(this);   // PEANUTS(sunflower): the scoreboard fonts in the game's process too (the in-game menu, the dialogs over the game)
-        dev.peanuts.display.RunningDisplayMode.lowestEven = dev.peanuts.ui.Scoreboard.ON;   // PEANUTS(sunflower): 60 Hz while playing a 60 fps game, as the old base
         dev.peanuts.ui.GameControls.host(controlsHost = peanutsControls());   // the stats page's console mode and frame rate cap pop-ups
         peanutsCtl = dev.peanuts.ctl.GameLink.register(this);   // the same controls for the adb control's game command, from the launcher's process
         fitOrientation();
@@ -1244,6 +1243,9 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             }
             if (testSave != null) Native.note("[nxlaunch] test app: DM_SAVE from env-" + id + ".txt: " + testSave);
             Native.note("frame generation: " + (Lsfg.on(this, id) ? "on, " + Lsfg.backendOf(this, id) : "off") + "; " + Lsfg.note);
+            // PEANUTS(sunflower): 60 Hz while playing a 60 fps game, as the old base; not with frame generation on, which needs the faster mode for its frames (at 60 Hz
+            // ZeroFG had no refresh left and generated nothing, RP Duo 0.2.184)
+            dev.peanuts.display.RunningDisplayMode.lowestEven = dev.peanuts.ui.Scoreboard.ON && !Lsfg.on(this, id);
             Native.note(gpuNote + " (picked in the launcher; a DM_VK_DRIVER line in env.txt wins, the host's [vk] driver line says which ran)");
             Native.note(Recommend.logLine(Prefs.recStates(this, id)));   // each recommended setting with its value and source (yours / recommended / default); env.txt lines come later and win
             if (resNote != null) Native.note(resNote);

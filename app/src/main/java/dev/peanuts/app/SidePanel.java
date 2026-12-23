@@ -815,7 +815,7 @@ final class SidePanel extends FrameLayout {
         TouchControls t = rows.touch();
         t.refreshPrefs();   // the rows show what the page may have changed since the game started
         k.section("On-screen controls");
-        k.choice(ID_TOUCH, "touch-controls", "Show", "Auto hides them while a controller is in use.", TouchControls.MODE_NAMES, t.mode(), i -> { boolean off = t.mode() == TouchControls.MODE_OFF; t.pickMode(i); if (off != (i == TouchControls.MODE_OFF)) restyle(ID_TOUCH); });
+        k.choice(ID_TOUCH, "touch-controls", "Show", "Auto keeps them hidden until you touch the screen, and while a controller is in use.", TouchControls.MODE_NAMES, t.mode(), i -> { boolean off = t.mode() == TouchControls.MODE_OFF; t.pickMode(i); if (off != (i == TouchControls.MODE_OFF)) restyle(ID_TOUCH); });
         if (t.mode() != TouchControls.MODE_OFF) {
             k.slider(0, "contrast", "Opacity", "How strongly the buttons cover the game.", 90, t.opacityPct() - 10, i -> i + 10 + " %", i -> t.opacityPct(i + 10));
             int lo = dev.peanuts.touch.ControllerSettings.SIZE_LO;
