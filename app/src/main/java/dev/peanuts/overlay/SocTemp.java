@@ -59,9 +59,9 @@ public final class SocTemp {
             try {
                 List<File> z = zones;
                 if (z == null) z = SocZones.discover(new File("/sys/class/thermal"));
-                int now = SocZones.average(z);
-                if (now == SocZones.NONE) eased = Float.NaN;
-                else eased = Float.isNaN(eased) ? now : eased * 0.5f + now * 0.5f;
+                int avg = SocZones.average(z);
+                if (avg == SocZones.NONE) eased = Float.NaN;
+                else eased = Float.isNaN(eased) ? avg : eased * 0.5f + avg * 0.5f;
                 last = Float.isNaN(eased) ? SocZones.NONE : Math.round(eased);
                 zones = z;
             } finally { busy = false; }
