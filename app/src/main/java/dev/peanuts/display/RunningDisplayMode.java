@@ -55,6 +55,14 @@ public final class RunningDisplayMode {
         // A refusal need not last (a slow switch, battery saver, a thermal limit): a new rate starts from the fastest even mode again, and a ceiling is dropped after
         // RETRY updates, then after twice as long each time, so a display that keeps refusing is not asked every 30 s. The retry asks the fastest even mode whatever
         // the step-down left: neither the slower mode it asked nor an even rate the panel runs keeps it (evenMode would keep both)
+        // PEANUTS(sunflower): the Sunflower Seeds apps ask the slowest mode the game's rate falls on evenly (60 Hz for a 60 fps game on a 60/120 Hz panel), as the old
+        // base did: a faster even mode shows the same frames and only warms the device (the Retroid Pocket Duo stayed on 120 Hz and ran about 2 fps slower)
+        if (dev.peanuts.ui.Scoreboard.ON && rate > 0 && frameGenerationEnabled == 0) {
+            int low = 0; float lowHz = Float.MAX_VALUE;
+            for (RunningDisplayPolicy.Mode m : modes)
+                if (m.width == current.getPhysicalWidth() && m.height == current.getPhysicalHeight() && RunningDisplayPolicy.evenFor(m.hz, rate) && m.hz < lowHz) { lowHz = m.hz; low = m.id; }
+            if (low != 0) { this.rate = rate; return low; }
+        }
         boolean retry = false;
         if (rate != this.rate) { this.rate = rate; ceiling = 0; waited = 0; sinceCeiling = 0; retryAfter = RETRY; }
         else if (ceiling > 0 && ++sinceCeiling >= retryAfter) { ceiling = 0; sinceCeiling = 0; retryAfter = Math.min(retryAfter * 2, RETRY_MAX); retry = true; }
