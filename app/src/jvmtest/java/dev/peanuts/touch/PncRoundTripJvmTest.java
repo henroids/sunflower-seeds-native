@@ -122,7 +122,7 @@ public final class PncRoundTripJvmTest {
             game.put("name", "Mario Kart 8 Deluxe");
             game.put("layout", newerLayout(0.6f));
             game.put("settings", new LinkedHashMap<>(Map.of("opacity", 0.9, "grid", true)));   // grid is not a game's own here: kept
-            Map<String, Object> racing = newerLayout(0.7f), menus = newerLayout(0.5f);   // the game's other named layouts, with a newer Peanuts' fields in them too
+            Map<String, Object> racing = newerLayout(0.7f), menus = newerLayout(0.5f);   // the game's other named layouts, with a newer Sunflower Seeds' fields in them too
             racing.put("name", "Racing"); menus.put("name", "Menus");
             game.put("presets", List.of(racing, menus));
             game.put("folders", List.of("Cups"));   // a newer Peanuts' field of a game: kept
@@ -189,7 +189,7 @@ public final class PncRoundTripJvmTest {
             Map<String, Object> newer = new LinkedHashMap<>(root);
             newer.put("version", 3);
             try { read("V3.pnc", zip(Pnc.ENTRY, Json.write(newer))); throw new AssertionError("version 3 read"); }
-            catch (IllegalArgumentException e) { check(e.getMessage().contains("newer version of Peanuts"), "a newer version: refused in the player's words"); }
+            catch (IllegalArgumentException e) { check(e.getMessage().contains("newer version of Sunflower Seeds"), "a newer version: refused in the player's words"); }
         } finally {
             deleteTree(tmp);
         }

@@ -11,6 +11,9 @@ import android.view.WindowManager;
  * TV or monitor 60 Hz when it runs 30 or 50 Hz (tv).
  */
 public final class RunningDisplayMode {
+    /** PEANUTS(sunflower): the slowest mode the game's rate falls on evenly (even): set by GameActivity for the Sunflower Seeds apps (Scoreboard.ON) */
+    public static boolean lowestEven;
+
     public void update(Activity activity, String status, int frameGenerationEnabled) {
         update(activity, status, frameGenerationEnabled, 0, 0);
     }
@@ -57,7 +60,7 @@ public final class RunningDisplayMode {
         // the step-down left: neither the slower mode it asked nor an even rate the panel runs keeps it (evenMode would keep both)
         // PEANUTS(sunflower): the Sunflower Seeds apps ask the slowest mode the game's rate falls on evenly (60 Hz for a 60 fps game on a 60/120 Hz panel), as the old
         // base did: a faster even mode shows the same frames and only warms the device (the Retroid Pocket Duo stayed on 120 Hz and ran about 2 fps slower)
-        if (dev.peanuts.ui.Scoreboard.ON && rate > 0 && frameGenerationEnabled == 0) {
+        if (lowestEven && rate > 0 && frameGenerationEnabled == 0) {
             int low = 0; float lowHz = Float.MAX_VALUE;
             for (RunningDisplayPolicy.Mode m : modes)
                 if (m.width == current.getPhysicalWidth() && m.height == current.getPhysicalHeight() && RunningDisplayPolicy.evenFor(m.hz, rate) && m.hz < lowHz) { lowHz = m.hz; low = m.id; }

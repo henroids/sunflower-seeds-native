@@ -178,7 +178,7 @@ class Library(unittest.TestCase):
         self.assertIn('BuildPill(Context c, int markDp, int percent, boolean edged) {', pill)
         self.assertIn('edge = edged ? onBanana : 0;', pill)
         draw = pill[pill.index('@Override protected void onDraw(Canvas c) {'):]
-        self.assertLess(draw.index('c.restoreToCount(save);'), draw.index('c.drawRoundRect(r, h / 2f - sw, h / 2f - sw, stroke);'),
+        self.assertLess(draw.index('c.restoreToCount(save);'), draw.index('c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2f - sw), dev.peanuts.ui.Scoreboard.radius(h / 2f - sw), stroke);'),
                         'the edge is drawn after the clip, inside the pill')
 
     def test_icons(self):

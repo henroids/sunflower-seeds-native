@@ -101,6 +101,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         super.onCreate(saved);
         activeInstance = this;
         dev.peanuts.ui.Scoreboard.init(this);   // PEANUTS(sunflower): the scoreboard fonts in the game's process too (the in-game menu, the dialogs over the game)
+        dev.peanuts.display.RunningDisplayMode.lowestEven = dev.peanuts.ui.Scoreboard.ON;   // PEANUTS(sunflower): 60 Hz while playing a 60 fps game, as the old base
         dev.peanuts.ui.GameControls.host(controlsHost = peanutsControls());   // the stats page's console mode and frame rate cap pop-ups
         peanutsCtl = dev.peanuts.ctl.GameLink.register(this);   // the same controls for the adb control's game command, from the launcher's process
         fitOrientation();

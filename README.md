@@ -22,10 +22,10 @@ Sunflower Seeds Native runs the Switch version of MLB The Show 26 on an Android 
 Peanuts Native, the game's own ARM64 code is rewritten once to run directly on the phone's CPU, the system services it
 calls are answered by the app, and its graphics (NVN) are replayed on Vulkan with its shaders translated ahead of time.
 
-The fork adds the game's profile (`dm/games/0100AA7024094000`) and the host fixes the game needed. The main one, and the
+The fork adds the game's profile (`games/0100AA7024094000`) and the host fixes the game needed. The main one, and the
 reason for the project, was that players made in the game (create-a-player, Road to the Show) had black faces, black
 skin and hair without colour. How that was tracked down and fixed is written up in detail in
-**[docs/mlb-the-show-26-skin-and-hair.md](docs/mlb-the-show-26-skin-and-hair.md)**, for anyone porting a game that
+**[peanuts-docs/mlb-the-show-26-skin-and-hair.md](peanuts-docs/mlb-the-show-26-skin-and-hair.md)**, for anyone porting a game that
 draws into memory through one texture and reads it through another.
 
 ## Status
@@ -34,18 +34,19 @@ draws into memory through one texture and reads it through another.
 |---|---|
 | Game | MLB The Show 26, title ID `0100AA7024094000`, **update 1.0.19 (v1245184) only** |
 | Works | Boot, menus, exhibitions, Road to the Show (new and loaded careers), create-a-player with correct skin, faces, hair colour and beards (since 1.0.24) |
-| Known issues | Some hair styles look wrong in the player editor's close-up; phones slow down as they heat up; the sound can stay off after a phone call comes in during a game; once, real players' skin was black in one session and right in the next (not reproduced). The full list is in the [game's note](dm/games/0100AA7024094000/README.md#open) |
+| Known issues | A small grey spike sometimes sticks out of the catcher's knee pad (every version so far); some hair styles look wrong in the player editor's close-up; phones slow down as they heat up; the sound can stay off after a phone call comes in during a game; once, real players' skin was black in one session and right in the next (not reproduced). The full list is in the [game's note](games/0100AA7024094000/README.md#open) |
 
 ### Tested devices
 
 Frame rates on the field in an exhibition, with **Crowd control** on (below), from the logs of the app's builds of
-2026-11-25 (official 1.0.34 and the matching test builds).
+2026-11-25 (official 1.0.34 and the matching test builds); the Retroid Pocket Duo's from a whole game on 0.2.182
+(2026-12-23, after the move to the newer Peanuts Native base).
 
 | Device | GPU driver | Docked (1080p) | Handheld (720p) | Notes |
 |---|---|---|---|---|
 | AYN Thor (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | about 53 fps; 50 at the start and about 46 later in a whole game (46.4 on average over 32 minutes) | about 59 fps (short run) | The CPU clocks stay at their tops (no throttling) |
 | Sony Xperia 1 V (Snapdragon 8 Gen 2) | Turnip Gen8 V39 | 60 at the start, about 43 after 15 minutes (51.6 on average over 19 minutes) | 54 at the start, about 44 after 30 minutes (48.3 on average over a 39-minute game) | Throttles as it heats up, in both modes |
-| Retroid Pocket Duo (Adreno 722) | Turnip Gen8 V39 | not measured on V39 (about 34 fps on T30) | about 41 fps (first run, shaders compiling; 49 without the glitch fixes) | Clean with V39 and the settings the app sets for it (since 0.2.144). On Mr. Purple T30 (about 45 fps) streamed portraits showed blocks of noise. Its CPU is the limit, not the GPU |
+| Retroid Pocket Duo (Adreno 722) | Turnip Gen8 V39 | not measured on V39 (about 34 fps on T30) | about 47 fps over a 15-minute game (slowest tenth of the time 41 fps), and it stays cool | Clean with V39 and the settings the app sets for it (since 0.2.144). On Mr. Purple T30 (about 45 fps) streamed portraits showed blocks of noise. Its GPU is the limit (about 17 ms a frame) |
 
 Versions 0.2.N are [test builds](#test-builds); every fix named here is in the official app too.
 
@@ -54,7 +55,7 @@ With the crowd drawn, the field runs at about 34 fps on the Thor, 20 on the Xper
 
 ### Recommended setup
 
-From the test runs of 2026-11-25 and 26 (every log is summed up in the [game's note](dm/games/0100AA7024094000/README.md#performance)):
+From the test runs of 2026-11-25 and 26 (every log is summed up in the [game's note](games/0100AA7024094000/README.md#performance)):
 
 | | AYN Thor | Sony Xperia 1 V | Retroid Pocket Duo |
 |---|---|---|---|
@@ -85,8 +86,12 @@ of noise over the portraits the game makes as it plays; T23 and T26 do not start
   full GPU barriers, no image compression (UBWC), full-precision shaders and no early depth (LRZ) on the Duo (none
   stopped the flicker); for the noise blocks on T30, holding video uploads, re-uploading unseen texture changes, copying
   GPU-made pictures through a buffer, one-lane subgroups, shuffles without workgroup memory and the shader cache off.
-- **The limit now** is the game's own main thread on the CPU (about 16 ms a frame on the Thor, more on the Duo), not the
-  GPU. Heat is the Xperia's limit.
+- **The newer Peanuts Native base (0.2.171, 2026-12-23).** At first about 5 fps slower on the Duo (36 against 40–47 fps):
+  the new base kept the screen at 120 Hz while playing, and split each frame's GPU work into more submissions (its new
+  way of timing the game's GPU timestamps). Both put back as before (0.2.180: 60 Hz while playing; 0.2.182: the game's
+  timestamps one per submission): 47.0 fps over a 15-minute game, the best run on the Duo, with the device cool all game.
+- **The limit now** is the game's own main thread on the CPU on the Thor (about 16 ms a frame), the GPU on the Duo
+  (about 17 ms a frame against 9 ms of recording). Heat is the Xperia's limit.
 - **Still open:** the sound can stay off after a phone call comes in during a game.
 
 ### Settings worth knowing
@@ -162,19 +167,19 @@ On Linux or WSL, from a clone of this repository:
 
 ```sh
 sudo apt install cmake gcc zlib1g-dev adb          # once (Debian/Ubuntu names)
-cmake -S dm/peanuts/import -B peanuts/.build/nximport -DCMAKE_BUILD_TYPE=Release
-cmake --build peanuts/.build/nximport --target nximport_cli
+cmake -S engine/peanuts/import -B .build/nximport -DCMAKE_BUILD_TYPE=Release
+cmake --build .build/nximport --target nximport_cli
 
 # check what is in your files: you should see "kind base" and "kind update  version 1245184"
-peanuts/.build/nximport/nximport_cli --keys ~/prod.keys probe "MLB26.nsp" "MLB26-update.nsp"
+.build/nximport/nximport_cli --keys ~/prod.keys probe "MLB26.nsp" "MLB26-update.nsp"
 
 # base + update -> one .nup (the order of the files does not matter)
-peanuts/.build/nximport/nximport_cli --keys ~/prod.keys nup \
+.build/nximport/nximport_cli --keys ~/prod.keys nup \
   "MLB The Show 26 [0100AA7024094000][v1245184].nup" 0100AA7024094000 \
   "MLB26.nsp" "MLB26-update.nsp"
 
 # optional: check the .nup; it ends in "ok, <files>, <size> GiB"
-peanuts/.build/nximport/nximport_cli verify "MLB The Show 26 [0100AA7024094000][v1245184].nup"
+.build/nximport/nximport_cli verify "MLB The Show 26 [0100AA7024094000][v1245184].nup"
 ```
 
 The `.nup` is about the size of the game plus its update. You only make it once; keep it for later builds.
@@ -184,12 +189,12 @@ The `.nup` is about the size of the game plus its update. You only make it once;
 The PC builder rewrites the game's code, translates its shaders, and with `--push` copies the `.nup`, the pack and the
 icon to the handheld over USB. Step 3 is done for you if you give it the `.nsp` / `.xci` files instead of a `.nup`
 (it makes the `.nup` the same way, beside the first file). Set up its Python environment once as described in
-[peanuts/docs/BUILDER.md](peanuts/docs/BUILDER.md#linux) (Python 3.14, Capstone, lz4, `zbic`, SPIRV-Tools and .NET 10),
+[peanuts-docs/development/BUILDER.md](peanuts-docs/development/BUILDER.md#linux) (Python 3.14, Capstone, lz4, `zbic`, SPIRV-Tools and .NET 10),
 turn on **USB debugging** on the handheld (**Settings** › **About phone** › tap **Build number** seven times, then
 **Settings** › **System** › **Developer options** › **USB debugging**), connect it, and run:
 
 ```sh
-PEANUTS_PYTHON=~/peanuts-env/bin/python peanuts/scripts/peanuts-build.sh \
+PEANUTS_PYTHON=~/peanuts-env/bin/python scripts/peanuts-build.sh \
   "MLB The Show 26 [0100AA7024094000][v1245184].nup" --keys ~/prod.keys --push
 ```
 
@@ -218,15 +223,15 @@ can write to a log repository of your own (keep that repository private: logs na
 
 ## Documentation
 
-- [docs/mlb-the-show-26-skin-and-hair.md](docs/mlb-the-show-26-skin-and-hair.md): the black skin and hair, and how
+- [peanuts-docs/mlb-the-show-26-skin-and-hair.md](peanuts-docs/mlb-the-show-26-skin-and-hair.md): the black skin and hair, and how
   they were fixed.
-- [dm/games/0100AA7024094000/README.md](dm/games/0100AA7024094000/README.md): the game's note (what was found, what is
+- [games/0100AA7024094000/README.md](games/0100AA7024094000/README.md): the game's note (what was found, what is
   open).
-- [docs/reference/nvn-objects.md](docs/reference/nvn-objects.md): the general mechanisms, with the other games they
+- [peanuts-docs/reference/nvn-objects.md](peanuts-docs/reference/nvn-objects.md): the general mechanisms, with the other games they
   apply to.
-- [peanuts/docs/BUILDER.md](peanuts/docs/BUILDER.md) and [peanuts/docs/FAQ.md](peanuts/docs/FAQ.md): the PC builder and
+- [peanuts-docs/development/BUILDER.md](peanuts-docs/development/BUILDER.md) and [peanuts/docs/FAQ.md](peanuts/docs/FAQ.md): the PC builder and
   the app, from Peanuts Native.
-- [docs/peanuts-native-README.md](docs/peanuts-native-README.md): the upstream README this fork started from.
+- [peanuts-docs/peanuts-native-README.md](peanuts-docs/peanuts-native-README.md): the upstream README this fork started from.
 
 ## AI use
 
@@ -240,7 +245,7 @@ This project was made with heavy use of AI, and it is written down here so nobod
 - **Review.** Changes were checked by building them, by the repository's tests, and by playing the game on the device.
   They were not reviewed line by line by an experienced human C or graphics programmer.
 - **Mistakes.** The AI shipped several fixes based on wrong guesses before finding the real causes; they are listed
-  honestly in the [write-up](docs/mlb-the-show-26-skin-and-hair.md#the-wrong-turns) and were removed again.
+  honestly in the [write-up](peanuts-docs/mlb-the-show-26-skin-and-hair.md#the-wrong-turns) and were removed again.
 - **Upstream.** Peanuts Native, Banana Native and nxnative are separate projects with their own authors; their own
   READMEs say how they were made (Banana Native's, for example, also says most of its code was written with Claude).
 

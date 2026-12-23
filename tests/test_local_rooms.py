@@ -1,4 +1,4 @@
-"""Peanuts Local's "Rooms nearby" (CONTRACT C3, C7): the room beacon's DNS-SD record (dev.peanuts.local.RoomTxt) and whether this device can join a room
+"""Sunflower Seeds Local's "Rooms nearby" (CONTRACT C3, C7): the room beacon's DNS-SD record (dev.peanuts.local.RoomTxt) and whether this device can join a room
 it found (RoomCompat). RoomTxtJvmTest checks what the beacon writes (C3's keys and order, main's build as the module compares it, the nickname's 32 bytes)
 and that the browser reads back only records that fit; RoomCompatJvmTest checks each compatibility state, their order and main's build from a pack's rows.
 The JVM part is skipped without a JDK."""
@@ -155,7 +155,7 @@ class View(unittest.TestCase):
         v = src('RoomsView.java')
         for t in ('LocalText.NO_ROOMS', 'LocalText.empty(', 'LocalText.unreached(room.name)', 'LocalText.players(f.txt.count, f.txt.max)',
                   'LocalText.otherVersion(room.display, here.display)', 'LocalText.OTHER_GAMES', 'LocalText.LOOKING', '"Different mods"', '"Build first"',
-                  '"Not in your games"', '"Other game"', '"Full"', '"Needs a newer Peanuts"', '"Host needs to update Peanuts"'):
+                  '"Not in your games"', '"Other game"', '"Full"', '"Needs a newer Sunflower Seeds"', '"Host needs to update Sunflower Seeds"'):
             self.assertIn(t, v)
         for s in re.findall(r'"((?:[^"\\]|\\.)*)"', v):
             for bad in ('\u00b7', '\u2022', ' - ', '\u2013', '\u2014', '!', '\u2026'):

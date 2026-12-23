@@ -3,7 +3,7 @@
 This is the account of the main problem this fork was made for: in MLB The Show 26, players made in the game
 (create-a-player, Road to the Show) had black faces, black skin and hair without colour. It covers what was seen, how
 each cause was found, the fixes, and the wrong turns. The short, current facts are in the game's note,
-[dm/games/0100AA7024094000/README.md](../dm/games/0100AA7024094000/README.md), and the general mechanisms in
+[dm/games/0100AA7024094000/README.md](../games/0100AA7024094000/README.md), and the general mechanisms in
 [docs/reference/nvn-objects.md](reference/nvn-objects.md). Version numbers are this fork's releases: `0.2.x` is the test
 app, `1.0.x` the official app.
 
@@ -98,7 +98,7 @@ These cost the most time, and are worth knowing so they are not repeated:
 ## Diagnostic switches used
 
 These are set in the app's extra environment for a game, or by the launcher; all are documented in
-[docs/env_switches.tsv](env_switches.tsv).
+[docs/env_switches.tsv](reference/env_switches.tsv).
 
 | Switch | What it answers |
 |---|---|

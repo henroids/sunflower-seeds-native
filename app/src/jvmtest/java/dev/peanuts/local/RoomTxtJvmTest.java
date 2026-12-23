@@ -1,4 +1,4 @@
-// a test of the fork's own classes (Peanuts Local: the room beacon's DNS-SD record)
+// a test of the fork's own classes (Sunflower Seeds Local: the room beacon's DNS-SD record)
 package dev.peanuts.local;
 
 import java.net.InetAddress;

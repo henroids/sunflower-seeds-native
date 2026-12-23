@@ -919,8 +919,8 @@ static VkFormat vin_format(int f, int want, int *changed, int *retype, int *cvt)
         *changed = want == DMSH_VK_TYPE_FLOAT;
         if (want == DMSH_VK_TYPE_FLOAT) return VROW[n - 1][col];
     } else if (f == 0x3E) {   // RGB10A2UI: the integers as they are, or as floats (USCALED) for a float input; where the device has no such vertex format the input reads zeros as before.
-        // MLB The Show 26's player meshes have one (vertex attribute format 0x3e is not mapped). PEANUTS(sunflower): as floats it is: read as a uint vector (0.2.176) the
-        // created player's skin and hair lost their colours (white skin, blond hair), so the shader takes the values as numbers. DM_VK_VIN_1010102_UINT=1 (diagnostic): as integers
+        // MLB The Show 26's player meshes have one (vertex attribute format 0x3e is not mapped). PEANUTS(sunflower): a float input takes the floats: read as integers (a uint
+        // vector, 0.2.176) the created player's skin and hair lost their colours. DM_VK_VIN_1010102_UINT=1 (restart, diagnostic): as integers
         int raw = want == DMSH_VK_TYPE_FLOAT && retype && VKA_ENV("DM_VK_VIN_1010102_UINT", 0);
         VkFormat p = raw ? VK_FORMAT_A2B10G10R10_UINT_PACK32 : want == DMSH_VK_TYPE_FLOAT ? VK_FORMAT_A2B10G10R10_USCALED_PACK32 : want == DMSH_VK_TYPE_UINT ? VK_FORMAT_A2B10G10R10_UINT_PACK32 : VK_FORMAT_UNDEFINED;
         static int ok[2] = {-1, -1}; int i = p == VK_FORMAT_A2B10G10R10_UINT_PACK32;
@@ -1550,7 +1550,7 @@ static void tbuf_gcopy_end(void) { if (g_tbuf_gcopy) { g_tbuf_gcopy = 0; vka_bar
 // copied back after it (tbuf_writeback, vka_dispatch). MLB The Show 26's skinning and player compute shaders write theirs off alignment; unbound, skinned players drew as
 // long spikes with black or missing faces. A range a binding before it in the same dispatch already copied (the same storage bound twice, or a part of it) is viewed in
 // that copy rather than copied again (tbuf_wb_share): two copies would let a store through one go unseen by the other, and the second's write-back would put the old
-// bytes back over the first's (a vertex or two of a skinned body pulled out of place). A part overlapping one at an offset that cannot be viewed is logged in red once
+// bytes back over the first's. A part overlapping one at an offset that cannot be viewed, or a binding past the 32 copies, is logged in red (8 times at most)
 #define TBUF_WB_MAX 32
 static struct { VkBuffer src, dst; VkDeviceSize so, doff, n; } g_tbuf_wb[TBUF_WB_MAX]; static int g_tbuf_nwb;
 // 1 = the range [o, o + n) of b lies in a copy made for this dispatch at an offset the view may start at: *sb, *so; -1 = it overlaps one where it cannot be viewed; 0 = neither

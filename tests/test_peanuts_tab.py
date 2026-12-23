@@ -31,7 +31,7 @@ class Wiring(unittest.TestCase):
         self.assertIn('SidePanel.TAB_PERF = names.indexOf("Performance");', mp, "Performance's live lines follow its tab")
         self.assertIn('SidePanel.TAB_DISPLAY = names.indexOf("Display");', mp)
         self.assertIn('return InGamePeanuts.build(a, box, name);', mp)
-        self.assertIn('case "Peanuts": return "peanut";', read(INGAME / 'Rail.java'))
+        self.assertIn('case "Sunflower Seeds": return "peanut";', read(INGAME / 'Rail.java'))   # PEANUTS(sunflower): the tab's name in the Sunflower Seeds apps
         self.assertTrue((APP / 'main/res/drawable/pis_peanut.xml').is_file())
 
     def test_game_side(self):

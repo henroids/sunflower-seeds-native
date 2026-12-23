@@ -15,6 +15,7 @@ ID = '0100000000F0F000'
 TSV = ('title_id\t' + ID + '\nname\tTest\nprogram_id\t' + ID + '\nmodules\tmain\nromfs_marker\tromfs.img\n'
        'mem_reserve\t0x100000\nmem_alias\t0x100000\nmem_stack\t0x100000\napp_pool\t0x100000\n')
 SEGMENT_ROWS = ()   # the five profiles that set segment dropped the row once it was the host's default
+SUBMISSION_ROWS = ('0100AA7024094000',)   # PEANUTS(sunflower): MLB The Show 26 keeps the old base's one time a submission (its game.tsv: fewer submissions a frame)
 
 
 def header(rows=None, title=ID):
@@ -42,12 +43,12 @@ class GameKey(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertIn('gpu_timestamps must be submission or segment', out)
 
-    def test_real_profiles(self):   # a row only where a profile still sets one; no profile asks for the old timestamps
+    def test_real_profiles(self):   # a row only where a profile still sets one; only MLB The Show 26 asks for the old timestamps
         titles = sorted(p.name for p in (ROOT / 'games').iterdir() if re.fullmatch(r'[0-9A-F]{16}', p.name) and (p / 'game.tsv').exists())
         for t in titles:
             rc, out, lines = header(None, t)
             self.assertEqual(rc, 0, f'{t}: {out}')
-            self.assertEqual(lines, [f'define DM_GAME_GPU_TS_SEGMENT {1 if t in SEGMENT_ROWS else 0}'], t)
+            self.assertEqual(lines, [f'define DM_GAME_GPU_TS_SEGMENT {1 if t in SEGMENT_ROWS else 2 if t in SUBMISSION_ROWS else 0}'], t)
 
 
 class HostDefault(unittest.TestCase):

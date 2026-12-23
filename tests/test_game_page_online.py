@@ -1,4 +1,4 @@
-"""A game's page: Peanuts Online's tile and area for a game whose profile has online play (dev.peanuts.online.OnlineArea, SPEC 3.4).
+"""A game's page: Sunflower Seeds Online's tile and area for a game whose profile has online play (dev.peanuts.online.OnlineArea, SPEC 3.4).
 
 - The area is registered with the page's others (GameAreas, its own icon), shown only for a game whose profile has an online_play row, with its tile line and its
   page from OnlineArea; its tile sits right after Peanuts Local's; online play with Nextendo is its section; its way out opens the page's own Build and Mods &
@@ -24,11 +24,11 @@ class Wiring(unittest.TestCase):
     def test_area_registered(self):
         g = src('ui/GameAreas.java')
         self.assertIn('ONLINE = "online"', g)
-        self.assertIn('new Area(ONLINE, "Peanuts Online", "peanuts_online", "', g)   # literals, as every area's: GameAreasJvmTest compiles it alone
+        self.assertIn('new Area(ONLINE, "Sunflower Seeds Online", "peanuts_online", "', g)   # literals, as every area's: GameAreasJvmTest compiles it alone
         p = src('ui/GamePage.java')
         hub = p[p.index('    private static void hub('):]
-        self.assertIn('!key.equals(GameAreas.ONLINE)', hub[:hub.index('View local = localTile(')], "Peanuts Online is not among the other areas' tiles")
-        self.assertLess(hub.index('if (local != null) tiles.add(local);'), hub.index('tiles.add(tile(a, GameAreas.area(GameAreas.ONLINE)'), 'Peanuts Online right after Peanuts Local')
+        self.assertIn('!key.equals(GameAreas.ONLINE)', hub[:hub.index('View local = localTile(')], "Sunflower Seeds Online is not among the other areas' tiles")
+        self.assertLess(hub.index('if (local != null) tiles.add(local);'), hub.index('tiles.add(tile(a, GameAreas.area(GameAreas.ONLINE)'), 'Sunflower Seeds Online right after Sunflower Seeds Local')
         self.assertIn('new GameAreas.Area("local", dev.peanuts.local.LocalText.TILE, "peanuts_local", dev.peanuts.local.LocalText.TILE_TEXT)', p)
         self.assertIn('case GameAreas.ONLINE: return dev.peanuts.online.OnlineArea.offered(f.titleId);', p)
         self.assertIn('return dev.peanuts.online.OnlineArea.tileLine(a, f.titleId, f.again);', p)
@@ -49,7 +49,7 @@ class Wiring(unittest.TestCase):
 
     def test_area(self):
         a = src('online/OnlineArea.java')
-        self.assertIn('PUi.add(body, PUi.section(a, NextendoText.SECTION), 18);', a, 'Nextendo is a section of Peanuts Online')
+        self.assertIn('PUi.add(body, PUi.section(a, NextendoText.SECTION), 18);', a, 'Nextendo is a section of Sunflower Seeds Online')
         self.assertIn('public static boolean offered(String titleId) { return anyProvider() && Nextendo.offered(titleId); }', a)   # the game's profile (online_play)
         self.assertIn('Nextendo.installed(app, titleId, l.display);', a, 'the version read here is the one status compares with the catalog')
         read = a[a.index('    private static void readFiles('):]

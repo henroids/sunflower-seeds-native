@@ -45,15 +45,15 @@ public final class FrontendEntryJvmTest {
         eq(false, FrontendEntry.isEntry(".x.nutshell.part"), "a part file is not an entry");
         // the text: the app's marker and the title ID
         String text = FrontendEntry.text(app, "0100f43008c44000");
-        eq("Peanuts Native dev.nxnative.android.peanuts\n0100F43008C44000\n", text, "two lines");
+        eq("Sunflower Seeds Native dev.nxnative.android.peanuts\n0100F43008C44000\n", text, "two lines");
         eq(za, FrontendEntry.titleIdOfText(text, app), "the app's own text");
         eq(null, FrontendEntry.titleIdOfText(text, test), "another Peanuts app's text is not this app's: a sync leaves it");
         eq(za, FrontendEntry.titleIdOfText(text, null), "any Peanuts app's text starts its game (the launch checks Home's list)");
         eq(za, FrontendEntry.titleIdOfText(text.replace("\n", "\r\n"), app), "Windows line ends");
-        eq(za, FrontendEntry.titleIdOfText("Peanuts Native " + app + "\n" + za, app), "no last line end");
-        eq(null, FrontendEntry.titleIdOfText("Peanuts Native " + app + "\n", app), "no title ID");
-        eq(null, FrontendEntry.titleIdOfText("Peanuts Native " + app + "\nnot an id\n", app), "a title ID that is none");
-        eq(null, FrontendEntry.titleIdOfText("Peanuts Native\n" + za + "\n", null), "the marker without an app");
+        eq(za, FrontendEntry.titleIdOfText("Sunflower Seeds Native " + app + "\n" + za, app), "no last line end");
+        eq(null, FrontendEntry.titleIdOfText("Sunflower Seeds Native " + app + "\n", app), "no title ID");
+        eq(null, FrontendEntry.titleIdOfText("Sunflower Seeds Native " + app + "\nnot an id\n", app), "a title ID that is none");
+        eq(null, FrontendEntry.titleIdOfText("Sunflower Seeds Native\n" + za + "\n", null), "the marker without an app");
         eq(null, FrontendEntry.titleIdOfText("My notes\n" + za + "\n", null), "a text of someone else's");
         eq(null, FrontendEntry.titleIdOfText("", null), "an empty file");
         eq(null, FrontendEntry.titleIdOfText(null, null), "no text");

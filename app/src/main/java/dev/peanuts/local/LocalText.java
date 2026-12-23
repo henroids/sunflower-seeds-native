@@ -202,7 +202,7 @@ public final class LocalText {
         switch (k) {
             case OTHER_MODS: return "Other mods";
             case OTHER_VERSION: return "Other version";
-            case OTHER_PROTOCOL: return "Other Sunflower Seeds";
+            case OTHER_PROTOCOL: return "Other app";   // PEANUTS(sunflower): a short mark (14 characters at most), the app's name does not fit
             case OTHER_GAME: return "Other game";
             case NOT_BUILT: return "Build first";
             default: return null;
