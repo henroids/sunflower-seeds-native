@@ -27,7 +27,7 @@ public final class Bars {
     /** Whether the menus move: the system's animations are on and Reduced motion (Menu settings, Settings › App › Feel) is off. Fades stay */
     public static boolean moves(Context c) { return android.animation.ValueAnimator.areAnimatorsEnabled() && !dev.peanuts.PeanutsPrefs.motionReduced(c); }
 
-    static final int TRACK = 0xFF5F6368, DARK = 0xFF1B1C1F, OFF = 0xFF3F4145, DOT = 0xFF8E9196, HOT = 0xFFFF9E3D;
+    static final int TRACK = dev.peanuts.ui.Scoreboard.ON ? 0xFF2E3524 : 0xFF5F6368, DARK = dev.peanuts.ui.Scoreboard.ON ? 0xFF0B0F09 : 0xFF1B1C1F, OFF = dev.peanuts.ui.Scoreboard.ON ? 0xFF141A10 : 0xFF3F4145, DOT = dev.peanuts.ui.Scoreboard.ON ? 0xFF8A937A : 0xFF8E9196, HOT = dev.peanuts.ui.Scoreboard.ON ? 0xFFD9D4F5 : 0xFFFF9E3D;   // PEANUTS(sunflower): the scoreboard's on its look
 
     /** A value that moves to its goal; the view draws at each step */
     static final class Glide {
@@ -67,10 +67,12 @@ public final class Bars {
         @Override protected void onMeasure(int w, int h) { setMeasuredDimension(Math.round(40 * dp), Math.round(22 * dp)); }
 
         @Override protected void onDraw(Canvas c) {
-            p.setColor(mix(TRACK, 0xFF8C7634, knob.at));
+            p.setColor(mix(TRACK, dev.peanuts.ui.Scoreboard.ON ? Look.PEANUT : 0xFF8C7634, knob.at));
             c.drawRoundRect(0, 0, 40 * dp, 22 * dp, dev.peanuts.ui.Scoreboard.radius(11 * dp), dev.peanuts.ui.Scoreboard.radius(11 * dp), p);
-            p.setColor(mix(0xFFD0D3D8, Look.YELLOW, knob.at));
-            c.drawCircle((11 + 18 * knob.at) * dp, 11 * dp, 9 * dp, p);
+            p.setColor(mix(dev.peanuts.ui.Scoreboard.ON ? Look.QUIET : 0xFFD0D3D8, Look.YELLOW, knob.at));
+            float kx = (11 + 18 * knob.at) * dp;
+            if (dev.peanuts.ui.Scoreboard.ON) c.drawRect(kx - 8 * dp, 3 * dp, kx + 8 * dp, 19 * dp, p);   // PEANUTS(sunflower): square, as every part of the scoreboard look
+            else c.drawCircle(kx, 11 * dp, 9 * dp, p);
         }
     }
 
@@ -205,7 +207,7 @@ public final class Bars {
                 flow.setLocalMatrix(m);
                 p.setColor(0xFFFFFFFF);
                 p.setShader(flow);
-            } else p.setColor(own ? 0xFF8C7634 : Look.YELLOW);
+            } else p.setColor(own ? (dev.peanuts.ui.Scoreboard.ON ? Look.PEANUT : 0xFF8C7634) : Look.YELLOW);
             c.drawRoundRect(x(0) - 2 * dp, y - 2 * dp, tx, y + 2 * dp, dev.peanuts.ui.Scoreboard.radius(2 * dp), dev.peanuts.ui.Scoreboard.radius(2 * dp), p);
             p.setShader(null);
             if (names != null) for (int i = 0; i <= steps; i++) {

@@ -186,7 +186,7 @@ final class AccountPage {
         globe.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         Icons.tile(globe, "globe");
         GradientDrawable dot = new GradientDrawable();
-        dot.setShape(GradientDrawable.OVAL);
+        dot.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         dot.setColor(PUi.col(c, R.color.pn_primary));
         dot.setStroke(PUi.dp(c, 3), behind);
         globe.setBackground(dot);   // round, on a ring of the passport's colour (the tile's own background is a square)

@@ -98,6 +98,8 @@ public final class GameShortcuts {
 
     /** The same letter-tile look as upstream's Shortcuts.icon, for a title whose cover has not been fetched yet */
     private static Icon letterIcon(Context c, String name) {
+        Icon sb = dev.peanuts.ui.Scoreboard.seedIcon(c);   // PEANUTS(sunflower): the bulb seed, not the letter on yellow
+        if (sb != null) return sb;
         int size = 432;
         Bitmap b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);

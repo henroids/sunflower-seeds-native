@@ -80,7 +80,7 @@ final class CoverMarks {
     static ImageView round(Context c, int markDp, int fill, int stroke, String iconName, int ink) {
         ImageView v = new ImageView(c);
         GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.OVAL);
+        bg.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         bg.setColor(fill);
         if (stroke != 0) bg.setStroke(Math.max(1, PUi.dp(c, 1.5f)), stroke);
         v.setBackground(bg);

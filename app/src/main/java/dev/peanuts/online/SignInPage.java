@@ -79,7 +79,7 @@ final class SignInPage {
         TextView globe = PUi.text(c, "", 15, R.color.pn_on_primary, 400);
         globe.setGravity(Gravity.CENTER);
         GradientDrawable dot = new GradientDrawable();
-        dot.setShape(GradientDrawable.OVAL);
+        dot.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         dot.setColor(PUi.col(c, R.color.pn_primary));
         globe.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         dev.peanuts.ui.Icons.tile(globe, "globe");

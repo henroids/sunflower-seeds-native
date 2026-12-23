@@ -139,7 +139,7 @@ final class AboutPage {
         card.setPadding(p, p, p, p);
         FrameLayout disc = new FrameLayout(a);
         GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
+        g.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         g.setColor(PUi.col(a, R.color.pn_tint));
         disc.setBackground(g);
         android.graphics.drawable.Drawable seed = Scoreboard.seed(a);   // PEANUTS(sunflower): the bulb sunflower seed instead of the peanut

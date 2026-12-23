@@ -194,7 +194,7 @@ final class SetupPage {
         col.setClipChildren(false);
         tile = new FrameLayout(a);
         GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
+        g.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         g.setColor(PUi.col(a, R.color.pn_tint));
         g.setStroke(PUi.dp(a, 1), PUi.col(a, R.color.pn_card_stroke));
         tile.setBackground(g);

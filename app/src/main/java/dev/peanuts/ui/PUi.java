@@ -249,13 +249,14 @@ public final class PUi {
         t.setBackground(ThemeParts.cover(c, round(col(c, R.color.pn_primary), ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16)), 0, 0), dp(c, 16)));
         t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         t.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
+        Scoreboard.seedTile(t);   // PEANUTS(sunflower): the seed on an olive cell, not the letter on yellow
         return t;
     }
 
     /** Shows a picture (the game's icon) in a tile made by tile(), in place of its letter and with the same rounded corners. Pass null to get the letter back */
     public static void tileIcon(TextView t, android.graphics.Bitmap b) {
         Context c = t.getContext();
-        if (b == null) { t.setTextColor(col(c, R.color.pn_on_primary)); t.setBackground(ThemeParts.cover(c, round(col(c, R.color.pn_primary), ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16)), 0, 0), dp(c, 16))); return; }
+        if (b == null) { t.setTextColor(col(c, R.color.pn_on_primary)); t.setBackground(ThemeParts.cover(c, round(col(c, R.color.pn_primary), ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16)), 0, 0), dp(c, 16))); Scoreboard.seedTile(t); return; }
         android.graphics.drawable.Drawable d = new android.graphics.drawable.BitmapDrawable(c.getResources(), b);
         t.setBackground(ThemeParts.cover(c, d, dp(c, 16)));
         t.setTextColor(android.graphics.Color.TRANSPARENT);   // only hidden, so the letter is still there if the tile is reused for another game
@@ -532,7 +533,7 @@ public final class PUi {
         ImageView v = new ImageView(c);
         v.setImageDrawable(new android.graphics.drawable.InsetDrawable(c.getDrawable(R.drawable.ic_peanut_happy), -0.16f));   // the banana fills more of the circle
         GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
+        g.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         g.setColor(0xFF1E5B3A);
         android.graphics.drawable.Drawable sb = Scoreboard.seed(c);   // the scoreboard's bulb seed on this view's slate square
         if (sb != null) { v.setImageDrawable(sb); g.setShape(GradientDrawable.RECTANGLE); g.setColor(0xFF151A1D); }

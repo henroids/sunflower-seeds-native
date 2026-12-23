@@ -142,6 +142,7 @@ public final class Themes {
 
     /** The app's mark in the chosen theme (drawable pn_icon_<theme>, with its own disc and rim); Classic's is PUi.badge's peanut in the leaf circle */
     public static android.widget.ImageView badge(Context c, int sizeDp) {
+        if (Scoreboard.ON) return PUi.badge(c, sizeDp);   // PEANUTS(sunflower): the bulb seed on its square, not a theme's peanut
         int id = markOf(c);
         if (id == 0) return PUi.badge(c, sizeDp);
         android.widget.ImageView v = new android.widget.ImageView(c);
@@ -154,6 +155,7 @@ public final class Themes {
 
     /** Home's header (Library.homeHeader): upstream's badge (an image on a leaf-green oval) shows the theme's mark instead */
     static void markIn(android.view.ViewGroup header) {
+        if (Scoreboard.ON) return;   // PEANUTS(sunflower): the header keeps the bulb seed
         int id = markOf(header.getContext());
         if (id == 0) return;
         for (int i = 0; i < header.getChildCount(); i++) {

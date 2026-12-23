@@ -441,7 +441,7 @@ public final class BottomPanel extends Presentation {
         col.setGravity(Gravity.CENTER_HORIZONTAL);
         FrameLayout disc = new FrameLayout(c);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-        g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        g.setShape(dev.peanuts.ui.Scoreboard.ON ? android.graphics.drawable.GradientDrawable.RECTANGLE : android.graphics.drawable.GradientDrawable.OVAL);
         g.setColor(PUi.col(c, R.color.pn_card));
         g.setStroke(PUi.dp(c, 1), PUi.col(c, R.color.pn_card_stroke));
         disc.setBackground(g);
@@ -1068,7 +1068,7 @@ public final class BottomPanel extends Presentation {
         @Override public void draw(Canvas canvas) {
             Rect r = getBounds();
             float cx = r.exactCenterX(), cy = r.exactCenterY(), rad = Math.min(r.width(), r.height()) / 2f, s = rad * 0.42f;
-            canvas.drawCircle(cx, cy, rad, disc);
+            if (Scoreboard.ON) canvas.drawRect(cx - rad, cy - rad, cx + rad, cy + rad, disc); else canvas.drawCircle(cx, cy, rad, disc);   // PEANUTS(sunflower): square, as every part of the scoreboard look
             switch (key) {
                 case "cross":
                     canvas.drawLine(cx - s, cy - s, cx + s, cy + s, line);

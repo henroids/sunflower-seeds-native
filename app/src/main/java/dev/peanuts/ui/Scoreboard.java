@@ -34,19 +34,51 @@ public final class Scoreboard {
 
     private static AssetManager assets;
     private static Typeface pixel, led;
+    private static Context app;   // the application (init), for art drawn where no view's context is at hand (PeanutArt)
     private static final SparseArray<Typeface> sans = new SparseArray<>();
     private static final HashMap<String, Integer> ids = new HashMap<>();   // art name → drawable id (0: none), so a page of rows looks each up once
 
     /** Loads the fonts once (the first screen's onCreate); without them the hooks keep the system font */
     public static void init(Context c) {
         if (!ON || assets != null) return;
-        assets = c.getApplicationContext().getAssets();
+        app = c.getApplicationContext();
+        assets = app.getAssets();
         try { pixel = Typeface.createFromAsset(assets, "fonts/Silkscreen-Regular.ttf"); led = Typeface.createFromAsset(assets, "fonts/VT323-Regular.ttf"); }
         catch (RuntimeException e) { pixel = led = null; }
     }
 
     /** The seed in amber bulbs, turned 15 degrees (res/drawable-nodpi/sb_seed.png, the Sunflower Seeds apps' only), or null: the caller's own drawing */
     public static Drawable seed(Context c) { return ON ? drawable(c, "sb_seed") : null; }
+
+    /** The bulb seed for the app's own drawings that have no context (PeanutArt), once init has run; null elsewhere */
+    static Drawable seedArt() { return ON && app != null ? drawable(app, "sb_seed") : null; }
+
+    /** A game's tile with no picture (PUi.tile, Ui.tile): the bulb seed on an olive cell in place of the letter on yellow; false on the plain look */
+    public static boolean seedTile(TextView t) {
+        if (!ON) return false;
+        Context c = t.getContext();
+        Drawable s = seed(c);
+        if (s == null) return false;
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(CELL);
+        g.setStroke(Math.max(1, dp(c, 1)), LINE);
+        t.setBackground(new android.graphics.drawable.LayerDrawable(new Drawable[] {g, new android.graphics.drawable.InsetDrawable(s, 0.16f)}));
+        t.setTextColor(android.graphics.Color.TRANSPARENT);   // only hidden, as tileIcon's picture does
+        return true;
+    }
+
+    /** A game's launcher shortcut with no cover yet (Shortcuts.icon, GameShortcuts.letterIcon): the bulb seed on the app icon's board; null on the plain look */
+    public static android.graphics.drawable.Icon seedIcon(Context c) {
+        Drawable s = seed(c);
+        if (s == null) return null;
+        int size = 432, in = Math.round(size * 0.27f);   // 108 dp at 4x; the seed inside the 66 dp circle every launcher shape keeps
+        android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(b);
+        cv.drawColor(0xFF151A1D);   // res/values/colors.xml sb_icon_background
+        s.setBounds(in, in, size - in, size - in);
+        s.draw(cv);
+        return android.graphics.drawable.Icon.createWithAdaptiveBitmap(b);
+    }
 
     /** The seed for a logo spot (the setup and empty cards): the bulb seed on the scoreboard look, else the drawing res */
     public static void logo(ImageView v, int res) { Drawable d = seed(v.getContext()); if (d != null) v.setImageDrawable(d); else v.setImageResource(res); }

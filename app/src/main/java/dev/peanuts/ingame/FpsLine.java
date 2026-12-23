@@ -118,7 +118,7 @@ final class FpsLine extends View {
         p.setColor(dev.peanuts.ingame.Look.DEEP);
         c.drawCircle(x, y, 4 * d * strong, p);
         p.setStyle(Paint.Style.STROKE);
-        p.setColor(0xFFFF9E3D);
+        p.setColor(dev.peanuts.ingame.Bars.HOT);
         c.drawCircle(x, y, 4 * d * strong, p);
     }
 }

@@ -13,6 +13,7 @@ final class PeanutArt {
     static final float[] ZIG = {54, 18, 57, 27, 51, 36, 57, 45, 52, 54, 57, 63, 51, 72, 56, 81, 54, 92};   // the seam, top to foot
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path shell = new Path(), shade = new Path(), left = new Path(), right = new Path(), crack = new Path();
+    private android.graphics.drawable.Drawable seed;   // PEANUTS(sunflower): the bulb seed drawn instead (seed), once found
     private int ink = 255;   // a falling half's alpha, drawn on each of its paints (no layer a frame: the setup's peanut draws in software)
 
     PeanutArt() {
@@ -38,6 +39,8 @@ final class PeanutArt {
      * dropTop and dropBottom how far each kernel has; 0 in place, 1 gone below it (each fades on the way)
      */
     void draw(Canvas c, float crackT, float swing, float deg, int alpha, float shellDrop, float dropTop, float dropBottom) {
+        if (seed == null && Scoreboard.ON) { seed = Scoreboard.seedArt(); if (seed != null) seed = seed.mutate(); }
+        if (seed != null) { seed(c, crackT, swing, alpha, shellDrop); return; }
         int layer = alpha < 255 ? c.saveLayerAlpha(0, 0, 108, 108, Math.max(0, alpha)) : -1;
         if (swing > 0) {   // the kernels, under the halves
             kernel(c, swing, dropTop, 45, 27, 63, 51, 49, 30, 54, 40);
@@ -61,6 +64,27 @@ final class PeanutArt {
             line.setAlpha(255);
         }
         if (layer >= 0) c.restoreToCount(layer);
+    }
+
+    /**
+     * PEANUTS(sunflower): the bulb seed in the peanut's place (the Sunflower Seeds apps): whole and lit when closed; while the seam runs (crackT), dim with its
+     * lit part rising from the foot; opening (swing) it grows a little; falling away (shellDrop) it fades
+     */
+    private void seed(Canvas c, float crackT, float swing, int alpha, float shellDrop) {
+        int a = Math.round(Math.max(0, Math.min(255, alpha)) * (1 - Math.max(0f, Math.min(1f, shellDrop))));
+        if (a <= 0) return;
+        int w = Math.max(1, seed.getIntrinsicWidth()), h = Math.max(1, seed.getIntrinsicHeight());
+        float k = 78f / Math.max(w, h);
+        int dw = Math.round(w * k), dh = Math.round(h * k), l = 54 - dw / 2, t = 55 - dh / 2;
+        seed.setBounds(l, t, l + dw, t + dh);
+        c.save();
+        float grow = 1 + 0.08f * Math.max(0f, Math.min(1f, swing));
+        c.scale(grow, grow, 54, 55);
+        if (crackT > 0 && crackT < 1 && swing <= 0) {
+            seed.setAlpha(a * 35 / 100); seed.draw(c);
+            c.save(); c.clipRect(l, t + dh * (1 - crackT), l + dw, t + dh); seed.setAlpha(a); seed.draw(c); c.restore();
+        } else { seed.setAlpha(a); seed.draw(c); }
+        c.restore();
     }
 
     /** One kernel and its light, drop of the way down (an accelerating fall of 40 units, a slight turn, fading in its last half) */

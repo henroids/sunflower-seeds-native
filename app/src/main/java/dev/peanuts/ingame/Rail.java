@@ -260,7 +260,7 @@ public final class Rail {
         k.setGravity(Gravity.CENTER);
         k.setIncludeFontPadding(false);
         android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
-        dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dot.setShape(dev.peanuts.ui.Scoreboard.ON ? android.graphics.drawable.GradientDrawable.RECTANGLE : android.graphics.drawable.GradientDrawable.OVAL);
         dot.setColor(Look.TEXT);
         k.setBackground(dot);
         a.addView(k, new LinearLayout.LayoutParams(Look.dp(c, 24), Look.dp(c, 24)));

@@ -347,7 +347,7 @@ final class FriendsPage {
         TextView face = PUi.text(c, n.isEmpty() ? "?" : n.substring(0, n.offsetByCodePoints(0, 1)).toUpperCase(Locale.ROOT), 16, R.color.pn_text, 800);
         face.setGravity(Gravity.CENTER);
         GradientDrawable dot = new GradientDrawable();
-        dot.setShape(GradientDrawable.OVAL);
+        dot.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         dot.setColor(PUi.col(c, R.color.pn_tint));
         face.setBackground(dot);
         face.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

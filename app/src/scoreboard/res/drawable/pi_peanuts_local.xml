@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PEANUTS(sunflower): the Sunflower Seeds apps' pi_peanuts_local (the same name, so this overlay's wins): Peanuts' icon with a sunflower seed, its stripe in the kernel colour, in the peanut's place -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12 5.8C13.95 5.8 15.25 7.3 15.12 9.45C14.99 12.1 13.5 15 12 18.2C10.5 15 9.01 12.1 8.88 9.45C8.75 7.3 10.05 5.8 12 5.8Z" android:strokeColor="?attr/pnIconInk" android:strokeWidth="1.75"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <path android:pathData="M12 7.6L12 15.2" android:strokeColor="?attr/pnIconKernel" android:strokeWidth="1.5" android:strokeLineCap="round"/>
+    <path android:pathData="M18.2 8.6a4.8 4.8 0 0 1 0 6.8M20.3 6.4a7.2 7.2 0 0 1 0 11.2" android:strokeColor="?attr/pnIconInk" android:strokeWidth="1.75"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <path android:pathData="M5.8 8.6a4.8 4.8 0 0 0 0 6.8M3.7 6.4a7.2 7.2 0 0 0 0 11.2" android:strokeColor="?attr/pnIconInk" android:strokeWidth="1.75"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+</vector>

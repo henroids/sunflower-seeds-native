@@ -30,7 +30,7 @@ public final class PanelPolish {
     // The rows already moved clear of the focus frame: a weak set, not a keyed tag, so this class needs no R (packer/tests/test_android_hud compiles it alone)
     private static final java.util.Set<View> INSET = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     private static final int ACCENT = dev.peanuts.ingame.Look.YELLOW;   // SidePanel.FOCUS, the selected tab's colour
-    private static final int HEAD = 0xFFCDB48C;   // peanut tan: the section heads (dev.peanuts.ingame.Look.TAN)
+    private static final int HEAD = dev.peanuts.ingame.Look.TAN;   // peanut tan: the section heads (dev.peanuts.ingame.Look.TAN)
     private static final int TRACK = dev.peanuts.ingame.Look.ROW, PEANUT = dev.peanuts.ingame.Look.PEANUT, CREAM = dev.peanuts.ingame.Look.CREAM, QUIET = dev.peanuts.ingame.Look.QUIET;   // a choice's track, its chosen part (the rail's block)
     private static final java.util.regex.Pattern VALUED = java.util.regex.Pattern.compile("^(\\D+?)\\s+(\\d.*)$");
 
@@ -172,12 +172,12 @@ public final class PanelPolish {
     private static android.graphics.drawable.Drawable ring(float dp, int color, boolean dot) {
         int size = Math.round(18 * dp);
         GradientDrawable r = new GradientDrawable();
-        r.setShape(GradientDrawable.OVAL);
+        r.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         r.setStroke(Math.round(2 * dp), color);
         r.setSize(size, size);
         if (!dot) return r;
         GradientDrawable d = new GradientDrawable();
-        d.setShape(GradientDrawable.OVAL);
+        d.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         d.setColor(color);
         android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {r, d});
         int i = Math.round(5 * dp);
@@ -223,7 +223,7 @@ public final class PanelPolish {
     private static android.graphics.drawable.Drawable toggle(float dp, boolean on) {
         GradientDrawable track = pill(on ? 0xAAFFD54F : 0xFF5F6368, 0, dp, 7);
         GradientDrawable thumb = new GradientDrawable();
-        thumb.setShape(GradientDrawable.OVAL);
+        thumb.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         thumb.setColor(on ? ACCENT : 0xFFBDC1C6);
         android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {track, thumb});
         int w = Math.round(38 * dp), h = Math.round(22 * dp);

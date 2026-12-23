@@ -61,6 +61,8 @@ final class Shortcuts {
 
     /** The card's tile as an adaptive icon: the letter inside the 66 dp circle every launcher shape keeps, on a full-bleed 108 dp yellow square */
     static Icon icon(Context c, String name) {
+        Icon sb = dev.peanuts.ui.Scoreboard.seedIcon(c);   // PEANUTS(sunflower): the bulb seed, not the letter on yellow
+        if (sb != null) return sb;
         int size = 432;   // 108 dp at 4x
         Bitmap b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);

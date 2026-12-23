@@ -563,7 +563,7 @@ public final class ModsTab {
         t.setLayoutParams(new LinearLayout.LayoutParams(d, d));
         GradientDrawable g = new GradientDrawable();
         g.setColor(CHIP);
-        g.setShape(GradientDrawable.OVAL);
+        g.setShape(dev.peanuts.ui.Scoreboard.ON ? GradientDrawable.RECTANGLE : GradientDrawable.OVAL);
         t.setBackground(g);
         t.setFocusable(false);
         t.setClickable(true);
