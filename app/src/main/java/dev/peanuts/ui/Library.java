@@ -1540,8 +1540,10 @@ public final class Library {
         }
         if (Scoreboard.ON) chipRow.removeAllViews();   // PEANUTS(sunflower): no tabs on the scoreboard look: one game, and no building on the phone
         if (chipRow.getChildCount() == 0) { HomeDock dk = HomeDock.of(frame()); if (dk != null) dk.pinTabs(null, null); }
-        Row last = filter == ALL && find.isEmpty() ? lastPlayed(rows) : null;   // Continue: the game played last
-        View goOn = last != null && !docked() && !Scoreboard.ON ? continuePill(last) : null;   // PEANUTS(sunflower): the game card has Play
+        // Continue: the game played last. PEANUTS(sunflower): none in the Sunflower Seeds apps, the game card under it has Play (one game; it started the game the
+        // same way, not where you left off)
+        Row last = filter == ALL && find.isEmpty() && !Scoreboard.ON ? lastPlayed(rows) : null;
+        View goOn = last != null && !docked() ? continuePill(last) : null;
         if (goOn != null && chipRow.getChildCount() == 0) {   // no tabs: Continue alone, at the end of their line
             LinearLayout line = PUi.row(a);
             line.addView(PUi.spacer(a));
