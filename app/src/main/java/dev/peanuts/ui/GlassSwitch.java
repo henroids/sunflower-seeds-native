@@ -125,10 +125,10 @@ public final class GlassSwitch {
             fill.setShader(null);
             fill.setColor(blend(off, leaf, on));
             fill.setAlpha(Math.round(Color.alpha(fill.getColor()) * alpha * (enabled ? 1f : 0.45f)));
-            c.drawRoundRect(r, th / 2, th / 2, fill);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(th / 2), dev.peanuts.ui.Scoreboard.radius(th / 2), fill);
             line.setStrokeWidth(Math.max(1f, d * 0.75f));
             line.setColor((text & 0x00FFFFFF) | (0x1F << 24));
-            c.drawRoundRect(r, th / 2, th / 2, line);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(th / 2), dev.peanuts.ui.Scoreboard.radius(th / 2), line);
 
             // the thumb: a pill at rest, wider while it moves (the faster, the wider), larger and clear while held
             float speed = Math.min(1f, Math.abs(vel) / 9f), h0 = Math.max(0f, Math.min(1f, held));
@@ -142,30 +142,30 @@ public final class GlassSwitch {
             fill.setShader(null);
             fill.setColor(Color.argb(Math.round(0x40 * (1 - h0) * a), 0, 0, 0));
             s.set(t.left, t.top + d, t.right, t.bottom + 2 * d);
-            c.drawRoundRect(s, ph / 2, ph / 2, fill);
+            c.drawRoundRect(s, dev.peanuts.ui.Scoreboard.radius(ph / 2), dev.peanuts.ui.Scoreboard.radius(ph / 2), fill);
             // the body: white, then clear as it is held
             int top = Color.argb(Math.round((255 - 205 * h0) * a), 255, 255, 255), bottom = Color.argb(Math.round((255 - 225 * h0) * a), 240, 243, 248);
             fill.setColor(Color.WHITE);   // a gradient is multiplied by the paint's own alpha: opaque, so the gradient's alpha is the one that counts
             fill.setShader(new LinearGradient(0, t.top, 0, t.bottom, top, bottom, Shader.TileMode.CLAMP));
-            c.drawRoundRect(t, ph / 2, ph / 2, fill);
+            c.drawRoundRect(t, dev.peanuts.ui.Scoreboard.radius(ph / 2), dev.peanuts.ui.Scoreboard.radius(ph / 2), fill);
             fill.setShader(null);
             if (h0 > 0.01f) {   // the lens: a rim lit from above, a bright line along its top, a little shade along its bottom
                 line.setStrokeWidth(1.4f * d);
                 line.setColor(Color.WHITE);
                 line.setShader(new LinearGradient(0, t.top, 0, t.bottom, Color.argb(Math.round(235 * h0 * a), 255, 255, 255), Color.argb(Math.round(90 * h0 * a), 255, 255, 255), Shader.TileMode.CLAMP));
-                c.drawRoundRect(t, ph / 2, ph / 2, line);
+                c.drawRoundRect(t, dev.peanuts.ui.Scoreboard.radius(ph / 2), dev.peanuts.ui.Scoreboard.radius(ph / 2), line);
                 line.setShader(null);
                 fill.setColor(Color.argb(Math.round(150 * h0 * a), 255, 255, 255));
                 float hy = t.top + ph * 0.18f;
                 s.set(t.left + ph * 0.45f, hy, t.right - ph * 0.45f, hy + 1.6f * d);
-                c.drawRoundRect(s, d, d, fill);
+                c.drawRoundRect(s, dev.peanuts.ui.Scoreboard.radius(d), dev.peanuts.ui.Scoreboard.radius(d), fill);
                 fill.setColor(Color.argb(Math.round(46 * h0 * a), 0, 0, 0));
                 s.set(t.left + ph * 0.4f, t.bottom - ph * 0.22f, t.right - ph * 0.4f, t.bottom - ph * 0.22f + 1.4f * d);
-                c.drawRoundRect(s, d, d, fill);
+                c.drawRoundRect(s, dev.peanuts.ui.Scoreboard.radius(d), dev.peanuts.ui.Scoreboard.radius(d), fill);
             } else {   // at rest: a hairline so the white pill keeps its edge on a light track
                 line.setStrokeWidth(Math.max(1f, d * 0.6f));
                 line.setColor(Color.argb(Math.round(0x22 * a), 0, 0, 0));
-                c.drawRoundRect(t, ph / 2, ph / 2, line);
+                c.drawRoundRect(t, dev.peanuts.ui.Scoreboard.radius(ph / 2), dev.peanuts.ui.Scoreboard.radius(ph / 2), line);
             }
             boolean moving = !still && (Math.abs(goal - pos) > 0.002f || Math.abs(vel) > 0.02f || Math.abs(heldGoal - held) > 0.004f || Math.abs(heldVel) > 0.02f);
             if (moving) invalidateSelf();

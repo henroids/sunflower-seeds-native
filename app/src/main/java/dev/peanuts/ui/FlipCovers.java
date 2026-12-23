@@ -196,7 +196,7 @@ final class FlipCovers {
             paint.getShader().setLocalMatrix(m);
             r.set(b);
             float rad = Math.min(radius, Math.min(b.width(), b.height()) / 2f);
-            c.drawRoundRect(r, rad, rad, paint);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(rad), dev.peanuts.ui.Scoreboard.radius(rad), paint);
         }
 
         @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); invalidateSelf(); }

@@ -200,7 +200,7 @@ final class AmiiboCard extends FrameLayout {
         FrameLayout f = new FrameLayout(a);
         f.setBackground(Look.round(Look.ROW, Look.dp(a, small ? 12 : 14)));
         f.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline ol) { ol.setRoundRect(0, 0, v.getWidth(), v.getHeight(), Look.dp(a, small ? 12 : 14)); }
+            @Override public void getOutline(View v, Outline ol) { ol.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(Look.dp(a, small ? 12 : 14))); }
         });
         f.setClipToOutline(true);
         ImageView img = new ImageView(a);
@@ -228,7 +228,7 @@ final class AmiiboCard extends FrameLayout {
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
-        t.setTypeface(Typeface.create(Typeface.SANS_SERIF, bold ? 600 : 400, false));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, bold ? 600 : 400, false)));
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
         return t;

@@ -37,7 +37,7 @@ final class FloatingCard extends View {
         rim.setColor(0x2EFFFFFF);
         setElevation(24 * d);
         setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(Math.round(card.left), Math.round(card.top), Math.round(card.right), Math.round(card.bottom), FloatingCard.this.radius * card.width()); }
+            @Override public void getOutline(View v, Outline o) { o.setRoundRect(Math.round(card.left), Math.round(card.top), Math.round(card.right), Math.round(card.bottom), dev.peanuts.ui.Scoreboard.radius(FloatingCard.this.radius * card.width())); }
         });
     }
 
@@ -73,13 +73,13 @@ final class FloatingCard extends View {
     @Override protected void onDraw(Canvas c) {
         if (b == null) return;
         float r = radius * card.width(), ox = y * EDGE_DP * d, oy = -x * EDGE_DP * d;
-        c.drawRoundRect(card.left + ox, card.top + oy, card.right + ox, card.bottom + oy, r, r, edge);
+        c.drawRoundRect(card.left + ox, card.top + oy, card.right + ox, card.bottom + oy, dev.peanuts.ui.Scoreboard.radius(r), dev.peanuts.ui.Scoreboard.radius(r), edge);
         c.drawBitmap(b, null, card, p);
         if (moves) {
             move.setTranslate(getWidth() * (0.25f - y * 0.5f), 0);
             shine.setLocalMatrix(move);
-            c.drawRoundRect(card, r, r, light);
+            c.drawRoundRect(card, dev.peanuts.ui.Scoreboard.radius(r), dev.peanuts.ui.Scoreboard.radius(r), light);
         }
-        c.drawRoundRect(card, r, r, rim);
+        c.drawRoundRect(card, dev.peanuts.ui.Scoreboard.radius(r), dev.peanuts.ui.Scoreboard.radius(r), rim);
     }
 }

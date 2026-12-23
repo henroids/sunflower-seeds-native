@@ -159,7 +159,7 @@ final class ReleasePage {
         v.setContentDescription(alt != null ? alt : "Picture from the release notes");
         float r = Ui.dp(a, 12);
         v.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View view, Outline o) { o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), r); }
+            @Override public void getOutline(View view, Outline o) { o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dev.peanuts.ui.Scoreboard.radius(r)); }
         });
         v.setClipToOutline(true);
         v.setLayoutParams(new LinearLayout.LayoutParams(Math.max(1, Math.round(wdp * scale * density)), Math.max(1, Math.round(hdp * scale * density)), Gravity.CENTER_HORIZONTAL));

@@ -148,9 +148,9 @@ public final class StartView extends FrameLayout implements Choreographer.FrameC
         @Override protected void onDraw(Canvas c) {
             float w = getWidth(), h = getHeight(), lw = w * 0.32f, x = t * (w - lw);
             r.set(0, 0, w, h);
-            c.drawRoundRect(r, h / 2, h / 2, track);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2), dev.peanuts.ui.Scoreboard.radius(h / 2), track);
             r.set(x, 0, x + lw, h);
-            c.drawRoundRect(r, h / 2, h / 2, light);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2), dev.peanuts.ui.Scoreboard.radius(h / 2), light);
         }
     }
 }

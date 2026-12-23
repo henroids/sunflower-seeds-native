@@ -296,7 +296,7 @@ public final class MainActivity extends Activity {
     }
 
     /** the count Peanuts' About shows (dev.peanuts.ui.Cracked, made from these taps), in its words: upstream's line said "Bananas Popped" (n: the taps, now in it) */
-    private String poppedLine(long n) { return (dev.peanuts.ui.Scoreboard.ON ? "Sunflower Seeds Chewed: " : "Peanuts cracked: ") + java.text.NumberFormat.getIntegerInstance().format(dev.peanuts.ui.Cracked.total(this)); }
+    private String poppedLine(long n) { return (dev.peanuts.ui.Scoreboard.ON ? "Sunflower Seeds Chewed: " : "Sunflower Seeds chewed: ") + java.text.NumberFormat.getIntegerInstance().format(dev.peanuts.ui.Cracked.total(this)); }
 
     /** The player wiki (its pages are written and kept up to date on the project's site, so the app links to it and keeps no copy) */
     static final String WIKI_URL = "https://github.com/henroids/sunflower-seeds-native/blob/main/peanuts/docs/FAQ.md";   // PEANUTS(sunflower): this fork's questions and answers
@@ -319,7 +319,7 @@ public final class MainActivity extends Activity {
         headerButtons(trailing);
 
         boolean sb = dev.peanuts.ui.Scoreboard.ON;   // PEANUTS(sunflower): the scoreboard look: the name alone in the header, then its status row
-        content.addView(dev.peanuts.ui.Library.homeHeader(Ui.header(this, sb ? null : Ui.badge(this, 44), sb ? "Sunflower Seeds Native" : "Peanuts Native", sb ? null : dev.peanuts.update.Shown.version(Prefs.buildId()), trailing)));
+        content.addView(dev.peanuts.ui.Library.homeHeader(Ui.header(this, sb ? null : Ui.badge(this, 44), sb ? "Sunflower Seeds Native" : "Sunflower Seeds Native", sb ? null : dev.peanuts.update.Shown.version(Prefs.buildId()), trailing)));
         if (sb) Ui.add(content, scoreboardStatus(), 16);   // the build identifier under the title (Prefs.buildId, the part of the overlay's build tag after the app's name), so a screenshot of Home names its build; Settings › About has the full tag   // rebrand; homeHeader: the build line is no focus stop
         dev.peanuts.ui.BottomScreen.home(this, () -> page(true));   // bottom screen (dev.peanuts.ui.BottomScreen)
         if (!dev.peanuts.ui.Scoreboard.ON) Ondevice.attach(this, content, content.getChildCount());   // PEANUTS(sunflower): no on-device build card (packs come from the PC)   // a game being prepared and its progress (hidden when there is none)
@@ -564,7 +564,7 @@ public final class MainActivity extends Activity {
         String basedOn = dev.peanuts.ui.Scoreboard.ON
                 ? "Sunflower Seeds Native is a fork of Peanuts Native by igawa6 (GPL-3.0), itself a fork of Banana Native by moceure (GPL-3.0), which is based on nxnative by seedds. Companions run on the Eden Duo runtime. LSFG from Eden (GPL-3.0). ZeroFG by hy300leosquizz and the ZeroFG contributors (Apache-2.0)."
                 : !BuildConfig.NX_PEANUTS_ID.isEmpty()   // the fork credits Banana Native and its maker first (a Peanuts build, whatever its -PnxAppId)
-                ? "Peanuts Native is a fork of Banana Native by moceure (GPL-3.0), which is based on nxnative by seedds. Companions run on the Eden Duo runtime. LSFG from Eden (GPL-3.0). ZeroFG by hy300leosquizz and the ZeroFG contributors (Apache-2.0)."
+                ? "Sunflower Seeds Native is a fork of Banana Native by moceure (GPL-3.0), which is based on nxnative by seedds. Companions run on the Eden Duo runtime. LSFG from Eden (GPL-3.0). ZeroFG by hy300leosquizz and the ZeroFG contributors (Apache-2.0)."
                 : "Based on nxnative by seedds. LSFG from Eden (GPL-3.0). ZeroFG by hy300leosquizz and the ZeroFG contributors (Apache-2.0).";
         TextView t = Ui.small(this, "Games in this app:" + ids + "\n\n" + basedOn + (BuildConfig.NX_LSFG ? "" : " Built without LSFG.") + (BuildConfig.NX_ZEROFG ? "" : " Built without ZeroFG."));   // basedOn above
         t.setTextIsSelectable(true);

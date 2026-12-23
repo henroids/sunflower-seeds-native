@@ -245,7 +245,7 @@ public final class GameCatalogPage extends Activity {
         v.setScaleType(ImageView.ScaleType.CENTER_CROP);
         v.setBackground(PUi.round(PUi.col(this, R.color.pn_tint), PUi.dp(this, 16), 0, 0));
         v.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View x, Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), PUi.dp(x.getContext(), 16)); }
+            @Override public void getOutline(View x, Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), dev.peanuts.ui.Scoreboard.radius(PUi.dp(x.getContext(), 16))); }
         });
         v.setClipToOutline(true);
         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

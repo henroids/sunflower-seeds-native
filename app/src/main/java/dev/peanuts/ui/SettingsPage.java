@@ -237,6 +237,7 @@ public final class SettingsPage {
         title.setPadding(PUi.dp(a, 14), 0, PUi.dp(a, 8), 0);
         h.addView(title, PUi.weight());
         h.addView(iconButton(a, "search", R.drawable.ic_search, "Search settings", v -> openSearch(a)));
+        Scoreboard.strip(a, h, title);   // PEANUTS(sunflower): the scoreboard's purple strip
         col.addView(h);
         if (!tablet) { overview(a, col); return col; }
         int avail = Math.min(a.getResources().getConfiguration().screenWidthDp, PAGE_DP) - 40;
@@ -327,15 +328,15 @@ public final class SettingsPage {
         LinearLayout t = new LinearLayout(a);
         t.setOrientation(LinearLayout.VERTICAL);
         t.setPadding(PUi.dp(a, 14), 0, PUi.dp(a, 8), 0);
-        t.addView(PUi.text(a, "Peanuts Native", 20, R.color.pn_text, 800));
+        t.addView(PUi.text(a, "Sunflower Seeds Native", 20, R.color.pn_text, 800));
         TextView line = PUi.text(a, "", 13, R.color.pn_text_2, 400);
         PUi.add(t, line, 2);
         c.addView(t, PUi.weight());
         c.addView(chevron(a));
         Runnable g = () -> {
             long n = Cracked.total(a);
-            line.setText(n > 0 ? AboutPage.number(n) + (n == 1 ? " peanut cracked" : " peanuts cracked") : SettingsSections.brief(s));
-            c.setContentDescription(s.label + ", Peanuts Native. " + line.getText());
+            line.setText(n > 0 ? AboutPage.number(n) + (n == 1 ? " sunflower seed chewed" : " sunflower seeds chewed") : SettingsSections.brief(s));
+            c.setContentDescription(s.label + ", Sunflower Seeds Native. " + line.getText());
         };
         g.run();
         glances.add(g);
@@ -824,6 +825,7 @@ public final class SettingsPage {
         title.setAccessibilityHeading(true);
         title.setPadding(PUi.dp(a, 12), 0, 0, 0);
         h.addView(title, PUi.weight());
+        Scoreboard.strip(a, h, title);   // PEANUTS(sunflower): the scoreboard's purple strip
         col.addView(h);
         LinearLayout card = PUi.listCard(a);
         int p = PUi.dp(a, 5);

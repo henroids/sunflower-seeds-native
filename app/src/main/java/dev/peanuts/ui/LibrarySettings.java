@@ -82,10 +82,10 @@ public final class LibrarySettings {
         if (played != null) { PUi.Setting pr = new PUi.Setting(a, "⏱️", "Played", null).value(played); pr.view.setClickable(false); pr.view.setFocusable(false); card.addView(pr.view); }
         // Home view (Settings › App › Look): how Home shows the games; the five at once, as the View button held on Home (Library.chooseView)
         homeViewRow = new PUi.Setting(a, "", "Home view", Haptics.on(Haptics.Word.TICK, v -> Library.chooseView(a, LibrarySettings::refreshRows))).chevron(a);   // no emoji: its tile is the "library" icon (SettingsSections)
-        card.addView(homeViewRow.view);
+        if (!Scoreboard.ON) card.addView(homeViewRow.view);   // PEANUTS(sunflower): the scoreboard look shows each game as a card, whatever the view
         // Theme: the Theme page (dev.peanuts.ui.ThemePage), the chosen theme's name as the value
         themeRow = new PUi.Setting(a, "🎨", "Theme", Haptics.on(Haptics.Word.TICK, v -> ThemePage.open(a))).chevron(a);
-        card.addView(themeRow.view);
+        if (!Scoreboard.ON) card.addView(themeRow.view);   // PEANUTS(sunflower): the scoreboard look is the one theme (Themes.current)
         // Haptics and Motion: each row is its own switch between two values, System (the default: what Android's settings say) and the quieter one
         hapticsRow = new PUi.Setting(a, "📳", "Haptics", v -> {
             boolean off = !PeanutsPrefs.hapticsOff(a);
@@ -246,14 +246,14 @@ public final class LibrarySettings {
         card.addView(devRow.view);
         // amiibo for every game (dev.peanuts.amiibo.AmiiboSwitch; SettingsSections puts the row under Users › amiibo): off by default, a game's own switch
         // in its Game options comes first
-        PUi.Setting amiibo = new PUi.Setting(a, "", "amiibo", null).value("Games find your amiibo on Peanuts' stand, from their next start. Off: they find none, as before.")
+        PUi.Setting amiibo = new PUi.Setting(a, "", "amiibo", null).value("Games find your amiibo on Sunflower Seeds' stand, from their next start. Off: they find none, as before.")
                 .toggle(a, dev.peanuts.amiibo.AmiiboSwitch.all(a), (b, on) -> { Feel.toggled(b, on); dev.peanuts.amiibo.AmiiboSwitch.all(a, on); });
         amiibo.view.setOnClickListener(v -> amiibo.toggle.toggle());
         card.addView(amiibo.view);
         // amiibo pictures (dev.peanuts.amiibo.AmiiboPictures, under Users › amiibo with amiibo): off by default, says where the pictures are downloaded
         // from, nothing downloaded until on (and while amiibo is off everywhere: AmiiboSwitch.picturesOn)
         PUi.Setting pics = new PUi.Setting(a, "", "amiibo pictures", null)
-                .value("Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it. Off: Peanuts' own card, nothing downloaded.")
+                .value("Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it. Off: Sunflower Seeds' own card, nothing downloaded.")
                 .toggle(a, dev.peanuts.amiibo.AmiiboSwitch.pictures(a), (b, on) -> { Feel.toggled(b, on); dev.peanuts.amiibo.AmiiboSwitch.pictures(a, on); });
         pics.view.setOnClickListener(v -> pics.toggle.toggle());
         card.addView(pics.view);

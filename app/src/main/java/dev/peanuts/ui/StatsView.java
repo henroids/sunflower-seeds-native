@@ -260,7 +260,7 @@ public final class StatsView extends FrameLayout {
         big.setGravity(simple ? Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL : Gravity.BOTTOM);
         TextView fpsView = PUi.text(c, "--", side ? 72 : stacked ? 100 : 52, R.color.pn_accent, 500);   // Simple: 72 sp, so "120" and FPS fit the Thor's 160 dp card
         fpsView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, side ? 72 : stacked ? 100 : 52);   // dp, not sp: the number keeps its size with a larger system font
-        fpsView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));   // medium, as the top screen panel
+        fpsView.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));   // medium, as the top screen panel
         fpsView.setIncludeFontPadding(false);
         fps = new Num(fpsView, v -> String.format(Locale.ROOT, "%.0f", v), "--", 2f);
         big.addView(fpsView);
@@ -295,7 +295,7 @@ public final class StatsView extends FrameLayout {
         fpsGame.setVisibility(View.GONE);
         // Simple: the pill on a line of its own under the frame rate, centred (beside a 100 sp number it was squeezed to a letter a line)
         TextView paceView = PUi.text(c, "", 20, R.color.pn_text, 500);
-        paceView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));   // medium, as the top screen panel
+        paceView.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));   // medium, as the top screen panel
         paceView.setIncludeFontPadding(false);
         pace = new Num(paceView, v -> Math.round(v) + "%", "\u2014", 3f);
         paceView.setOnLongClickListener(v -> { explain(v, "pace"); return true; });
@@ -1088,7 +1088,7 @@ public final class StatsView extends FrameLayout {
         TextView bn = PUi.text(c, "Brightness", 16, R.color.pn_text, 400), bl = PUi.text(c, PeanutsPrefs.statsBrightness(getContext()) + " %", 16, R.color.pn_text, 400);
         bn.setTextColor(text);
         bl.setTextColor(text);
-        bl.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        bl.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         brow.addView(bn, PUi.weight());
         brow.addView(bl, PUi.wrap());
         PUi.add(col, brow, 4);
@@ -1269,7 +1269,7 @@ public final class StatsView extends FrameLayout {
         TextView v = PUi.text(c, "—", bigTiles ? 28 : 16, R.color.pn_text, 500);   // Simple: a step under the frame rate, which leads
         if (bigTiles) v.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 28);   // dp, not sp: as the frame rate
         v.setTextColor(text);
-        v.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));   // medium, as the top screen panel
+        v.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));   // medium, as the top screen panel
         v.setSingleLine(true);
         t.addView(v);
         LinearLayout l = PUi.row(c);
@@ -1507,9 +1507,9 @@ public final class StatsView extends FrameLayout {
         @Override protected void onDraw(Canvas c) {
             float w = getWidth(), h = getHeight();
             r.set(0, 0, w, h);
-            c.drawRoundRect(r, h / 2, h / 2, back);
-            if (behind > share) { r.set(0, 0, w * behind, h); c.drawRoundRect(r, h / 2, h / 2, under); }
-            if (share > 0f) { r.set(0, 0, w * share, h); c.drawRoundRect(r, h / 2, h / 2, fill); }
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2), dev.peanuts.ui.Scoreboard.radius(h / 2), back);
+            if (behind > share) { r.set(0, 0, w * behind, h); c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2), dev.peanuts.ui.Scoreboard.radius(h / 2), under); }
+            if (share > 0f) { r.set(0, 0, w * share, h); c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2), dev.peanuts.ui.Scoreboard.radius(h / 2), fill); }
             if (top > share + 0.01f) {   // the peak, above where the bar is now
                 float half = PUi.dp(getContext(), 1), x = Math.max(half, Math.min(w - half, w * top));
                 r.set(x - half, 0, x + half, h);
@@ -1667,7 +1667,7 @@ public final class StatsView extends FrameLayout {
             bar.setColor(lv == 0 ? normal : lv == 1 ? warnYellow : warnRed);
             bar.setAlpha(Math.round(255 * Math.max(0.12f, Math.min(1f, x / fade))));   // the older bars fade towards the left
             r.set(x, h - bh, x + bw, h);
-            c.drawRoundRect(r, rad, rad, bar);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(rad), dev.peanuts.ui.Scoreboard.radius(rad), bar);
         }
     }
 

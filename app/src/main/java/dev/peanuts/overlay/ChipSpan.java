@@ -12,7 +12,7 @@ import android.text.style.ReplacementSpan;
  * gets room above and below its text, and keeps a ring of the pill's grey round itself. Every size follows the text's, Size's RelativeSizeSpan included.
  */
 final class ChipSpan extends ReplacementSpan {
-    private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    private static final Typeface MEDIUM = dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     private final int color;
 
     ChipSpan(int color) { this.color = color; }
@@ -41,7 +41,7 @@ final class ChipSpan extends ReplacementSpan {
         RectF r = new RectF(l, y + f.ascent - padY(paint), l + w, y + f.descent + padY(paint));
         Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
         bg.setColor((color & 0xFFFFFF) | 0x26000000);   // about 15 %, as Look's tinted highlight
-        c.drawRoundRect(r, r.height() / 2f, r.height() / 2f, bg);
+        c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(r.height() / 2f), dev.peanuts.ui.Scoreboard.radius(r.height() / 2f), bg);
         String s = text.subSequence(start, end).toString();
         int cut = s.lastIndexOf(' ') + 1;   // the number, then the unit a little quieter
         t.setColor(color);

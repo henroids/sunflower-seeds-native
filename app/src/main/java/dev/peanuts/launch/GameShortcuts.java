@@ -106,7 +106,7 @@ public final class GameShortcuts {
         String letter = n.isEmpty() ? "?" : n.substring(0, n.offsetByCodePoints(0, 1)).toUpperCase(Locale.ROOT);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(c.getColor(R.color.pn_on_primary));
-        p.setTypeface(Typeface.create(Typeface.DEFAULT, 800, false));
+        p.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.DEFAULT, 800, false)));
         p.setTextSize(size * 0.36f);
         p.setTextAlign(Paint.Align.CENTER);
         Rect r = new Rect();

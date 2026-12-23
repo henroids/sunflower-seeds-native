@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PEANUTS(sunflower): the Sunflower Seeds apps' solid in-game icon for Peanuts' peanut (the same name, so this overlay's wins): a sunflower seed with its light middle stripe -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12 2.5C15 2.5 17 4.8 16.8 8.1C16.6 12.2 14.3 16.6 12 21.5C9.7 16.6 7.4 12.2 7.2 8.1C7 4.8 9 2.5 12 2.5Z" android:fillColor="?attr/pnSolidBase"
+        android:strokeColor="?attr/pnSolidBase" android:strokeWidth="0.6" android:strokeLineJoin="round"/>
+    <path android:pathData="M12 5.4L12 17.6" android:strokeColor="?attr/pnSolidAccent" android:strokeWidth="1.8" android:strokeLineCap="round"/>
+</vector>

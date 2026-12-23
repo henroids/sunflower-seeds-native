@@ -16,6 +16,7 @@ public final class CrackingPeanut extends View {
     private final PeanutArt art = new PeanutArt();
     private ValueAnimator anim;
     private float crackT, swing, deg;
+    private android.graphics.drawable.Drawable seed;   // PEANUTS(sunflower): Scoreboard.seed on the scoreboard look
 
     public CrackingPeanut(Context c) {
         super(c);
@@ -46,6 +47,15 @@ public final class CrackingPeanut extends View {
     }
 
     @Override protected void onDraw(Canvas c) {
+        if (seed == null && Scoreboard.ON) seed = Scoreboard.seed(getContext());
+        if (seed != null) {   // PEANUTS(sunflower): the scoreboard look's bulb seed, lighting up from the bottom as the peanut would crack, in place of the peanut
+            int side = Math.min(getWidth(), getHeight()), x = (getWidth() - side) / 2, y = (getHeight() - side) / 2;
+            seed.setBounds(x, y, x + side, y + side);
+            seed.setAlpha(60); seed.draw(c);
+            c.save(); c.clipRect(x, y + side * (1f - crackT), x + side, y + side);
+            seed.setAlpha(255); seed.draw(c); c.restore();
+            return;
+        }
         float s = Math.min(getWidth(), getHeight()) / 108f;
         c.save();
         c.translate(getWidth() / 2f - 54 * s, getHeight() / 2f - 56 * s);

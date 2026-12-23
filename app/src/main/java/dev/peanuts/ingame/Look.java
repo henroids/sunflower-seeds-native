@@ -18,9 +18,15 @@ public final class Look {
     private Look() {}
 
     // The panel (SidePanel, ModsTab): the sheet, a row, a chip, text, quiet text, the yellow and the text on it
-    public static final int SHEET = 0xF5202124, ROW = 0xFF2D2E31, CHIP = 0xFF3A3B3E, TEXT = 0xFFE8EAED, QUIET = 0xFFB0B3B8, YELLOW = 0xFFFFD54F, ON_YELLOW = 0xFF2A1D0C;
+    // PEANUTS(sunflower): on the scoreboard look (dev.peanuts.ui.Scoreboard) its colours: the near-black board, olive cells and lines, pale green text, the mint for
+    // the selection and the lavender for the section heads
+    private static final boolean SB = dev.peanuts.ui.Scoreboard.ON;
+    public static final int SHEET = SB ? 0xF5060805 : 0xF5202124, ROW = SB ? 0xFF0B0F09 : 0xFF2D2E31, CHIP = SB ? 0xFF141A10 : 0xFF3A3B3E, TEXT = SB ? 0xFFE6EEC6 : 0xFFE8EAED,
+            QUIET = SB ? 0xFF8A937A : 0xFFB0B3B8, YELLOW = SB ? 0xFFBFF2CC : 0xFFFFD54F, ON_YELLOW = SB ? 0xFF060805 : 0xFF2A1D0C;
+    // PEANUTS(sunflower): the cream of a chosen word, the deep brown of a card's ground and the sand of its small print, as the scoreboard's pale green, board and label grey
+    public static final int CREAM = SB ? 0xFFE6EEC6 : 0xFFFFF1D2, DEEP = SB ? 0xFF060805 : 0xFF17130C, SAND = SB ? 0xFF8A937A : 0xFFD8CBAE;
     // The rail: its ground, its edge, the selected block (peanut brown); a section head (peanut tan); a line that went wrong; the scrim over the game
-    public static final int RAIL = 0xFF151618, RAIL_EDGE = 0xFF2A2B2E, PEANUT = 0xFF4A3920, TAN = 0xFFCDB48C, BAD = 0xFFFF9670, SCRIM = 0x66000000, HAIRLINE = 0xFF3A3B3E;
+    public static final int RAIL = SB ? 0xFF0B0F09 : 0xFF151618, RAIL_EDGE = SB ? 0xFF2E3524 : 0xFF2A2B2E, PEANUT = SB ? 0xFF5A59A6 : 0xFF4A3920, TAN = SB ? 0xFFD9D4F5 : 0xFFCDB48C, BAD = 0xFFFF9670, SCRIM = 0x66000000, HAIRLINE = SB ? 0xFF2E3524 : 0xFF3A3B3E;
 
     /** The solid icons' colours: REST (the rail, not selected), SELECTED (the selected tab), MENU (the game menu's rows, the back button) */
     public enum Ink {
@@ -76,7 +82,7 @@ public final class Look {
     public static GradientDrawable round(int fill, float radiusPx) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fill);
-        d.setCornerRadius(radiusPx);
+        d.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(radiusPx));
         return d;
     }
 
@@ -85,7 +91,7 @@ public final class Look {
         GradientDrawable d = new GradientDrawable();
         d.setColor(0x26FFD54F);
         d.setStroke(Math.round(2.5f * c.getResources().getDisplayMetrics().density), YELLOW);
-        d.setCornerRadius(radiusDp * c.getResources().getDisplayMetrics().density);
+        d.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(radiusDp * c.getResources().getDisplayMetrics().density));
         return d;
     }
 

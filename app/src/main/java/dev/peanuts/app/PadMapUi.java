@@ -103,7 +103,7 @@ final class PadMapUi {
             left.setPadding(Look.dp(a, 10), Look.dp(a, 8), Look.dp(a, 10), Look.dp(a, 8));
             left.addView(view, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, side ? 0 : Look.dp(a, 170), side ? 1 : 0));
             says.setTextSize(14);
-            says.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            says.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
             says.setGravity(Gravity.CENTER);
             says.setMinHeight(Look.dp(a, 32));
             says.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -193,7 +193,7 @@ final class PadMapUi {
         private void say(String s, boolean now) {
             int n = m.moved(base);
             says.setText(s != null ? s : n == 0 ? where + ", from the next start" : n + (n == 1 ? " button changed" : " buttons changed"));
-            says.setTextColor(now ? Look.YELLOW : s != null ? 0xFFFFF1D2 : Look.QUIET);
+            says.setTextColor(now ? Look.YELLOW : s != null ? dev.peanuts.ingame.Look.CREAM : Look.QUIET);
         }
 
         private void refresh() { for (Cell c : cells) c.set(); }
@@ -255,7 +255,7 @@ final class PadMapUi {
                 t.setText(s);
                 t.setTextSize(12);
                 t.setTypeface(Typeface.DEFAULT_BOLD);
-                t.setTextColor(0xFFFFF1D2);
+                t.setTextColor(dev.peanuts.ingame.Look.CREAM);
                 t.setGravity(Gravity.CENTER);
                 t.setIncludeFontPadding(false);
                 t.setSingleLine(true);
@@ -274,7 +274,7 @@ final class PadMapUi {
                 int s = source(sw);
                 boolean wait = waiting == sw, changed = s < 0 || base.target[s] != sw;
                 to.setText(wait ? "Press" : printed(s));
-                to.setTextColor(wait ? Look.YELLOW : 0xFFFFF1D2);
+                to.setTextColor(wait ? Look.YELLOW : dev.peanuts.ingame.Look.CREAM);
                 to.setBackground(edge(wait ? 0 : changed ? 0xFF6B5426 : 0xFF17181A, wait ? Look.YELLOW : changed ? Look.YELLOW : 0xFF55565B));
                 setAlpha(waiting >= 0 && !wait ? 0.4f : 1);
                 setContentDescription("Switch " + PadMap.SWITCH_NAMES[sw] + (wait ? ", waiting for a press" : ", pressed with " + printed(s)));

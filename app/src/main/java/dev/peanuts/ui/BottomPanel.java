@@ -469,7 +469,7 @@ public final class BottomPanel extends Presentation {
         track.addView(crFill, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         track.setClipToOutline(true);
         track.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View v, android.graphics.Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), v.getHeight() / 2f); }
+            @Override public void getOutline(View v, android.graphics.Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(v.getHeight() / 2f)); }
         });
         PUi.add(next, track, 6, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, PUi.dp(c, 8)));
         PUi.add(col, next, 12);
@@ -1053,7 +1053,7 @@ public final class BottomPanel extends Presentation {
             size = PUi.dp(c, diameterDp);
             disc.setColor(ink);
             letter.setColor(cut);
-            letter.setTypeface(Typeface.create(Typeface.SANS_SERIF, 800, false));
+            letter.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, 800, false)));
             letter.setTextSize(PUi.dp(c, 12f * diameterDp / 22 * (this.key.length() > 1 && !isShape() ? 0.8f : 1f)));
             letter.setTextAlign(Paint.Align.CENTER);
             line.setColor(cut);

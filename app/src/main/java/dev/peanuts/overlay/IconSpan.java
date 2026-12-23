@@ -56,9 +56,9 @@ final class IconSpan extends ReplacementSpan {
                 break;
             }
             case BATTERY:
-                canvas.drawRoundRect(new RectF(3.5f, 7f, 18.5f, 17f), 2f, 2f, line);
+                canvas.drawRoundRect(new RectF(3.5f, 7f, 18.5f, 17f), dev.peanuts.ui.Scoreboard.radius(2f), dev.peanuts.ui.Scoreboard.radius(2f), line);
                 canvas.drawLine(21f, 10.5f, 21f, 13.5f, line);
-                canvas.drawRoundRect(new RectF(6.5f, 10f, 13f, 14f), 0.75f, 0.75f, fill);
+                canvas.drawRoundRect(new RectF(6.5f, 10f, 13f, 14f), dev.peanuts.ui.Scoreboard.radius(0.75f), dev.peanuts.ui.Scoreboard.radius(0.75f), fill);
                 break;
             case POWER: {
                 Path bolt = new Path();
@@ -68,13 +68,13 @@ final class IconSpan extends ReplacementSpan {
                 break;
             }
             case GAME:
-                canvas.drawRoundRect(new RectF(3f, 7.5f, 21f, 17.5f), 4f, 4f, line);
+                canvas.drawRoundRect(new RectF(3f, 7.5f, 21f, 17.5f), dev.peanuts.ui.Scoreboard.radius(4f), dev.peanuts.ui.Scoreboard.radius(4f), line);
                 canvas.drawLine(8f, 10.5f, 8f, 14.5f, line);
                 canvas.drawLine(6f, 12.5f, 10f, 12.5f, line);
                 canvas.drawCircle(16f, 12.5f, 1.75f, fill);
                 break;
             default:
-                canvas.drawRoundRect(new RectF(3f, 8f, 21f, 16f), 1f, 1f, line);
+                canvas.drawRoundRect(new RectF(3f, 8f, 21f, 16f), dev.peanuts.ui.Scoreboard.radius(1f), dev.peanuts.ui.Scoreboard.radius(1f), line);
                 for (float px : new float[] {7f, 11f, 15f, 19f}) canvas.drawLine(px, 16f, px, 18.5f, line);
                 for (float px : new float[] {6.5f, 10.5f, 14.5f}) canvas.drawRect(px, 10.5f, px + 3f, 13.5f, fill);
                 break;

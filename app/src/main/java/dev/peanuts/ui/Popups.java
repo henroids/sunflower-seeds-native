@@ -253,7 +253,7 @@ public final class Popups {
     private static void frame(Canvas c, Screen s, int w, int h, int tint, Paint fill) {
         float r = s.radius, ln = s.line;
         fill.setColor(Look.SHEET);
-        c.drawRoundRect(0, 0, w, h, r, r, fill);
+        c.drawRoundRect(0, 0, w, h, dev.peanuts.ui.Scoreboard.radius(r), dev.peanuts.ui.Scoreboard.radius(r), fill);
         c.save();
         switch (s.edge) {
             case TOP: c.clipRect(0, 0, w, ln); break;
@@ -262,7 +262,7 @@ public final class Popups {
             case RIGHT: c.clipRect(w - ln, 0, w, h); break;
         }
         fill.setColor(tint);
-        c.drawRoundRect(0, 0, w, h, r, r, fill);
+        c.drawRoundRect(0, 0, w, h, dev.peanuts.ui.Scoreboard.radius(r), dev.peanuts.ui.Scoreboard.radius(r), fill);
         c.restore();
     }
 
@@ -300,7 +300,7 @@ public final class Popups {
             dir = place < 3 ? 1 : -1;
             max = MAX[pick(a, "popups_at_once", MAX.length, 0)];
             paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, SP[pick(a, "popups_size", SP.length, 1)], a.getResources().getDisplayMetrics()));
-            paint.setTypeface(Typeface.create(Typeface.DEFAULT, 500, false));
+            paint.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.DEFAULT, 500, false)));
             paint.setColor(Look.TEXT);
             L = paint.getFontSpacing();
             one = Math.round(L * 1.92f);   // the card with one line, without its line
@@ -663,11 +663,11 @@ public final class Popups {
         @Override protected void onDraw(Canvas c) {
             float u = h / 64f, mid = w / 2f, bottom = 46 * u;
             fill.setColor(Look.SHEET);
-            c.drawRoundRect(0, 0, w, h, s.radius, s.radius, fill);
+            c.drawRoundRect(0, 0, w, h, dev.peanuts.ui.Scoreboard.radius(s.radius), dev.peanuts.ui.Scoreboard.radius(s.radius), fill);
             for (int i = 0; i < 3; i++) {   // 8 units wide, 12 apart, 10, 20 and 30 high
                 float x = mid + (i - 1) * 12 * u - 4 * u;
                 fill.setColor(i == 0 ? Look.BAD : (Look.QUIET & 0x00FFFFFF) | 0x59000000);
-                c.drawRoundRect(x, bottom - (10 + 10 * i) * u, x + 8 * u, bottom, 2 * u, 2 * u, fill);
+                c.drawRoundRect(x, bottom - (10 + 10 * i) * u, x + 8 * u, bottom, dev.peanuts.ui.Scoreboard.radius(2 * u), dev.peanuts.ui.Scoreboard.radius(2 * u), fill);
             }
         }
     }

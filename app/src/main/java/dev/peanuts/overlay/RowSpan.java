@@ -31,7 +31,7 @@ final class RowSpan extends ReplacementSpan {
      */
     static int edge(float size) { return Math.round(PAD * size + 2f * android.content.res.Resources.getSystem().getDisplayMetrics().density); }
 
-    private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    private static final Typeface MEDIUM = dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL));
 
     private static Paint face(Paint p, boolean bold) {
         p.setTypeface(bold ? MEDIUM : Typeface.DEFAULT);

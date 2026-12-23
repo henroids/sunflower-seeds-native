@@ -77,7 +77,7 @@ public final class FilterPick {
         pic.setBackground(Look.round(0xFF17181A, Look.dp(c, 10)));
         t.addView(pic, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
         TextView n = Pop.text(c, name, 13, Look.TEXT);
-        n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        n.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         n.setGravity(Gravity.CENTER);
         n.setPadding(0, Look.dp(c, 4), 0, Look.dp(c, 4));
         t.addView(n);

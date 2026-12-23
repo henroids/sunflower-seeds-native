@@ -47,7 +47,7 @@ public final class OverlayLook {
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
         TextView t = Pop.text(a, "Position", 15, Look.TEXT), now = Pop.text(a, HudSettings.SPOT_NAMES[HudSettings.spot(a)], 13, Look.QUIET);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         words.addView(t);
         words.addView(now);
         place.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -85,7 +85,7 @@ public final class OverlayLook {
         o.setClickable(true);
         o.addView(new Art(c, kind), new LinearLayout.LayoutParams(Look.dp(c, 56), Look.dp(c, 28)));
         TextView n = Pop.text(c, name, 13, Look.QUIET);
-        n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        n.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         n.setPadding(0, Look.dp(c, 6), 0, 0);
         n.setGravity(Gravity.CENTER);
         o.addView(n);
@@ -114,11 +114,11 @@ public final class OverlayLook {
             float k = getWidth() / 56f;
             c.scale(k, k);
             p.setColor(0xFF0E0F11);
-            if (kind == 0) c.drawRoundRect(1, 7, 55, 21, 7, 7, p);
-            else if (kind == 1) c.drawRoundRect(6, 0, 50, 28, 4, 4, p);
+            if (kind == 0) c.drawRoundRect(1, 7, 55, 21, dev.peanuts.ui.Scoreboard.radius(7), dev.peanuts.ui.Scoreboard.radius(7), p);
+            else if (kind == 1) c.drawRoundRect(6, 0, 50, 28, dev.peanuts.ui.Scoreboard.radius(4), dev.peanuts.ui.Scoreboard.radius(4), p);
             p.setColor(ink);
             float[] r = INK[kind];
-            for (int i = 0; i < r.length; i += 4) c.drawRoundRect(r[i], r[i + 1], r[i + 2], r[i + 3], 1, 1, p);
+            for (int i = 0; i < r.length; i += 4) c.drawRoundRect(r[i], r[i + 1], r[i + 2], r[i + 3], dev.peanuts.ui.Scoreboard.radius(1), dev.peanuts.ui.Scoreboard.radius(1), p);
         }
     }
 
@@ -198,7 +198,7 @@ public final class OverlayLook {
             for (int i = 0; i < 6; i++) c.drawCircle(in + mw / 2 + (w - 2 * in - mw) * (i % 3) / 2, in + mh / 2 + (h - 2 * in - mh) * (i / 3), 2.5f * d, p);
             p.setColor(Look.YELLOW);
             float l = in + (w - 2 * in - mw) * x.at / 2, t = in + (h - 2 * in - mh) * y.at;
-            c.drawRoundRect(l, t, l + mw, t + mh, mh / 2, mh / 2, p);
+            c.drawRoundRect(l, t, l + mw, t + mh, dev.peanuts.ui.Scoreboard.radius(mh / 2), dev.peanuts.ui.Scoreboard.radius(mh / 2), p);
         }
     }
 }

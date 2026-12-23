@@ -29,9 +29,9 @@ public final class PanelPolish {
     private static final String DONE = "pn_polish";
     // The rows already moved clear of the focus frame: a weak set, not a keyed tag, so this class needs no R (packer/tests/test_android_hud compiles it alone)
     private static final java.util.Set<View> INSET = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
-    private static final int ACCENT = 0xFFFFD54F;   // SidePanel.FOCUS, the selected tab's colour
+    private static final int ACCENT = dev.peanuts.ingame.Look.YELLOW;   // SidePanel.FOCUS, the selected tab's colour
     private static final int HEAD = 0xFFCDB48C;   // peanut tan: the section heads (dev.peanuts.ingame.Look.TAN)
-    private static final int TRACK = 0xFF2D2E31, PEANUT = 0xFF4A3920, CREAM = 0xFFFFF1D2, QUIET = 0xFFB0B3B8;   // a choice's track, its chosen part (the rail's block)
+    private static final int TRACK = dev.peanuts.ingame.Look.ROW, PEANUT = dev.peanuts.ingame.Look.PEANUT, CREAM = dev.peanuts.ingame.Look.CREAM, QUIET = dev.peanuts.ingame.Look.QUIET;   // a choice's track, its chosen part (the rail's block)
     private static final java.util.regex.Pattern VALUED = java.util.regex.Pattern.compile("^(\\D+?)\\s+(\\d.*)$");
 
     public static void apply(View root) {
@@ -89,7 +89,7 @@ public final class PanelPolish {
             b.setMaxLines(1);   // not setSingleLine: its horizontal scrolling moves the foreground (SidePanel's focus frame) out of sight
             b.setMinHeight(Math.round(38 * dp));
             b.setPadding(Math.round(8 * dp), 0, Math.round(8 * dp), 0);
-            b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            b.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
             b.setTextColor(new ColorStateList(new int[][] {{android.R.attr.state_checked}, {-android.R.attr.state_enabled}, {}}, new int[] {CREAM, 0x66B0B3B8, QUIET}));
             StateListDrawable bg = new StateListDrawable();
             bg.addState(new int[] {android.R.attr.state_checked}, pill(PEANUT, 0, dp, 9));
@@ -249,7 +249,7 @@ public final class PanelPolish {
     private static GradientDrawable pill(int fill, int stroke, float dp, float radius) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fill);
-        d.setCornerRadius(radius * dp);
+        d.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(radius * dp));
         if (stroke != 0) d.setStroke(Math.round(dp), stroke);
         return d;
     }
@@ -294,7 +294,7 @@ public final class PanelPolish {
         row.setPadding(0, Math.round(6 * dp), 0, 0);
         TextView name = new TextView(g.getContext()), value = new TextView(g.getContext());
         for (TextView t : new TextView[] {name, value}) { t.setTextSize(TypedValue.COMPLEX_UNIT_PX, label.getTextSize()); t.setTextColor(0xFFE8EAED); t.setSingleLine(true); }
-        value.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        value.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         row.addView(value, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         Runnable split = () -> {
@@ -333,7 +333,7 @@ public final class PanelPolish {
         b.setStateListAnimator(null);
         b.setBackground(pill(0xFF3A3B3E, 0, dp, 999));
         b.setTextColor(0xFFE8EAED);
-        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        b.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         b.setMinHeight(Math.round(38 * dp));
         b.setMinimumHeight(Math.round(38 * dp));
         b.setPadding(Math.round(18 * dp), 0, Math.round(18 * dp), 0);

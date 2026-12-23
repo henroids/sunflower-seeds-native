@@ -101,8 +101,8 @@ final class ControlsPainter {
         if (shoulder) {
             float hh = r * 0.62f;
             rect.set(x - r, y - hh, x + r, y + hh);
-            c.drawRoundRect(rect, hh, hh, fill);
-            c.drawRoundRect(rect, hh, hh, edge);
+            c.drawRoundRect(rect, dev.peanuts.ui.Scoreboard.radius(hh), dev.peanuts.ui.Scoreboard.radius(hh), fill);
+            c.drawRoundRect(rect, dev.peanuts.ui.Scoreboard.radius(hh), dev.peanuts.ui.Scoreboard.radius(hh), edge);
         } else {
             c.drawCircle(x, y, r, fill);
             c.drawCircle(x, y, r, edge);
@@ -203,7 +203,7 @@ final class ControlsPainter {
                 float[] p = rot(-a, -reach, d), q = rot(a, -a * 0.9f, d);
                 rect.set(x + Math.min(p[0], q[0]), y + Math.min(p[1], q[1]), x + Math.max(p[0], q[0]), y + Math.max(p[1], q[1]));
                 fill.setColor(argb(0.93f * clear(), 0xFFFFFF));
-                c.drawRoundRect(rect, k, k, fill);
+                c.drawRoundRect(rect, dev.peanuts.ui.Scoreboard.radius(k), dev.peanuts.ui.Scoreboard.radius(k), fill);
             }
             float[] p = rot(-s, -m + s * 0.5f, d), b = rot(0, -m - s * 0.5f, d), q = rot(s, -m + s * 0.5f, d);
             arm.reset();
@@ -277,7 +277,7 @@ final class ControlsPainter {
             c.drawPath(path, bar);
         } else {
             rect.set(x - k, y - k, x + k, y + k);
-            c.drawRoundRect(rect, k * 0.35f, k * 0.35f, bar);
+            c.drawRoundRect(rect, dev.peanuts.ui.Scoreboard.radius(k * 0.35f), dev.peanuts.ui.Scoreboard.radius(k * 0.35f), bar);
             fill.setShader(null);
             fill.clearShadowLayer();
             fill.setColor(col);
@@ -297,7 +297,7 @@ final class ControlsPainter {
         bar.setColor(argb(0.75f * t, 0xFFFFFF));
         bar.setStrokeWidth(Math.max(1.5f, 1.4f * dp));
         rect.set(x - r * 0.55f, y - r * 0.28f, x + r * 0.55f, y + r * 0.32f);
-        c.drawRoundRect(rect, r * 0.28f, r * 0.28f, bar);
+        c.drawRoundRect(rect, dev.peanuts.ui.Scoreboard.radius(r * 0.28f), dev.peanuts.ui.Scoreboard.radius(r * 0.28f), bar);
         if (!on) c.drawLine(x - r * 0.6f, y + r * 0.6f, x + r * 0.6f, y - r * 0.6f, bar);
     }
 }

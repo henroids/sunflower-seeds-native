@@ -63,7 +63,7 @@ public final class ModsTab {
         default void action(String key, String label, Runnable run) {}
     }
 
-    private static final int YELLOW = 0xFFFFD54F, ROW = 0xFF2D2E31, CHIP = 0xFF3A3B3E, TEXT = 0xFFE8EAED, QUIET = 0xFFB0B3B8, BAD_TEXT = 0xFFFF9670, BAD = 0xFF3D2016;
+    private static final int YELLOW = dev.peanuts.ingame.Look.YELLOW, ROW = dev.peanuts.ingame.Look.ROW, CHIP = dev.peanuts.ingame.Look.CHIP, TEXT = dev.peanuts.ingame.Look.TEXT, QUIET = dev.peanuts.ingame.Look.QUIET, BAD_TEXT = 0xFFFF9670, BAD = 0xFF3D2016;
     private static final Handler UI = new Handler(Looper.getMainLooper());
     static final int SEARCH_FROM = 15;
 
@@ -297,7 +297,7 @@ public final class ModsTab {
         r.setMinimumHeight(Math.round(46 * dp));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(ROW);
-        bg.setCornerRadius(12 * dp);
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(12 * dp));
         r.setBackground(bg);
         r.setFocusable(true);
         r.setClickable(true);
@@ -314,7 +314,7 @@ public final class ModsTab {
         name.setText(b.cheat.name);
         name.setTextSize(14);
         name.setTextColor(TEXT);
-        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         name.setSingleLine(true);
         name.setEllipsize(TextUtils.TruncateAt.END);
         line.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -425,7 +425,7 @@ public final class ModsTab {
         int fg, bg;
         switch (look) {
             case NOT_POSSIBLE: fg = BAD_TEXT; bg = BAD; break;
-            case HOLD: fg = 0xFF2A1D0C; bg = YELLOW; break;
+            case HOLD: fg = dev.peanuts.ingame.Look.ON_YELLOW; bg = YELLOW; break;
             case RUNNING: fg = YELLOW; bg = CHIP; break;
             default: fg = QUIET; bg = CHIP;
         }
@@ -471,7 +471,7 @@ public final class ModsTab {
 
         /** SidePanel's focus frame, round as the field is */
         @Override public void setForeground(android.graphics.drawable.Drawable d) {
-            if (d instanceof GradientDrawable) ((GradientDrawable) d).setCornerRadius(999);
+            if (d instanceof GradientDrawable) ((GradientDrawable) d).setCornerRadius(dev.peanuts.ui.Scoreboard.radius(999));
             super.setForeground(d);
         }
 
@@ -494,7 +494,7 @@ public final class ModsTab {
         b.field = new Field(c);
         b.field.setTextSize(15);
         b.field.setTextColor(TEXT);
-        b.field.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        b.field.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         b.field.setGravity(Gravity.CENTER);
         b.field.setMaxLines(1);   // not setSingleLine: its horizontal scrolling moves the foreground (the focus frame) out of sight
         b.field.setMinWidth(Math.round(72 * dp));
@@ -503,7 +503,7 @@ public final class ModsTab {
         GradientDrawable fb = new GradientDrawable();
         fb.setColor(0xFF202124);
         fb.setStroke(Math.max(1, Math.round(dp)), 0xFF5F6368);
-        fb.setCornerRadius(999);
+        fb.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(999));
         b.field.setBackground(fb);
         b.field.setFocusable(true);
         b.field.setClickable(true);
@@ -742,7 +742,7 @@ public final class ModsTab {
         r.setMinimumHeight(Math.round(46 * dp));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(ROW);
-        bg.setCornerRadius(12 * dp);
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(12 * dp));
         r.setBackground(bg);
         r.setFocusable(true);
         r.setClickable(true);
@@ -757,7 +757,7 @@ public final class ModsTab {
         name.setEllipsize(TextUtils.TruncateAt.END);
         r.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView chip = chip(c, m.misplaced() ? "Not read" : m.hasCode() ? "Needs a build" : "Next start");   // as the Mods section's (ModsSection.modRow)
-        if (m.hasCode()) { chip.setTextColor(0xFF2A1D0C); ((GradientDrawable) chip.getBackground()).setColor(YELLOW); }
+        if (m.hasCode()) { chip.setTextColor(dev.peanuts.ingame.Look.ON_YELLOW); ((GradientDrawable) chip.getBackground()).setColor(YELLOW); }
         r.addView(chip);
         Switch sw = new Switch(c);
         sw.setFocusable(false);
@@ -796,7 +796,7 @@ public final class ModsTab {
         bar.setPadding(Math.round(10 * dp), Math.round(8 * dp), Math.round(8 * dp), Math.round(8 * dp));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(YELLOW);
-        bg.setCornerRadius(12 * dp);
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(12 * dp));
         bar.setBackground(bg);
         LinearLayout col = new LinearLayout(c);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -804,12 +804,12 @@ public final class ModsTab {
         t.setText("Restart the game to apply");
         t.setTextSize(13);
         t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setTextColor(0xFF2A1D0C);
+        t.setTextColor(dev.peanuts.ingame.Look.ON_YELLOW);
         col.addView(t);
         TextView n = new TextView(c);
         n.setText("Save in the game first");
         n.setTextSize(12);
-        n.setTextColor(0xFF2A1D0C);
+        n.setTextColor(dev.peanuts.ingame.Look.ON_YELLOW);
         col.addView(n);
         bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         Button go = new Button(c);
@@ -817,8 +817,8 @@ public final class ModsTab {
         go.setAllCaps(false);
         go.setTextColor(YELLOW);
         GradientDrawable gb = new GradientDrawable();
-        gb.setColor(0xFF2A1D0C);
-        gb.setCornerRadius(999);
+        gb.setColor(dev.peanuts.ingame.Look.ON_YELLOW);
+        gb.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(999));
         go.setBackground(gb);
         go.setOnClickListener(v -> {
             AlertDialog d = dialog(s.a).setTitle("Restart the game?").setMessage("The game stops and starts again with the mods as they are now. Progress since the last save is lost.")
@@ -849,13 +849,13 @@ public final class ModsTab {
         TextView t = new TextView(c);
         t.setText(s);
         t.setTextSize(11);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         t.setTextColor(QUIET);
         t.setSingleLine(true);
         t.setPadding(Math.round(8 * dp), Math.round(3 * dp), Math.round(8 * dp), Math.round(3 * dp));
         GradientDrawable d = new GradientDrawable();
         d.setColor(CHIP);
-        d.setCornerRadius(999);
+        d.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(999));
         t.setBackground(d);
         return t;
     }

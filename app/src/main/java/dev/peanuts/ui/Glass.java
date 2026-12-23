@@ -108,7 +108,7 @@ public final class Glass {
 
         @Override public void getOutline(Outline o) {
             Rect b = getBounds();
-            o.setRoundRect(b, Math.min(radius, Math.min(b.width(), b.height()) / 2f));
+            o.setRoundRect(b, dev.peanuts.ui.Scoreboard.radius(Math.min(radius, Math.min(b.width(), b.height()) / 2f)));
             o.setAlpha(Color.alpha(color) / 255f);
         }
 
@@ -195,7 +195,7 @@ public final class Glass {
             drawRim(c);
         }
 
-        @Override public void getOutline(Outline o) { Rect b = getBounds(); o.setRoundRect(b, Math.min(radius, Math.min(b.width(), b.height()) / 2f)); o.setAlpha(0f); }
+        @Override public void getOutline(Outline o) { Rect b = getBounds(); o.setRoundRect(b, dev.peanuts.ui.Scoreboard.radius(Math.min(radius, Math.min(b.width(), b.height()) / 2f))); o.setAlpha(0f); }
     }
 
     // ---- The ring of glass (the controller's focus) ----
@@ -232,7 +232,7 @@ public final class Glass {
                 glow.setColor(alpha(accent, alpha * (0.10f / i + 0.03f)));
                 at.set(r);
                 at.inset(-i * 1.2f * d, -i * 1.2f * d);
-                c.drawRoundRect(at, rad + i * 1.2f * d, rad + i * 1.2f * d, glow);
+                c.drawRoundRect(at, dev.peanuts.ui.Scoreboard.radius(rad + i * 1.2f * d), dev.peanuts.ui.Scoreboard.radius(rad + i * 1.2f * d), glow);
             }
             if (r.top != shadedTop || r.bottom != shadedBottom) {
                 tube.setShader(new LinearGradient(0, r.top, 0, r.bottom, new int[] {0xFFFFFFFF, accent, accent}, new float[] {0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
@@ -240,12 +240,12 @@ public final class Glass {
                 shadedBottom = r.bottom;
             }
             tube.setAlpha(Math.round(255 * alpha));
-            c.drawRoundRect(r, rad, rad, tube);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(rad), dev.peanuts.ui.Scoreboard.radius(rad), tube);
             at.set(r);
             at.inset(2.1f * d, 2.1f * d);
             inner.setAlpha(Math.round(0xCC * alpha));
             float ir = Math.max(0f, rad - 2.1f * d);
-            c.drawRoundRect(at, ir, ir, inner);
+            c.drawRoundRect(at, dev.peanuts.ui.Scoreboard.radius(ir), dev.peanuts.ui.Scoreboard.radius(ir), inner);
             fleck.setColor(alpha(0xFFFFFFFF, alpha * 0.9f));   // where the light hits: a short bright stroke on the top left corner
             float x = r.left + rad * 0.35f, y = r.top + rad * 0.35f;
             if (rad > 4 * d) c.drawArc(r.left, r.top, r.left + 2 * rad, r.top + 2 * rad, 200f, 45f, false, fleck);

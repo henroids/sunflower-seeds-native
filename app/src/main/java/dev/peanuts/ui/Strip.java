@@ -73,8 +73,8 @@ public final class Strip {
             android.graphics.Rect b = getBounds();
             float h = Math.min(height, b.height()), top = b.centerY() - h / 2f, rad = h / 2f, w = b.width(), band = w * 0.45f, x0 = b.left - band + t * (w + band);
             r.set(b.left, top, b.right, top + h);
-            c.drawRoundRect(r, rad, rad, track);
-            c.drawRoundRect(r, rad, rad, lit);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(rad), dev.peanuts.ui.Scoreboard.radius(rad), track);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(rad), dev.peanuts.ui.Scoreboard.radius(rad), lit);
             if (gradient == null || gradientBand != band) {   // one shader for a band's width, moved with a matrix: nothing allocated per frame
                 gradient = new android.graphics.LinearGradient(0, 0, band, 0, new int[] {alpha(fillColor, 0f), fillColor, alpha(fillColor, 0f)}, null,
                         android.graphics.Shader.TileMode.CLAMP);

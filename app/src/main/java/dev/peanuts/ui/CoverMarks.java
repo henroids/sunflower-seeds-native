@@ -169,7 +169,7 @@ final class CoverMarks {
             tool = icon(c, "build", onBanana);
             check = icon(c, "check", PUi.col(c, R.color.pn_on_leaf));
             text.setColor(onBanana);
-            text.setTypeface(Typeface.create(Typeface.SANS_SERIF, 800, false));
+            text.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, 800, false)));
             text.setTextSize(h * 0.46f);
             this.percent = percent;
             setElevation(PUi.dp(c, 1.5f));
@@ -262,7 +262,7 @@ final class CoverMarks {
             if (edge != 0) {   // inside the pill's own bounds, so nothing is cut at its sides
                 float sw = stroke.getStrokeWidth() / 2f;
                 r.set(sw, sw, w - sw, h - sw);
-                c.drawRoundRect(r, h / 2f - sw, h / 2f - sw, stroke);
+                c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(h / 2f - sw), dev.peanuts.ui.Scoreboard.radius(h / 2f - sw), stroke);
             }
         }
 
@@ -301,7 +301,7 @@ final class CoverMarks {
             band.setColor(PUi.col(c, R.color.pn_primary));
             band.setShadowLayer(PUi.dp(c, 2), 0, PUi.dp(c, 1), 0x55000000);
             letters.setColor(PUi.col(c, R.color.pn_on_primary));
-            letters.setTypeface(Typeface.create(Typeface.SANS_SERIF, 800, false));
+            letters.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, 800, false)));
             letters.setLetterSpacing(0.12f);
             peanut = icon(c, "peanut", PUi.col(c, R.color.pn_on_primary));
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);

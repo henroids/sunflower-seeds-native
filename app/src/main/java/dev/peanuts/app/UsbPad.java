@@ -167,7 +167,7 @@ final class UsbPad {
         PadOrder.Pad p = new PadOrder.Pad(id(d), "usb:" + d.getVendorId() + ":" + d.getProductId() + ":" + (serial == null ? d.getDeviceName() : serial), name, true, true, d.getVendorId());
         Link l = new Link(p, c, f, in, out);
         links.put(p.id, l);
-        Native.note("input: USB controller " + name + String.format(" (%04x:%04x)", d.getVendorId(), d.getProductId()) + " read by Peanuts" + (out == null ? " (no motors)" : ""));
+        Native.note("input: USB controller " + name + String.format(" (%04x:%04x)", d.getVendorId(), d.getProductId()) + " read by Sunflower Seeds" + (out == null ? " (no motors)" : ""));
         host.connected(p);
         l.lights(-1);
         l.reader.start();

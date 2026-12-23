@@ -1647,9 +1647,9 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
     /** A button of the editor: 0 dark, 1 on (white), 2 the main one (yellow), 3 not usable now */
     private void drawButton(Canvas c, RectF b, String t, int style, float u) {
         fill.setColor(style == 2 ? Color.argb(230, 255, 210, 60) : style == 1 ? Color.argb(230, 255, 255, 255) : Color.argb(200, 40, 40, 40));
-        c.drawRoundRect(b, 8 * u, 8 * u, fill);
+        c.drawRoundRect(b, dev.peanuts.ui.Scoreboard.radius(8 * u), dev.peanuts.ui.Scoreboard.radius(8 * u), fill);
         line.setColor(Color.argb(style == 3 ? 90 : 220, 255, 255, 255));
-        c.drawRoundRect(b, 8 * u, 8 * u, line);
+        c.drawRoundRect(b, dev.peanuts.ui.Scoreboard.radius(8 * u), dev.peanuts.ui.Scoreboard.radius(8 * u), line);
         text.setTextSize(Math.min(15 * u, b.width() * 0.21f));
         text.setColor(style == 1 || style == 2 ? Color.BLACK : Color.argb(style == 3 ? 110 : 255, 255, 255, 255));
         c.drawText(t, b.centerX(), b.centerY() - (text.descent() + text.ascent()) / 2, text);
@@ -1666,7 +1666,7 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
         float bw = Math.min(w - 2 * m, 460 * u), bh = 3 * pad + 2 * rowH, left = (w - bw) / 2, top = ctl.y * h > h / 2f ? m : h - m - bh;
         bar.set(left, top, left + bw, top + bh);
         fill.setColor(Color.argb(225, 30, 30, 30));
-        c.drawRoundRect(bar, 10 * u, 10 * u, fill);
+        c.drawRoundRect(bar, dev.peanuts.ui.Scoreboard.radius(10 * u), dev.peanuts.ui.Scoreboard.radius(10 * u), fill);
         float y1 = top + pad, nameW = 72 * u, valW = 52 * u, btnW = rowH;
         text.setTextSize(15 * u); text.setColor(Color.WHITE);
         text.setTextAlign(Paint.Align.LEFT);
@@ -1683,8 +1683,8 @@ final class TouchControls extends View implements dev.peanuts.companion.ArrangeS
         drawButton(c, barBtn[1], BAR[1], 0, u);
         slider.set(barBtn[0].right + 14 * u, y1 + rowH / 2 - 3 * u, barBtn[1].left - 14 * u, y1 + rowH / 2 + 3 * u);
         float t = (ctl.size - ControlsDoc.SIZE_MIN) / (ControlsDoc.SIZE_MAX - ControlsDoc.SIZE_MIN), tx0 = slider.left + t * slider.width();
-        fill.setColor(Color.argb(120, 255, 255, 255)); c.drawRoundRect(slider, 3 * u, 3 * u, fill);
-        fill.setColor(Color.rgb(255, 210, 60)); rect.set(slider.left, slider.top, tx0, slider.bottom); c.drawRoundRect(rect, 3 * u, 3 * u, fill);
+        fill.setColor(Color.argb(120, 255, 255, 255)); c.drawRoundRect(slider, dev.peanuts.ui.Scoreboard.radius(3 * u), dev.peanuts.ui.Scoreboard.radius(3 * u), fill);
+        fill.setColor(Color.rgb(255, 210, 60)); rect.set(slider.left, slider.top, tx0, slider.bottom); c.drawRoundRect(rect, dev.peanuts.ui.Scoreboard.radius(3 * u), dev.peanuts.ui.Scoreboard.radius(3 * u), fill);
         c.drawCircle(tx0, slider.centerY(), 10 * u, fill);
         boolean st = ControlsDoc.STICK.equals(ctl.kind), bt = ControlsDoc.BUTTON.equals(ctl.kind), dp = ControlsDoc.DPAD.equals(ctl.kind);   // a stick's bar has
         boolean cross = dp && ControlsDoc.CROSS.equals(ctl.style);

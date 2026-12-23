@@ -60,11 +60,11 @@ final class Ui {
     static Drawable ripple(Context c, GradientDrawable shape) {
         GradientDrawable mask = new GradientDrawable();   // an opaque copy of the shape: a transparent button (QUIET) still shows its ripple
         mask.setColor(Color.BLACK);
-        mask.setCornerRadius(shape.getCornerRadius());
+        mask.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(shape.getCornerRadius()));
         return new RippleDrawable(ColorStateList.valueOf(0x336B4423), shape, mask);
     }
 
-    static Typeface face(int weight) { Typeface s = dev.peanuts.ui.Scoreboard.face(weight); return s != null ? s : Typeface.create(Typeface.SANS_SERIF, weight, false); }   // PEANUTS: Scoreboard.face (the scoreboard's font)
+    static Typeface face(int weight) { Typeface s = dev.peanuts.ui.Scoreboard.face(weight); return s != null ? s : dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, weight, false)); }   // PEANUTS: Scoreboard.face (the scoreboard's font)
 
     /** A vector icon (res/drawable/ic_*.xml) tinted with a palette color */
     static Drawable icon(Context c, int drawable, int colorRes) {
@@ -221,7 +221,7 @@ final class Ui {
         t.setBackground(ThemeParts.cover(c, d, dp(c, 16)));
         t.setTextColor(android.graphics.Color.TRANSPARENT);   // only hidden, so the letter is still there if the tile is reused for another game
         t.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View v, android.graphics.Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16))); }
+            @Override public void getOutline(View v, android.graphics.Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16)))); }
         });
         t.setClipToOutline(true);
     }

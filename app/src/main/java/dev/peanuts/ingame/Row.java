@@ -78,7 +78,7 @@ public final class Row extends LinearLayout {
         words.addView(sub);
         top.addView(words, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
         value = say(14, Look.YELLOW);
-        value.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        value.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         value.setMaxLines(1);
         value.setEllipsize(TextUtils.TruncateAt.END);
         value.setFontFeatureSettings("tnum");
@@ -200,7 +200,7 @@ public final class Row extends LinearLayout {
     private Drawable glow() {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[] {0x00FF9E3D, 0x14FFD54F, 0x3CFF9E3D});
-        g.setCornerRadius(Look.dp(c, 14));
+        g.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(Look.dp(c, 14)));
         return g;
     }
 

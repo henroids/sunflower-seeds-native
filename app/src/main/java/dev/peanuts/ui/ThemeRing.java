@@ -131,7 +131,7 @@ final class ThemeRing {
             float w = widthDp * d, h = r - w / 2, k = cornerAt(corner, r - Math.min(getBounds().width(), getBounds().height()) / 2f - w / 2);
             p.setStrokeWidth(w);
             at.set(cx - h, cy - h, cx + h, cy + h);
-            c.drawRoundRect(at, k, k, p);
+            c.drawRoundRect(at, dev.peanuts.ui.Scoreboard.radius(k), dev.peanuts.ui.Scoreboard.radius(k), p);
         }
 
         @Override public void setAlpha(int a) { alpha = a; invalidateSelf(); }

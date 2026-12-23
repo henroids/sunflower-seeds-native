@@ -62,7 +62,7 @@ final class SignInPage {
         if (ring) {
             View r = new View(c);
             GradientDrawable g = new GradientDrawable();
-            g.setCornerRadius(PUi.dp(c, Math.max(14, sizeDp / 7) + 8));
+            g.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(PUi.dp(c, Math.max(14, sizeDp / 7) + 8)));
             g.setStroke(PUi.dp(c, 3), PUi.col(c, R.color.pn_primary));
             r.setBackground(g);
             r.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

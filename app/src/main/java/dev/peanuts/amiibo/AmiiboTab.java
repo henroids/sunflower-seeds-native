@@ -286,7 +286,7 @@ public final class AmiiboTab {
         int pad = Look.dp(a, 6);
         f.setPadding(pad, pad, pad, pad);   // also keeps PanelPolish's inset away (it pads a focusable with less than 6 dp)
         f.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline ol) { ol.setRoundRect(0, 0, v.getWidth(), v.getHeight(), Look.dp(a, 12)); }
+            @Override public void getOutline(View v, Outline ol) { ol.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(Look.dp(a, 12))); }
         });
         f.setClipToOutline(true);
         f.setDefaultFocusHighlightEnabled(false);
@@ -327,7 +327,7 @@ public final class AmiiboTab {
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
-        t.setTypeface(Typeface.create(Typeface.SANS_SERIF, bold ? 600 : 400, false));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, bold ? 600 : 400, false)));
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
         return t;

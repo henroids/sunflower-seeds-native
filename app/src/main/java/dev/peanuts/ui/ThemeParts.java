@@ -215,7 +215,7 @@ public final class ThemeParts {
         Drawable shape = made(c, l, p, fill, radiusPx, stroke, strokePx);
         GradientDrawable mask = new GradientDrawable();   // opaque, so a clear surface still shows its ripple
         mask.setColor(Color.BLACK);
-        mask.setCornerRadius(l.radius(p, radiusPx));
+        mask.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(l.radius(p, radiusPx)));
         return new RippleDrawable(ColorStateList.valueOf(l.press), shape, mask);
     }
 

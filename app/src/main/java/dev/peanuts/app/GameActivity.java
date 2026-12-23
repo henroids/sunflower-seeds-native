@@ -100,6 +100,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         activeInstance = this;
+        dev.peanuts.ui.Scoreboard.init(this);   // PEANUTS(sunflower): the scoreboard fonts in the game's process too (the in-game menu, the dialogs over the game)
         dev.peanuts.ui.GameControls.host(controlsHost = peanutsControls());   // the stats page's console mode and frame rate cap pop-ups
         peanutsCtl = dev.peanuts.ctl.GameLink.register(this);   // the same controls for the adb control's game command, from the launcher's process
         fitOrientation();
@@ -237,7 +238,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         t.setPadding(Math.round(3 * dp), Math.round(1 * dp), Math.round(3 * dp), Math.round(1 * dp));
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(0x80000000);
-        bg.setCornerRadius(3 * dp);
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(3 * dp));
         t.setBackground(bg);
         t.setClickable(false);
         t.setFocusable(false);
@@ -426,7 +427,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         h.setPadding(p, p, p, p);
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(0xCC000000);
-        bg.setCornerRadius(10 * dp);
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(10 * dp));
         h.setBackground(bg);
         h.setMaxWidth(Math.round(460 * dp));
         h.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -461,7 +462,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                 warmView.setPadding(p, p, p, p);
                 android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
                 bg.setColor(0xCC000000);
-                bg.setCornerRadius(10 * dp);
+                bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(10 * dp));
                 warmView.setBackground(bg);
                 warmView.setMaxWidth(Math.round(460 * dp));
                 FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -1300,7 +1301,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     /** A picture of the game alone into Pictures/Peanuts (the on-screen Capture, the in-game menu's Peanuts tab); told (or null): whether it was saved, on the UI thread */
     void capture(java.util.function.Consumer<Boolean> told) {
         GameCapture.take(this, gameSurface, controls.pictureRect(),
-                "Peanuts " + titleId() + " " + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.ROOT).format(new java.util.Date()), told);
+                "Sunflower Seeds " + titleId() + " " + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.ROOT).format(new java.util.Date()), told);
     }
 
     /** The game's picture as it shows now, small, for the in-game menu's dialogs (dev.peanuts.ingame.Pop.picture); null when it cannot be read */
@@ -1877,7 +1878,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         h.setPadding(p, p, p, p);
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(0xCC000000);
-        bg.setCornerRadius(10 * dp);
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(10 * dp));
         h.setBackground(bg);
         h.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.END | Gravity.CENTER_VERTICAL);

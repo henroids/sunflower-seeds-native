@@ -382,7 +382,7 @@ public final class Hud {
         else if (!pill && !table && now instanceof PillBg) {
             android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
             bg.setColor(0x80000000);
-            bg.setCornerRadius(3 * dp);
+            bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(3 * dp));
             view.setBackground(bg);
         }
         int gap = pill || table ? Math.round(FLOAT_DP * dp) : 0, side = Math.max(l, r);

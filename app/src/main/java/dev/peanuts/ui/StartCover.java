@@ -313,7 +313,7 @@ public final class StartCover extends FrameLayout implements Choreographer.Frame
     private static final class Round extends ViewOutlineProvider {
         float r;
         Round(float r) { this.r = r; }
-        @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), r); }
+        @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(r)); }
     }
 
     // ---- The breath ----
@@ -370,10 +370,10 @@ public final class StartCover extends FrameLayout implements Choreographer.Frame
         android.graphics.drawable.GradientDrawable outer = new android.graphics.drawable.GradientDrawable();
         outer.setColor((c.getColor(R.color.pn_accent) & 0x00FFFFFF) | 0x26000000);
         outer.setStroke(PUi.dp(c, 3), 0xFFFFFFFF);
-        outer.setCornerRadius(PUi.dp(c, 14));
+        outer.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(PUi.dp(c, 14)));
         android.graphics.drawable.GradientDrawable inner = new android.graphics.drawable.GradientDrawable();
         inner.setStroke(PUi.dp(c, 2), 0xFF1B1208);
-        inner.setCornerRadius(PUi.dp(c, 12));
+        inner.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(PUi.dp(c, 12)));
         android.graphics.drawable.LayerDrawable frame = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {outer, inner});
         frame.setLayerInset(1, PUi.dp(c, 3), PUi.dp(c, 3), PUi.dp(c, 3), PUi.dp(c, 3));
         b.setDefaultFocusHighlightEnabled(false);

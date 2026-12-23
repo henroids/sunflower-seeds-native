@@ -74,7 +74,7 @@ public final class SectionUi {
             t.setAllCaps(true);
             t.setLetterSpacing(0.08f);
             t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-            t.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, 700, false));
+            t.setTypeface(dev.peanuts.ui.Scoreboard.font(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, 700, false)));
             t.setPadding(dp(4), 0, 0, 0);
             return t;
         }
@@ -118,7 +118,7 @@ public final class SectionUi {
             TextView t = new TextView(c);
             t.setText(title);
             t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            t.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, 600, false));
+            t.setTypeface(dev.peanuts.ui.Scoreboard.font(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, 600, false)));
             t.setSingleLine(true);
             t.setEllipsize(TextUtils.TruncateAt.END);
             col.addView(t);

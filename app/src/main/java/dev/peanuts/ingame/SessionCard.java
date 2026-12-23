@@ -45,9 +45,9 @@ final class SessionCard {
         Bitmap out = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        c.drawColor(0xFF17130C);
+        c.drawColor(dev.peanuts.ingame.Look.DEEP);
         if (game != null) c.drawBitmap(game, crop(game, W, H), new RectF(0, 0, W, H), p);
-        p.setShader(new LinearGradient(0, H, 0, 0, new int[] {0xFF17130C, 0xFF17130C, 0xD117130C, 0x5217130C, 0x8C17130C}, new float[] {0, .3f, .54f, .78f, 1}, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, H, 0, 0, new int[] {dev.peanuts.ingame.Look.DEEP, dev.peanuts.ingame.Look.DEEP, 0xD1000000 | dev.peanuts.ingame.Look.DEEP & 0xFFFFFF, 0x52000000 | dev.peanuts.ingame.Look.DEEP & 0xFFFFFF, 0x8C000000 | dev.peanuts.ingame.Look.DEEP & 0xFFFFFF}, new float[] {0, .3f, .54f, .78f, 1}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, W, H, p);
         p.setShader(null);
         int x = 52;
@@ -62,7 +62,7 @@ final class SessionCard {
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(4);
             p.setColor(0xD9FFFFFF);
-            c.drawRoundRect(r, 28, 28, p);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(28), dev.peanuts.ui.Scoreboard.radius(28), p);
             p.setStyle(Paint.Style.FILL);
             x = 204;
         }
@@ -77,7 +77,7 @@ final class SessionCard {
         c.drawText(TextUtils.ellipsize(f.game, t, room, TextUtils.TruncateAt.END).toString(), x, 100, t);
         c.drawText(TextUtils.ellipsize(f.played + ", " + LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH)), s, room, TextUtils.TruncateAt.END).toString(), x, 146, s);
         FpsLine.draw(c, f.line, 52, 268, right - 50, 436, 2, 1.1f, 0x33FFFFFF, 0xFFF4EBD8);
-        TextPaint n = words(40, 0xFFFFFFFF, true), l = words(24, 0xFFD8CBAE, false);
+        TextPaint n = words(40, 0xFFFFFFFF, true), l = words(24, dev.peanuts.ingame.Look.SAND, false);
         float each = (right - 52) / (float) Math.max(1, f.numbers.length);
         for (int i = 0; i < f.numbers.length; i++) {
             c.drawText(f.numbers[i][0], 52 + each * i, 526, n);
@@ -87,8 +87,8 @@ final class SessionCard {
         c.drawRect(52, 592, right, 594, p);
         Drawable nut = Look.icon(a, "peanut", Look.Ink.SELECTED);
         if (nut != null) { nut.setBounds(50, 616, 90, 656); nut.draw(c); }
-        c.drawText("Peanuts Native", 100, 646, words(28, 0xFFFFF1D2, true));
-        TextPaint d = words(26, 0xFFD8CBAE, false);
+        c.drawText("Sunflower Seeds Native", 100, 646, words(28, dev.peanuts.ingame.Look.CREAM, true));
+        TextPaint d = words(26, dev.peanuts.ingame.Look.SAND, false);
         String who = device ? f.device + (f.how.isEmpty() ? "" : ", " + f.how) : f.how;
         who = TextUtils.ellipsize(who, d, right - 340, TextUtils.TruncateAt.END).toString();
         d.setTextAlign(Paint.Align.RIGHT);
@@ -96,7 +96,7 @@ final class SessionCard {
         Bitmap round = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);   // a card of its own, also where it is shared: round corners, nothing behind them
         p.setColor(0xFFFFFFFF);   // whole: the rule's own colour is a faint one
         p.setShader(new android.graphics.BitmapShader(out, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
-        new Canvas(round).drawRoundRect(0, 0, W, H, RADIUS, RADIUS, p);
+        new Canvas(round).drawRoundRect(0, 0, W, H, dev.peanuts.ui.Scoreboard.radius(RADIUS), dev.peanuts.ui.Scoreboard.radius(RADIUS), p);
         return round;
     }
 
@@ -104,8 +104,8 @@ final class SessionCard {
         TextPaint t = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         t.setTextSize(px);
         t.setColor(color);
-        t.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        if (color != 0xFFD8CBAE) t.setShadowLayer(px / 5, 0, 2, 0x99000000);
+        t.setTypeface(bold ? Typeface.DEFAULT_BOLD : dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
+        if (color != dev.peanuts.ingame.Look.SAND) t.setShadowLayer(px / 5, 0, 2, 0x99000000);
         return t;
     }
 
@@ -174,7 +174,7 @@ final class SessionCard {
         save.setOnClickListener(x -> {
             MenuFeel.select(x);
             save.setText("Saving");
-            host.savePicture(card[0], "Peanuts session " + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new java.util.Date()), ok -> save.setText(ok ? "Saved" : "Not saved"));
+            host.savePicture(card[0], "Sunflower Seeds session " + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new java.util.Date()), ok -> save.setText(ok ? "Saved" : "Not saved"));
         });
         share.setOnClickListener(x -> {
             MenuFeel.select(x);

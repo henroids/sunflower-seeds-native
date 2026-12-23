@@ -45,6 +45,7 @@ public final class Cards {
             h.setLetterSpacing(0.08f);
             h.setTextColor(Look.TAN);
             h.setAccessibilityHeading(true);
+            dev.peanuts.ui.Scoreboard.pixel(h, 11 * text);   // PEANUTS(sunflower): the scoreboard's pixel labels (nothing elsewhere)
             h.setPadding(Look.dp(c, 4), Look.dp(c, box.getChildCount() == 0 ? 4 : 14), 0, Look.dp(c, 7));
             group.addView(h);
         }
@@ -109,7 +110,7 @@ public final class Cards {
         nut.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         l.addView(nut, new LinearLayout.LayoutParams(Look.dp(c, 18), Look.dp(c, 18)));
         TextView t = Pop.text(c, s, 13 * text, Look.TAN);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         t.setPadding(Look.dp(c, 7), 0, 0, 0);
         l.addView(t);
         box.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -120,7 +121,7 @@ public final class Cards {
         android.widget.ImageView v = new android.widget.ImageView(c);
         v.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
         v.setBackgroundColor(0xFF151618);
-        v.setOutlineProvider(new android.view.ViewOutlineProvider() { @Override public void getOutline(View x, android.graphics.Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), Look.dp(c, radiusDp)); } });
+        v.setOutlineProvider(new android.view.ViewOutlineProvider() { @Override public void getOutline(View x, android.graphics.Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), dev.peanuts.ui.Scoreboard.radius(Look.dp(c, radiusDp))); } });
         v.setClipToOutline(true);
         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return v;

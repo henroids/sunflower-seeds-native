@@ -46,7 +46,7 @@ public final class GameRows extends LinearLayout {
         cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
         cover.setBackground(Look.round(Look.CHIP, Look.dp(c, 11)));
         cover.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), Look.dp(c, 11)); }
+            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(Look.dp(c, 11))); }
         });
         cover.setClipToOutline(true);
         int cs = Look.dp(c, 48);
@@ -126,7 +126,7 @@ public final class GameRows extends LinearLayout {
         int is = Look.dp(c, 30);
         r.addView(ic, new LayoutParams(is, is));
         TextView t = text(c, 15, Look.TEXT, false);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         t.setText(it.title());
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
@@ -182,7 +182,7 @@ public final class GameRows extends LinearLayout {
 
     private TextView button(Context c, String s, View.OnClickListener l) {
         TextView t = text(c, 14, Look.TEXT, false);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         t.setText(s);
         t.setGravity(Gravity.CENTER);
         t.setBackground(Look.round(Look.ROW, Look.dp(c, 10)));

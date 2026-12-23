@@ -62,11 +62,11 @@ public final class PUi {
     public static Drawable ripple(Context c, GradientDrawable shape) {
         GradientDrawable mask = new GradientDrawable();   // an opaque copy of the shape: a transparent button (QUIET) still shows its ripple
         mask.setColor(Color.BLACK);
-        mask.setCornerRadius(shape.getCornerRadius());
+        mask.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(shape.getCornerRadius()));
         return new RippleDrawable(ColorStateList.valueOf(0x336B4423), shape, mask);
     }
 
-    public static Typeface face(int weight) { Typeface s = Scoreboard.face(weight); return s != null ? s : Typeface.create(Typeface.SANS_SERIF, weight, false); }
+    public static Typeface face(int weight) { Typeface s = Scoreboard.face(weight); return s != null ? s : dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.SANS_SERIF, weight, false)); }
 
     /** A vector icon (res/drawable/ic_*.xml) tinted with a palette color */
     public static Drawable icon(Context c, int drawable, int colorRes) {
@@ -135,7 +135,7 @@ public final class PUi {
             android.graphics.Paint.Style style = p.getStyle();
             p.setColor((Math.round(Color.alpha(was) * 0.35f) << 24) | (was & 0xFFFFFF));
             p.setStyle(android.graphics.Paint.Style.FILL);
-            c.drawRoundRect(x + gap, mid - h / 2, x + gap + w, mid + h / 2, w / 2, w / 2, p);
+            c.drawRoundRect(x + gap, mid - h / 2, x + gap + w, mid + h / 2, dev.peanuts.ui.Scoreboard.radius(w / 2), dev.peanuts.ui.Scoreboard.radius(w / 2), p);
             p.setColor(was);
             p.setStyle(style);
         }
@@ -150,6 +150,7 @@ public final class PUi {
         t.setLetterSpacing(0.08f);
         t.setPadding(dp(c, 4), 0, 0, 0);
         t.setAccessibilityHeading(true);
+        Scoreboard.pixel(t, 11);   // PEANUTS(sunflower): the scoreboard's pixel labels (nothing elsewhere)
         return t;
     }
 
@@ -259,7 +260,7 @@ public final class PUi {
         t.setBackground(ThemeParts.cover(c, d, dp(c, 16)));
         t.setTextColor(android.graphics.Color.TRANSPARENT);   // only hidden, so the letter is still there if the tile is reused for another game
         t.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View v, android.graphics.Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16))); }
+            @Override public void getOutline(View v, android.graphics.Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(ThemeParts.radius(c, ThemeParts.Part.COVER, dp(c, 16)))); }
         });
         t.setClipToOutline(true);
     }
@@ -394,6 +395,7 @@ public final class PUi {
             h.addView(col, weight());
         }
         if (trailing != null) h.addView(trailing);
+        Scoreboard.strip(c, h, t);   // PEANUTS(sunflower): the scoreboard's purple strip, as app.Ui.header
         return h;
     }
 

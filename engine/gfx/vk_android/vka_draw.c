@@ -1544,8 +1544,22 @@ static int g_tbuf_disp, g_tbuf_gcopy;
 static void tbuf_gcopy_end(void) { if (g_tbuf_gcopy) { g_tbuf_gcopy = 0; vka_barrier(g_cb); } }
 // A storage texel buffer a dispatch writes, at an offset off the device's texel buffer alignment: copied into aligned scratch memory before the dispatch (tbuf_view) and
 // copied back after it (tbuf_writeback, vka_dispatch). MLB The Show 26's skinning and player compute shaders write theirs off alignment; unbound, skinned players drew as
-// long spikes with black or missing faces
-static struct { VkBuffer src, dst; VkDeviceSize so, doff, n; } g_tbuf_wb[8]; static int g_tbuf_nwb;
+// long spikes with black or missing faces. A range a binding before it in the same dispatch already copied (the same storage bound twice, or a part of it) is viewed in
+// that copy rather than copied again (tbuf_wb_share): two copies would let a store through one go unseen by the other, and the second's write-back would put the old
+// bytes back over the first's (a vertex or two of a skinned body pulled out of place). A part overlapping one at an offset that cannot be viewed is logged in red once
+#define TBUF_WB_MAX 32
+static struct { VkBuffer src, dst; VkDeviceSize so, doff, n; } g_tbuf_wb[TBUF_WB_MAX]; static int g_tbuf_nwb;
+// 1 = the range [o, o + n) of b lies in a copy made for this dispatch at an offset the view may start at: *sb, *so; -1 = it overlaps one where it cannot be viewed; 0 = neither
+static int tbuf_wb_share(VkBuffer b, VkDeviceSize o, VkDeviceSize n, uint32_t al, VkBuffer *sb, VkDeviceSize *so) {
+    int part = 0;
+    for (int i = 0; i < g_tbuf_nwb; i++) {
+        if (g_tbuf_wb[i].dst != b || o + n <= g_tbuf_wb[i].doff || g_tbuf_wb[i].doff + g_tbuf_wb[i].n <= o) continue;
+        VkDeviceSize at = g_tbuf_wb[i].so + (o - g_tbuf_wb[i].doff);
+        if (o >= g_tbuf_wb[i].doff && o + n <= g_tbuf_wb[i].doff + g_tbuf_wb[i].n && !(at % al)) { *sb = g_tbuf_wb[i].src; *so = at; return 1; }
+        part = 1;
+    }
+    return part ? -1 : 0;
+}
 static void tbuf_writeback(void) {
     if (!g_tbuf_nwb) return;
     vka_barrier(g_cb);
@@ -1630,10 +1644,19 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
     // compute shaders read theirs at offsets that are not multiples of the device's texel buffer alignment, and unbound their players drew as long spikes with black faces
     int writes = storage && (r->flags & (DMSH_VK_BF_RW | DMSH_VK_BF_ATOMIC));
     int gw = !writes && bytes && bytes <= VKTB_COPY_MAX && (copy_sw || !viewable || g_tbuf_disp) && VKA_ENV("DM_VK_TBUF_GW", 1) && vka_tex_gw_tbuf_pending(addr, bytes);
-    if (writes && g_tbuf_disp && run >= bytes && (o % al) && bytes <= VKTB_COPY_MAX && g_tbuf_nwb < 8) {
+    if (writes && g_tbuf_disp && run >= bytes && (o % al) && bytes <= VKTB_COPY_MAX) {
         vka_span sp; uint64_t mx = (uint64_t)V.props.limits.maxTexelBufferElements, n = texel && bytes / texel > mx ? mx * texel : bytes;
-        VkBufferView v = VK_NULL_HANDLE;
-        if (vka_scratch(n, al > 16 ? al : 16, &sp)) {
+        VkBufferView v = VK_NULL_HANDLE; VkBuffer shb; VkDeviceSize sho;
+        int sh_ = tbuf_wb_share(b, o, n, al, &shb, &sho);
+        if (sh_ == 1) {   // a binding before it in this dispatch copied this range: the same copy
+            VkBufferViewCreateInfo ci = {VK_STRUCTURE_TYPE_BUFFER_VIEW_CREATE_INFO, .buffer = shb, .format = f, .offset = sho, .range = n};
+            if (!vk.vkCreateBufferView(V.dev, &ci, NULL, &v)) { vka_after(vka_fence_last() + 1, tbv_destroy, (void *)(uintptr_t)v); return v; }
+        }
+        static _Atomic int nr;
+        if ((sh_ < 0 || g_tbuf_nwb == TBUF_WB_MAX) && atomic_fetch_add(&nr, 1) < 8)
+            VRED("shader %016llx binding %u: a storage texel buffer it writes off alignment (%#llx, %llu bytes) %s: bound in place, its stores may land wrong", (unsigned long long)sh->key, r->binding,
+                 (unsigned long long)addr, (unsigned long long)bytes, sh_ < 0 ? "partly overlaps another binding's copy at an offset that cannot be viewed" : "is one more than the dispatch's " "32 copies");
+        if (sh_ == 0 && g_tbuf_nwb < TBUF_WB_MAX && vka_scratch(n, al > 16 ? al : 16, &sp)) {
             VkBufferViewCreateInfo ci = {VK_STRUCTURE_TYPE_BUFFER_VIEW_CREATE_INFO, .buffer = sp.buf, .format = f, .offset = sp.off, .range = n};
             if (!vk.vkCreateBufferView(V.dev, &ci, NULL, &v)) {
                 if (!g_tbuf_gcopy) vka_barrier(g_cb);

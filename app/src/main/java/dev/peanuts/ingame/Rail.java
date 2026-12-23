@@ -130,7 +130,7 @@ public final class Rail {
         title = new TextView(c);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         title.setTextColor(Look.TEXT);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         title.setSingleLine(true);
         title.setPadding(Look.dp(c, 12), 0, 0, 0);
         head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -268,7 +268,7 @@ public final class Rail {
         t.setText(label);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         t.setTextColor(Look.TEXT);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         t.setSingleLine(true);
         t.setPadding(Look.dp(c, 8), 0, 0, 0);
         a.addView(t);
@@ -456,7 +456,7 @@ public final class Rail {
             android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
             g.setStroke(Look.dp(c, 2), Look.YELLOW);
             g.setColor(0x14FFD54F);
-            g.setCornerRadius(Look.dp(c, 12));
+            g.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(Look.dp(c, 12)));
             ring = new android.graphics.drawable.InsetDrawable(g, Look.dp(c, 9), Look.dp(c, 5), Look.dp(c, 9), Look.dp(c, 5));
         }
         return ring;
@@ -476,7 +476,7 @@ public final class Rail {
     /** The solid icon of a tab, by upstream's name (dev.peanuts.app.ModsPanel's names) */
     public static String iconOf(String tab) {
         switch (tab) {
-            case "Peanuts": return "peanut";
+            case "Sunflower Seeds": return "peanut";   // PEANUTS(sunflower): InGamePeanuts.TAB
             case "Performance": return "bolt";
             case "Display": return "display";
             case "Cheats": return "cheats";

@@ -602,7 +602,7 @@ public final class TouchPage extends Activity {
         List<String> designs = Pnc.replacedDesigns(b, prefs().getAll());
         if (!designs.isEmpty()) m.append(designs.size() == 1 ? " Your design " + designs.get(0) + " is replaced by the file's." : " Your designs " + String.join(", ", designs) + " are replaced by the file's.");
         if (!b.left.isEmpty()) m.append(" Left out, as there is no place for them here: ").append(String.join(", ", b.left)).append('.');
-        if (b.revision > Pnc.REVISION) m.append(" Made by a newer Peanuts: what this version does not use is kept and goes out again with Export.");
+        if (b.revision > Pnc.REVISION) m.append(" Made by a newer Sunflower Seeds: what this version does not use is kept and goes out again with Export.");
         Ui.confirmDanger(this, title, m.toString(), yes, () -> keep(b));
     }
 
@@ -696,7 +696,7 @@ public final class TouchPage extends Activity {
                 List<Pnc.Input> in = new ArrayList<>();
                 in.add(new Pnc.Input(f.getName(), java.nio.file.Files.readAllBytes(f.toPath())));
                 Pnc.Bundle read = Pnc.read(in, "", 0f, 0f);
-                if (read.screensOnly) { notes.add(f.getName() + " is a converted layout, not a Peanuts .pnc"); continue; }
+                if (read.screensOnly) { notes.add(f.getName() + " is a converted layout, not a Sunflower Seeds .pnc"); continue; }
                 games.add(Pnc.forGame(read, id));
             } catch (IOException | RuntimeException e) {
                 android.util.Log.w("nxnative", "on-screen controls: kit layout " + f.getName() + " not read: " + e);

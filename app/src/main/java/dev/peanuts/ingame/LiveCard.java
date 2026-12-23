@@ -46,7 +46,7 @@ public final class LiveCard extends LinearLayout {
         ll.leftMargin = ll.rightMargin = Look.dp(c, 12);
         addView(line, ll);
         right = Pop.text(c, "", 14, Look.TEXT);
-        right.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        right.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         right.setGravity(Gravity.END);
         right.setLineSpacing(Look.dp(c, 4), 1);
         right.setFontFeatureSettings("tnum");

@@ -112,6 +112,14 @@ public final class Scoreboard {
         }
     }
 
+    /** A sans-serif typeface the app made for a text, as Space Grotesk at its weight on the scoreboard look (the caller's own elsewhere, or without the font) */
+    public static Typeface font(Typeface t) {
+        if (!ON || t == null) return t;
+        int w = android.os.Build.VERSION.SDK_INT >= 28 ? t.getWeight() : t.isBold() ? 700 : 400;
+        Typeface s = face(w);
+        return s != null ? s : t;
+    }
+
     static Typeface pixelFace() { return pixel; }
 
     /** A label in the pixel font, upper case (section titles, the strip, the cells' labels) */

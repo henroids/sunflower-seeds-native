@@ -322,7 +322,7 @@ public final class GamePage {
         cover.setBackground(PUi.round(PUi.col(a, R.color.pn_tint), coverR, 0, 0));
         cover.setForeground(ThemeParts.coverRim(a, PUi.dp(a, 16)));   // a theme of parts: the light round the cover (none as built)
         cover.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), coverR); }
+            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(coverR)); }
         });
         cover.setClipToOutline(true);
         cover.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

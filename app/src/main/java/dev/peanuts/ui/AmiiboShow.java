@@ -261,7 +261,7 @@ public final class AmiiboShow extends View {
         // the line and the name, under the stand
         float words = clamp((t - OPEN_END) / 200f);
         if (words > 0) {
-            text.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            text.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create(Typeface.DEFAULT, Typeface.BOLD)));
             text.setTextSize(dp(11));
             text.setLetterSpacing(0.14f);
             text.setColor(Color.argb(Math.round(255 * a * words), 0xCD, 0xB4, 0x8C));

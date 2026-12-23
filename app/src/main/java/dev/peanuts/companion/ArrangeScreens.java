@@ -185,9 +185,9 @@ public final class ArrangeScreens extends Dialog {
         private void box(Canvas c, int at, String name, int color) {
             r.set(l[at] * sx(), l[at + 1] * sy(), (l[at] + l[at + 2]) * sx(), (l[at + 1] + l[at + 3]) * sy());
             fill.setColor((color & 0x00FFFFFF) | 0xE6000000);
-            c.drawRoundRect(r, handle / 2, handle / 2, fill);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(handle / 2), dev.peanuts.ui.Scoreboard.radius(handle / 2), fill);
             line.setColor(which == at ? Look.YELLOW : Look.TAN);
-            c.drawRoundRect(r, handle / 2, handle / 2, line);
+            c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(handle / 2), dev.peanuts.ui.Scoreboard.radius(handle / 2), line);
             c.drawText(name, r.centerX(), r.centerY() + text.getTextSize() / 3, text);
             if (picture != null) return;   // no corner to resize it by
             fill.setColor(which == at ? Look.YELLOW : Look.TAN);

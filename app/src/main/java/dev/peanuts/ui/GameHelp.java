@@ -49,7 +49,7 @@ public final class GameHelp {
         m.put("On-screen controller", "The touch buttons for this game: its own Show, Size, sticks and layout. What is not set here follows Settings.");
         m.put("Controller layout", "Which touch layout this game uses: the one for all games, your own for it, or one its build kit brought. A kit's layout is never changed; editing it makes it yours.");
         m.put("Motion sensitivity", "How far the phone's gyro turns the aim. From the next start.");
-        m.put("amiibo", "Lets this game find your amiibo on Peanuts' own stand. Off, it finds none, as before. Default follows Settings › Users › amiibo. From the next start.");
+        m.put("amiibo", "Lets this game find your amiibo on Sunflower Seeds' own stand. Off, it finds none, as before. Default follows Settings › Users › amiibo. From the next start.");
         // Companion
         m.put("Dual-screen companion", "The second screen's page made for this game: install it, update it or remove it.");
         m.put("Install from file", "Installs a companion for this game from a .dsmod.zip on this device.");

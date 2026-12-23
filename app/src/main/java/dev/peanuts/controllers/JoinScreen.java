@@ -187,7 +187,7 @@ public final class JoinScreen extends FrameLayout {
         card.removeAllViews();
         boolean joined = slot.joined();
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(Look.dp(c, 16));
+        bg.setCornerRadius(dev.peanuts.ui.Scoreboard.radius(Look.dp(c, 16)));
         int line = slot.colour != 0 ? slot.colour : joined ? Look.TAN : EMPTY_LINE;
         bg.setColor(joined ? Look.ROW : 0);
         if (joined) bg.setStroke(Look.dp(c, 2), line);

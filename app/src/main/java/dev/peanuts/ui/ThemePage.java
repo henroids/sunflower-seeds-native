@@ -252,7 +252,7 @@ public final class ThemePage extends Activity {
         if (out == 0 || in == 0) return null;
         if (custom) r.addView(fileButton(out, "pack_out", "Export Custom to a file", v -> {
             Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip")
-                    .putExtra(Intent.EXTRA_TITLE, "Peanuts Custom theme.zip");
+                    .putExtra(Intent.EXTRA_TITLE, "Sunflower Seeds Custom theme.zip");
             pick(i, REQ_EXPORT);
         }));
         r.addView(fileButton(in, "pack_in", "Import a theme from a file", v ->
@@ -452,7 +452,7 @@ public final class ThemePage extends Activity {
                         }
                     }
                     done = unlocked != null ? Themes.name(unlocked) + " is unlocked. Happy holidays!"
-                            : ok ? null : request == REQ_PICTURE ? "That file is not a picture this phone can read." : "That file is not a theme from Peanuts Native.";
+                            : ok ? null : request == REQ_PICTURE ? "That file is not a picture this phone can read." : "That file is not a theme from Sunflower Seeds Native.";
                 }
             } catch (java.io.IOException | SecurityException e) {
                 Log.w(TAG, "Custom " + request + ": " + e);
@@ -508,19 +508,19 @@ public final class ThemePage extends Activity {
             float u = d;
             p.setColor(text);
             p.setAlpha(220);
-            c.drawRoundRect(new RectF(10 * u, 10 * u, 58 * u, 16 * u), 3 * u, 3 * u, p);
+            c.drawRoundRect(new RectF(10 * u, 10 * u, 58 * u, 16 * u), dev.peanuts.ui.Scoreboard.radius(3 * u), dev.peanuts.ui.Scoreboard.radius(3 * u), p);
             p.setAlpha(255);
             p.setColor(accent);
-            c.drawRoundRect(new RectF(10 * u, 21 * u, 26 * u, 23 * u), u, u, p);
+            c.drawRoundRect(new RectF(10 * u, 21 * u, 26 * u, 23 * u), dev.peanuts.ui.Scoreboard.radius(u), dev.peanuts.ui.Scoreboard.radius(u), p);
             for (int i = 0; i < 3; i++) {
                 RectF r = new RectF((10 + i * 40) * u, 32 * u, (44 + i * 40) * u, 66 * u);
                 p.setColor(glass ? 0x33FFFFFF : tint);   // glass: the field shows through, a lit rim round it
-                c.drawRoundRect(r, 7 * u, 7 * u, p);
+                c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(7 * u), dev.peanuts.ui.Scoreboard.radius(7 * u), p);
                 if (glass) {
                     p.setStyle(Paint.Style.STROKE);
                     p.setStrokeWidth(u);
                     p.setColor(0x99FFFFFF);
-                    c.drawRoundRect(r, 7 * u, 7 * u, p);
+                    c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(7 * u), dev.peanuts.ui.Scoreboard.radius(7 * u), p);
                     p.setStyle(Paint.Style.FILL);
                 }
                 if (i == 0) {
@@ -528,12 +528,12 @@ public final class ThemePage extends Activity {
                     p.setStrokeWidth(2 * u);
                     p.setColor(accent);
                     r.inset(-3 * u, -3 * u);
-                    c.drawRoundRect(r, 9 * u, 9 * u, p);
+                    c.drawRoundRect(r, dev.peanuts.ui.Scoreboard.radius(9 * u), dev.peanuts.ui.Scoreboard.radius(9 * u), p);
                     p.setStyle(Paint.Style.FILL);
                 }
             }
             p.setColor(banana);
-            c.drawRoundRect(new RectF(w - 58 * u, h - 24 * u, w - 10 * u, h - 10 * u), 7 * u, 7 * u, p);
+            c.drawRoundRect(new RectF(w - 58 * u, h - 24 * u, w - 10 * u, h - 10 * u), dev.peanuts.ui.Scoreboard.radius(7 * u), dev.peanuts.ui.Scoreboard.radius(7 * u), p);
         }
     }
 }

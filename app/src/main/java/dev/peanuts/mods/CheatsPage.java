@@ -738,7 +738,7 @@ public final class CheatsPage {
         String what = p == null ? "No cheats for " + m.versionWords() + "." : count(p.switchable(), "cheat") + " for " + m.versionWords() + ", build " + shortBuild(m.build) + ".";
         box.text(what + (app ? " They come with the app for this game." : " " + fromWords(s.from) + "."));
         if (p != null && !p.credits.isEmpty()) box.note("Credit: " + CheatFile.credit(p));
-        if (s != null && !s.checks().isEmpty()) box.note("Ready for game updates: Peanuts keeps the code around each cheat's place. After an update, each cheat runs at its new place only where the code there is the code it was made for.");
+        if (s != null && !s.checks().isEmpty()) box.note("Ready for game updates: Sunflower Seeds keeps the code around each cheat's place. After an update, each cheat runs at its new place only where the code there is the code it was made for.");
         if (!otherBuilds.isEmpty()) {
             box.group(PUi.section(a, "For another version"));
             for (String bid : otherBuilds) {

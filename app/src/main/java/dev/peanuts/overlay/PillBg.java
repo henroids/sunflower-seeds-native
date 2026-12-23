@@ -29,12 +29,12 @@ final class PillBg extends Drawable {
         float h = b.height(), w = Math.max(1f, radius < 0 ? h * 0.03f : radius * 0.1f), r = radius < 0 ? h / 2f : radius;   // the table's edge as thin as the pill's, not 3 % of its height
         fill.setColor(FILL);
         fill.setAlpha(Math.round(((FILL >>> 24) & 255) * alpha / 255f));
-        c.drawRoundRect(new RectF(b), r, r, fill);
+        c.drawRoundRect(new RectF(b), dev.peanuts.ui.Scoreboard.radius(r), dev.peanuts.ui.Scoreboard.radius(r), fill);
         line.setStrokeWidth(w);
         line.setColor(EDGE);
         line.setAlpha(alpha);
         RectF e = new RectF(b.left + w / 2f, b.top + w / 2f, b.right - w / 2f, b.bottom - w / 2f);
-        c.drawRoundRect(e, r - w / 2f, r - w / 2f, line);
+        c.drawRoundRect(e, dev.peanuts.ui.Scoreboard.radius(r - w / 2f), dev.peanuts.ui.Scoreboard.radius(r - w / 2f), line);
     }
 
     @Override public void setAlpha(int a) { alpha = a; invalidateSelf(); }

@@ -31,7 +31,7 @@ public final class UserFace {
         FrameLayout f = new FrameLayout(c);
         f.setBackground(PUi.round(0xff000000 | p.color(), PUi.dp(c, radiusDp), 0, 0));
         int r = PUi.dp(c, radiusDp);
-        f.setOutlineProvider(new ViewOutlineProvider() { @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), r); } });
+        f.setOutlineProvider(new ViewOutlineProvider() { @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(r)); } });
         f.setClipToOutline(true);
         f.setLayoutParams(new ViewGroup.LayoutParams(wide ? ViewGroup.LayoutParams.MATCH_PARENT : PUi.dp(c, sizeDp), PUi.dp(c, sizeDp)));
         String n = name == null ? "" : name.trim();

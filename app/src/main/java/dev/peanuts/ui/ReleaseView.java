@@ -228,7 +228,7 @@ final class ReleaseView {
         v.setContentDescription(alt);
         float r = PUi.dp(a, 12);
         v.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View x, Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), r); }
+            @Override public void getOutline(View x, Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), dev.peanuts.ui.Scoreboard.radius(r)); }
         });
         v.setClipToOutline(true);
         v.setLayoutParams(banner ? PUi.fill() : PUi.wrap());

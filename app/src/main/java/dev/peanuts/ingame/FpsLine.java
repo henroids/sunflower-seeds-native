@@ -72,7 +72,7 @@ final class FpsLine extends View {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setTextSize(px);
         p.setColor(color);
-        p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        p.setTypeface(dev.peanuts.ui.Scoreboard.font(Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         return p;
     }
 
@@ -115,7 +115,7 @@ final class FpsLine extends View {
         if (dip < 0) return;
         float x = left + (right - left) * dip / (v.length - 1), y = bottom - (bottom - top) * Math.min(1.05f, v[dip] / max);
         p.setStyle(Paint.Style.FILL);
-        p.setColor(0xFF17130C);
+        p.setColor(dev.peanuts.ingame.Look.DEEP);
         c.drawCircle(x, y, 4 * d * strong, p);
         p.setStyle(Paint.Style.STROKE);
         p.setColor(0xFFFF9E3D);

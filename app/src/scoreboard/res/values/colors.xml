@@ -19,6 +19,7 @@
         <item name="pnDanger">#FFFF9670</item>
         <item name="pnDangerTint">#FF3D2016</item>
         <item name="pnWarnTint">#FF262A14</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>   <!-- every text that sets no font of its own -->
     </style>
     <color name="sb_icon_background">#FF151A1D</color>   <!-- the icon's board -->
 </resources>
