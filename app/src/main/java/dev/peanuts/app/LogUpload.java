@@ -89,8 +89,8 @@ final class LogUpload {
             int n = ok; String why = err;
             UI.post(() -> {
                 busy = false;
-                if (why != null) Toast.makeText(app, "Log not sent: " + why + ". It will be tried again.", Toast.LENGTH_LONG).show();
-                else Toast.makeText(app, n == 1 ? "Log sent" : n + " logs sent", Toast.LENGTH_SHORT).show();
+                if (why != null) dev.peanuts.ui.Toasts.makeText(app, "Log not sent: " + why + ". It will be tried again.", Toast.LENGTH_LONG).show();
+                else dev.peanuts.ui.Toasts.makeText(app, n == 1 ? "Log sent" : n + " logs sent", Toast.LENGTH_SHORT).show();
             });
         }, "log-upload").start();
     }
