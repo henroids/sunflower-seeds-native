@@ -261,6 +261,7 @@ public final class Prefs {
             for (Profile.Option opt : p.options) e.remove(gameKey("opt_" + opt.env, titleId));
         }
         e.commit();
+        crowdFile(c).edit().remove(gameKey("hide_crowd", titleId)).commit();   // PEANUTS(sunflower): Crowd control's own file, back to off with the rest
     }
 
     // ---- Recommended settings per phone (game.tsv recommend rows: Recommend). Computed at each read, never stored: a release that changes a recommendation reaches every
@@ -583,8 +584,16 @@ public final class Prefs {
     /** Game settings › Crowd control, for a game whose profile names its crowd's shaders (game.tsv crowd): on hides the crowd's draws (DM_VK_SKIP_VS); off by default */
     static boolean crowdGame(String titleId) { Profile p = Profile.of(titleId); return p != null && !p.crowd.isEmpty(); }
     static String crowdKeys(String titleId) { Profile p = Profile.of(titleId); return p == null ? "" : p.crowd; }
-    static boolean hideCrowd(Context c, String titleId) { return of(c).getBoolean(gameKey("hide_crowd", titleId), false); }
-    static void hideCrowd(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey("hide_crowd", titleId), on).commit(); }
+    // PEANUTS(sunflower): in a file of its own that only the launcher writes. The game's process writes the launcher file whole from what it read at its start
+    // (Prefs.stretch and the others), so a Crowd control turned on while the last game's process was ending could be put back off (RP Duo, 2026-12-23: shown ON,
+    // started with the crowd drawn). The old key in the launcher file is read until the switch is next used
+    private static SharedPreferences crowdFile(Context c) { return open(c, "crowd"); }
+    static boolean hideCrowd(Context c, String titleId) {
+        String k = gameKey("hide_crowd", titleId);
+        SharedPreferences f = crowdFile(c);
+        return f.contains(k) ? f.getBoolean(k, false) : of(c).getBoolean(k, false);
+    }
+    static void hideCrowd(Context c, String titleId, boolean on) { crowdFile(c).edit().putBoolean(gameKey("hide_crowd", titleId), on).commit(); }
     /** Game settings › Cheats (Experimental), for a game whose profile has cheat files (Profile.cheats): off by default; while off the launcher passes no DM_CHEATS and the
      *  in-game panel has no Cheats section (Cheats.env, Cheats.panel). Reset to defaults turns it off; the toggles below stay */
     static boolean cheatsGame(String titleId) { return true; }   // every game takes cheats (dev.peanuts.mods, Mods & Cheats); was: its profile has cheats rows (Profile.cheats)

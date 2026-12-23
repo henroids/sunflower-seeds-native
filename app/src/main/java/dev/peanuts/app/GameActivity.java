@@ -793,7 +793,11 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         if (Prefs.instancedDraws(this, id)) env.add("DM_VK_INSTANCE=1");   // Game settings › Instanced draws
         if (Prefs.classicPasses(this, id)) env.add("DM_VK_CLASSIC_RP=1");   // Game settings › Classic render passes
         if (Prefs.skipLayersGame(id) && Prefs.skipLayers(this, id)) env.add("DM_VK_SKIP_FS=" + Prefs.skipLayersKeys(id));
-        if (Prefs.crowdGame(id) && Prefs.hideCrowd(this, id)) env.add("DM_VK_SKIP_VS=" + Prefs.crowdKeys(id));   // Game settings › Crowd control   // Game settings › Speedhack: Turn off hidden layers
+        if (Prefs.crowdGame(id)) {   // Game settings › Crowd control
+            boolean hide = Prefs.hideCrowd(this, id);
+            if (hide) env.add("DM_VK_SKIP_VS=" + Prefs.crowdKeys(id));
+            crowdNote = "Crowd control " + (hide ? "on: the crowd hidden" : "off: the crowd drawn");   // PEANUTS(sunflower): which the game started with, for the logs (noted with the frame generation line)
+        }
         env.add("DM_VK_PSO_ASYNC=" + (Prefs.psoAsync(this, id) ? 2 : 0));   // Game settings › Background pipelines (an env.txt line of the player's comes later and wins)
         if (Prefs.ramSaver(this, id)) { env.add("DM_MEM_FILEBACK=1"); env.add("DM_MEM_FILEBACK_KINDS=shader,texture"); }   // Game settings › RAM saver: texture pools in a file in TMPDIR, the cache folder (vka_mem.c "File-backed pools"); lines of env.txt or the game's own come later and win
         String padMap = Prefs.padMap(this, id);   // Button mapping (Game settings, Settings): wins over the label swap's A/B for the buttons it names
@@ -1243,6 +1247,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             }
             if (testSave != null) Native.note("[nxlaunch] test app: DM_SAVE from env-" + id + ".txt: " + testSave);
             Native.note("frame generation: " + (Lsfg.on(this, id) ? "on, " + Lsfg.backendOf(this, id) : "off") + "; " + Lsfg.note);
+            if (crowdNote != null) Native.note(crowdNote);
             // PEANUTS(sunflower): 60 Hz while playing a 60 fps game, as the old base; not with frame generation on, which needs the faster mode for its frames (at 60 Hz
             // ZeroFG had no refresh left and generated nothing, RP Duo 0.2.184)
             dev.peanuts.display.RunningDisplayMode.lowestEven = dev.peanuts.ui.Scoreboard.ON && !Lsfg.on(this, id);
@@ -1395,6 +1400,8 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
      * overlay and log loops stop, so a screen created again does not double them (two deviceAdded per pad, two route resets per change) or keep this one alive.
      * The game itself is left as it is: onStop has suspended it
      */
+    private String crowdNote;   // PEANUTS(sunflower): Crowd control at the start, for the log
+
     @Override protected void onDestroy() {
         dev.peanuts.ui.GameControls.clear(controlsHost);   // no game, no controls on the stats page (unless a newer screen of the game set its own)
         dev.peanuts.ctl.GameLink.unregister(this, peanutsCtl);
