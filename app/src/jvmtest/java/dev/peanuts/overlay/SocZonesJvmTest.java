@@ -46,6 +46,8 @@ public final class SocZonesJvmTest {
         check(z.size() == 2, "discover counts two zones: " + z.size());
         check(SocZones.hottest(z) == 61, "hottest is 61: " + SocZones.hottest(z));
         check(SocZones.hottest(List.of()) == SocZones.NONE, "no zone reads: no reading");
+        check(SocZones.average(z) == 60, "average of 61 and 58 is 60 (rounded): " + SocZones.average(z));   // PEANUTS(sunflower): the reading shown
+        check(SocZones.average(List.of()) == SocZones.NONE, "no zone reads: no average");
 
         System.out.println("ok");
     }

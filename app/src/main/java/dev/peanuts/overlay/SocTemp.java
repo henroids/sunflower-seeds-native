@@ -11,8 +11,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * the overlay's SoC temperature line ("soc" in HudSettings.ITEMS): the hottest CPU / GPU thermal zone (SocZones), read every 2 s on a thread of its own while the
- * item is on (Overlay.tick asks twice a second); the UI thread only formats the last reading. The same source as nx2android's SOC row.
+ * the overlay's SoC temperature line ("soc" in HudSettings.ITEMS): the CPU / GPU thermal zones (SocZones), read every 2 s on a thread of its own while the
+ * item is on (Overlay.tick asks twice a second); the UI thread only formats the last reading. PEANUTS(sunflower): their average, eased over the readings (about
+ * 4 s to settle), not the hottest single zone, which jumped from the 60s to the 80s and back within seconds (AYN Thor, 2026-12-24; its own monitor read about 68)
  */
 public final class SocTemp {
     private SocTemp() {}
@@ -24,6 +25,7 @@ public final class SocTemp {
     private static ExecutorService thread;
     private static volatile List<File> zones;     // found once, on the thread
     private static volatile int last = SocZones.NONE;
+    private static float eased = Float.NaN;   // the average eased (on the thread only)
     private static volatile long askedAt;
     private static volatile boolean busy;
 
@@ -57,7 +59,10 @@ public final class SocTemp {
             try {
                 List<File> z = zones;
                 if (z == null) z = SocZones.discover(new File("/sys/class/thermal"));
-                last = SocZones.hottest(z);
+                int now = SocZones.average(z);
+                if (now == SocZones.NONE) eased = Float.NaN;
+                else eased = Float.isNaN(eased) ? now : eased * 0.5f + now * 0.5f;
+                last = Float.isNaN(eased) ? SocZones.NONE : Math.round(eased);
                 zones = z;
             } finally { busy = false; }
         });

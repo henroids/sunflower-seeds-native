@@ -49,6 +49,14 @@ public final class SocZones {
         return out;
     }
 
+    /** PEANUTS(sunflower): the average of these temp files in °C, NONE when none reads. The hottest single core jumps 10 to 20 °C within a second under load;
+     *  the average is what a device's own monitor shows (AYN Thor: about 68 °C where the hottest zone swung from the 60s to the 80s) */
+    static int average(List<File> temps) {
+        long sum = 0; int n = 0;
+        for (File f : temps) { int c = celsius(read(f)); if (c != NONE) { sum += c; n++; } }
+        return n == 0 ? NONE : Math.round((float) sum / n);
+    }
+
     /** The hottest of these temp files in °C, NONE when none reads */
     static int hottest(List<File> temps) {
         int hi = NONE;
