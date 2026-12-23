@@ -918,19 +918,15 @@ static VkFormat vin_format(int f, int want, int *changed, int *retype, int *cvt)
         if (bits < 32 && want == DMSH_VK_TYPE_FLOAT) return VSCALED[n - 1][bits == 16][sg];
         *changed = want == DMSH_VK_TYPE_FLOAT;
         if (want == DMSH_VK_TYPE_FLOAT) return VROW[n - 1][col];
-    } else if (f == 0x3E) {   // RGB10A2UI: the integers as they are, as Maxwell's fetch gives them; where the device has no such vertex format the input reads zeros as before.
-        // MLB The Show 26's player meshes have one (vertex attribute format 0x3e is not mapped). PEANUTS(sunflower): into a float input it is the integer format too and the input
-        // becomes an integer vector (*retype, as for the other integer formats above): the shader reads the integers' bits. Read as floats (USCALED) a vertex with a value
-        // other than 0 there was pulled out of place in some poses (a small grey spike off the catcher's knee); without the format, read as zeros, the same
-        VkFormat p = want == DMSH_VK_TYPE_FLOAT && retype ? VK_FORMAT_A2B10G10R10_UINT_PACK32 : want == DMSH_VK_TYPE_FLOAT ? VK_FORMAT_A2B10G10R10_USCALED_PACK32 : want == DMSH_VK_TYPE_UINT ? VK_FORMAT_A2B10G10R10_UINT_PACK32 : VK_FORMAT_UNDEFINED;
-        if (want == DMSH_VK_TYPE_FLOAT && retype && VKA_ENV("DM_VK_VIN_1010102_SCALED", 0)) p = VK_FORMAT_A2B10G10R10_USCALED_PACK32;   // DM_VK_VIN_1010102_SCALED=1 (diagnostic): as before, floats
-        static int ok[2] = {-1, -1}; int i = p == VK_FORMAT_A2B10G10R10_USCALED_PACK32 ? 0 : 1;
+    } else if (f == 0x3E) {   // RGB10A2UI: the integers as they are, or as floats (USCALED) for a float input; where the device has no such vertex format the input reads zeros as before.
+        // MLB The Show 26's player meshes have one (vertex attribute format 0x3e is not mapped). PEANUTS(sunflower): as floats it is: read as a uint vector (0.2.176) the
+        // created player's skin and hair lost their colours (white skin, blond hair), so the shader takes the values as numbers. DM_VK_VIN_1010102_UINT=1 (diagnostic): as integers
+        int raw = want == DMSH_VK_TYPE_FLOAT && retype && VKA_ENV("DM_VK_VIN_1010102_UINT", 0);
+        VkFormat p = raw ? VK_FORMAT_A2B10G10R10_UINT_PACK32 : want == DMSH_VK_TYPE_FLOAT ? VK_FORMAT_A2B10G10R10_USCALED_PACK32 : want == DMSH_VK_TYPE_UINT ? VK_FORMAT_A2B10G10R10_UINT_PACK32 : VK_FORMAT_UNDEFINED;
+        static int ok[2] = {-1, -1}; int i = p == VK_FORMAT_A2B10G10R10_UINT_PACK32;
         if (p && ok[i] < 0) { VkFormatProperties fp; vk.vkGetPhysicalDeviceFormatProperties(V.pd, p, &fp); ok[i] = (fp.bufferFeatures & VK_FORMAT_FEATURE_VERTEX_BUFFER_BIT) != 0; }
         if (!p || !ok[i]) return VK_FORMAT_UNDEFINED;
-        if (p == VK_FORMAT_A2B10G10R10_UINT_PACK32 && want == DMSH_VK_TYPE_FLOAT) {
-            *retype = DMSH_VK_TYPE_UINT;
-            static _Atomic int said; if (!atomic_fetch_add(&said, 1)) VLOG("vertex attribute format 0x3e (RGB10A2UI) into a float input: fetched as integers, the input read as a uint vector (DM_VK_VIN_1010102_SCALED=1: as floats)");
-        }
+        if (raw) *retype = DMSH_VK_TYPE_UINT;
         return p;
     } else {
         VkFormat p = f == 0x3D ? VK_FORMAT_A2B10G10R10_UNORM_PACK32 : f == 0x69 ? VK_FORMAT_A2B10G10R10_SNORM_PACK32 : f == 0x3F ? VK_FORMAT_B10G11R11_UFLOAT_PACK32 : f == 0x9A ? VK_FORMAT_B8G8R8A8_UNORM : VK_FORMAT_UNDEFINED;
