@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PEANUTS(sunflower): the scoreboard look's copy of src/main's in-game styles (the same names, so these win): its mint in place of the banana yellow, its pale
+         green text and olive board in place of the greys. The attributes stay declared in src/main -->
+    <style name="PeanutsSolidRest">
+        <item name="pnSolidBase">#FF8A937A</item>
+        <item name="pnSolidAccent">#FFBFF2CC</item>
+    </style>
+    <style name="PeanutsSolidSelected">
+        <item name="pnSolidBase">#FFF4F2FF</item>
+        <item name="pnSolidAccent">#FFBFF2CC</item>
+    </style>
+    <style name="PeanutsSolidMenu">
+        <item name="pnSolidBase">#FFE6EEC6</item>
+        <item name="pnSolidAccent">#FFBFF2CC</item>
+    </style>
+    <style name="PeanutsIconMenu">
+        <item name="pnIconInk">#FFE6EEC6</item>
+        <item name="pnIconKernel">#FFBFF2CC</item>
+    </style>
+    <style name="Theme.Peanuts.Dialog.Game" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFBFF2CC</item>
+        <item name="android:colorControlActivated">#FFBFF2CC</item>
+        <item name="android:colorBackground">#FF0B0F09</item>
+        <item name="android:textColor">#FFE6EEC6</item>
+        <item name="android:textColorPrimary">#FFE6EEC6</item>
+        <item name="android:textColorSecondary">#FF8A937A</item>
+        <item name="android:textColorAlertDialogListItem">#FFE6EEC6</item>
+        <item name="android:windowBackground">@drawable/pn_dialog_game</item>
+        <item name="android:backgroundDimAmount">0.62</item>
+        <item name="android:buttonBarButtonStyle">@style/PeanutsGameDialogButton</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+    </style>
+</resources>

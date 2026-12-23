@@ -1,0 +1,52 @@
+# Game profile of MLB The Show 26 (Switch, update 1.0.19 = v1245184)
+# Format: see dm/games/README.md
+# PEANUTS: a Peanuts Native profile (Banana Native has none for this title); whole file Peanuts' own
+# San Diego Studio's own engine, SDK 19.3.11, NVN. Modules main and sdk only.
+# The shaders are GLSLC outputs in the .fxbnvn files under NSW/SHADERS (an FXB\0 wrapper, uncompressed), read by shader_split.py's loose-file GLSLC path.
+# Status: provisional profile (dm/games/profile_guess.py from the survey); packed on a PC; first boot on an AYN Thor stopped in nninitStartup (fixed by mem_used); memory values not measured yet
+
+# ---- Identity ----
+title_id	0100AA7024094000
+program_id	0100AA7024094000
+
+# ---- App ----
+name	MLB The Show 26
+ipa	MLBTheShow26.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v1245184	1.0.19	main=bcff897c9cb75a6c5f14a9feda1a1c1b	sdk=df7a3960c74c3a4803f826c587153252
+package	v1245184
+shader_versions	v1245184
+
+# ---- Files ----
+# every module main imports from
+modules	main sdk
+romfs_marker	NSW/AUDIO/PXP.SKX
+zip_store	.bik:.bk2:.bmp:.ctl:.dat:.dll:.dsd:.g4b:.key:.mex:.oeb:.skx:.spf:.tga:.xbn:.xvag:.metallib
+
+# ---- Memory ----
+# main sets a heap of at most the pool − 64 MB: a 3328 MB heap region
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+# main sizes its heap as pool − used memory (0xc9400000 = pool − 64 MB); its rewritten modules take 0x5a00000 (90 MB), more than the default 64 MB, so that SetHeapSize failed (ResultLimitReached), nninitStartup aborted with 0x1003 at main+0x5b1b60 (first boot on an AYN Thor, both drivers). 96 MB covers the modules, as Catherine: Full Body's: docs/reference/memory.md#heap-sized-from-the-application-pool-less-used-memory
+mem_used	0x6000000
+
+# ---- Shader split ----
+shader_groups	/NSW/=nsw /CROSS/=cross /AND/=and /PS4/=ps4 /FLUX/=flux /FRONTEND/=frontend /PS5/=ps5 /BOOT/=boot
+shader_note	MLB The Show 26 shaders
+
+# ---- GPU timing ----
+# PEANUTS(sunflower): one timestamp time for the whole submission, as every build before the rebuild on Peanuts Native dev (2026-12-22) ran it (that base's default).
+# The new base's default, segment, splits each frame into more submissions (3.8 -> 5.1 queue submits a frame on the RP Duo, 0.2.165 vs 0.2.174, same scene and
+# settings): GPU busy 18.4 -> 20.5 ms a frame, recording start to GPU end 21.1 -> 25.0 ms, about 5 fps less at the plate. Game settings > GPU timing overrides it
+gpu_timestamps	submission
+
+# ---- Crowd control ----
+# The crowd's vertex shaders (every CROWDSHADER.FXBNVN vertex shader in shader_map.tsv): their draws are about 15 % of the field's GPU time and a third of its draws
+# (Thor, Xperia, RP Duo GPU profiles, 1.0.19). Game settings › Crowd control hides them; the game still simulates and sounds the crowd
+crowd	01740383acff5185,05b83d751cbda3b5,1611323033ec0663,2dc3cb726553d5cd,4ad4654c948a53ad,5604de1fbe3a3351,65b4b6da07fbc23f,6ea8a77c4b95acca,9630e66a6c7961f7,b832253c6bfd4a1f,b945de80737ff1cd,bafa001dbd77b4c9,c0ae498e2b68e20b,d214bad0d2a436d7,dc01fc02f11ca5c3,eb67fcc4008b61d4,f4b0c128766fd520,f6aa7587ed21fa89,fbbed9429195ef36

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PEANUTS(sunflower): the Sunflower Seeds apps' line icon for Peanuts' peanut (the same name, so this overlay's wins): a sunflower seed, its middle stripe in the kernel colour -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12 2.5C15 2.5 17 4.8 16.8 8.1C16.6 12.2 14.3 16.6 12 21.5C9.7 16.6 7.4 12.2 7.2 8.1C7 4.8 9 2.5 12 2.5Z" android:strokeColor="?attr/pnIconInk" android:strokeWidth="1.75"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <path android:pathData="M12 5.2L12 17.8" android:strokeColor="?attr/pnIconKernel" android:strokeWidth="1.75" android:strokeLineCap="round"/>
+    <path android:pathData="M9.7 6.2C9.2 9 9.7 12 11 15M14.3 6.2C14.8 9 14.3 12 13 15" android:strokeColor="?attr/pnIconInk" android:strokeWidth="1.2" android:strokeLineCap="round" android:fillColor="#00000000"/>
+</vector>

@@ -3,7 +3,7 @@
 > [!NOTE]
 > Sunflower Seeds is a fork of Peanuts Native for one game, MLB The Show 26. How to install it, make the game's `.nup`
 > and prepare it on a PC is in the [README](../../README.md#install); what was fixed for the game is in
-> [the skin and hair write-up](../../docs/mlb-the-show-26-skin-and-hair.md). The answers below come from Peanuts Native
+> [the skin and hair write-up](../../peanuts-docs/mlb-the-show-26-skin-and-hair.md). The answers below come from Peanuts Native
 > and describe the app's screens, which are mostly the same here (Home differs: a card per game, and a row of four
 > buttons for Crowd control, Mode, Driver and the app's version). The devices MLB The Show 26 was tested on, their
 > drivers and frame rates are in the README's [Tested devices](../../README.md#tested-devices). Bugs go to this
@@ -378,11 +378,11 @@ Yes. Files compressed with nsz (`.nsz`, `.xcz`) build like `.nsp` and `.xci`, al
 
 ### Can I build on a PC or a Mac instead?
 
-Yes. A script prepares the game on a computer and pushes it to the device over USB debugging. See [BUILDER.md](BUILDER.md). It is tested end to end on macOS and on Linux. Windows is written but not yet tested. Games that make shaders while they run, for example Fire Emblem: Three Houses and Octopath Traveler 0, must be built on the device.
+Yes. A script prepares the game on a computer and pushes it to the device over USB debugging. See [BUILDER.md](../../peanuts-docs/development/BUILDER.md). It is tested end to end on macOS and on Linux. Windows is written but not yet tested. Games that make shaders while they run, for example Fire Emblem: Three Houses and Octopath Traveler 0, must be built on the device.
 
 ### Can I use a pack made on a computer or on another phone?
 
-Yes. A game's pack is what Build makes: its code for this app and its shaders. **Export pack…** on a built game's **Storage** tab writes it as one `.zip`, and the desktop builder makes one too ([BUILDER.md](BUILDER.md)).
+Yes. A game's pack is what Build makes: its code for this app and its shaders. **Export pack…** on a built game's **Storage** tab writes it as one `.zip`, and the desktop builder makes one too ([BUILDER.md](../../peanuts-docs/development/BUILDER.md)).
 
 - For a game that is not built yet, open its sheet and tap **Import pack…** under Build. Pick the `.zip`, or the pack's folder (the one with `pack.tsv` and `shaders/`).
 - When the game is a dump folder or a `.nup`, the pack is checked against that file and the game is ready to play at once.
@@ -827,7 +827,7 @@ Open an issue at https://github.com/henroids/sunflower-seeds-native/issues with:
 - **Game problem**: a game crashes, freezes, shows a black screen, draws wrong, runs slowly, or its sound, controls or saves misbehave. It asks for the log of that run: hold the game's cover › **Storage** › **Share log** right after the problem, before you start the game again, or Settings › Help › **Share log**. Its file name starts with the game's title ID.
 - **Build problem**: adding a game went wrong (the import, Prepare or the companion fails, stops, never finishes, or the app closes during it). It asks for the `.zip` of **Share log** › **Newest build**, attached as it is.
 - **Setup or app problem**: keys, firmware, the game folder and the library (a missing game, **Wrong version**, **File gone**), storage, installing a driver, a companion or a mod, saves, the second screen, or the app itself.
-- **Desktop builder problem**: building a game on a computer ([BUILDER.md](BUILDER.md)) fails.
+- **Desktop builder problem**: building a game on a computer ([BUILDER.md](../../peanuts-docs/development/BUILDER.md)) fails.
 - **Game request** and **Feature request**: one game or one idea per post; search first and add a 👍 to an existing one.
 - A companion's page shows something wrong: that goes to the [companions' own issues](https://github.com/igawa6/eden-duo-companions/issues).
 

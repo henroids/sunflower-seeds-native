@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PEANUTS(sunflower): the Sunflower Seeds apps: Classic's colours (Theme.Peanuts, which a window takes before the chosen theme reaches it: the bottom
+         screen, the loading screen, the pages a game opens) are the scoreboard's, as PeanutsColors.Black's (colors.xml), so no banana yellow or cream shows anywhere -->
+    <color name="pn_classic_bg">#FF060805</color>
+    <color name="pn_classic_card">#FF0B0F09</color>
+    <color name="pn_classic_card_stroke">#FF2E3524</color>
+    <color name="pn_classic_tint">#FF141A10</color>
+    <color name="pn_classic_primary">#FFBFF2CC</color>
+    <color name="pn_classic_primary_deep">#FFA9E5B9</color>
+    <color name="pn_classic_on_primary">#FF060805</color>
+    <color name="pn_classic_text">#FFE6EEC6</color>
+    <color name="pn_classic_text_2">#FF8A937A</color>
+    <color name="pn_classic_accent">#FFBFF2CC</color>
+    <color name="pn_classic_leaf">#FFD9D4F5</color>
+    <color name="pn_classic_on_leaf">#FF060805</color>
+    <color name="pn_classic_danger">#FFFF9670</color>
+    <color name="pn_classic_danger_tint">#FF3D2016</color>
+    <color name="pn_classic_warn_tint">#FF262A14</color>
+    <color name="ic_launcher_background">#FF151A1D</color>
+</resources>
