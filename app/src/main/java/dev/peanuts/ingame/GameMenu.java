@@ -112,6 +112,7 @@ public final class GameMenu extends FrameLayout {
         cover = new ImageView(c);
         cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
         cover.setBackground(Look.round(Look.CHIP, Look.dp(c, 12)));
+        dev.peanuts.ui.Scoreboard.seedCover(cover);   // PEANUTS(sunflower): the bulb seed for a game with no picture
         cover.setOutlineProvider(new ViewOutlineProvider() {
             @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(Look.dp(c, 12))); }
         });
@@ -133,12 +134,12 @@ public final class GameMenu extends FrameLayout {
         version.setBackground(Look.round(Look.CHIP, Look.dp(c, 999)));
         version.setPadding(Look.dp(c, 9), Look.dp(c, 3), Look.dp(c, 9), Look.dp(c, 3));
         version.setVisibility(GONE);
-        line.addView(version);
+        LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vl.rightMargin = Look.dp(c, 8);   // gone with the version, so the time then starts under the name
+        line.addView(version, vl);
         time = label(c, 13, Look.QUIET, Typeface.NORMAL);
         time.setSingleLine(true);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tl.leftMargin = Look.dp(c, 8);
-        line.addView(time, tl);
+        line.addView(time);
         col.addView(line);
         head.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         sheet.addView(head);

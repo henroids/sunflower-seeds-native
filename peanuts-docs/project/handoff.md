@@ -9,7 +9,7 @@ and what was tried without success. Facts about the game itself are in its
 | | |
 |---|---|
 | **Official app** | `sunflower-v1.0.50`, branch `main`. Same code as test build 0.2.204, with the pants-under-gear choice added |
-| **Test app** | 0.2.204, branch `mlb-the-show-26` |
+| **Test app** | 0.2.205, branch `mlb-the-show-26` |
 | **Works** | Menus, exhibitions, Road to the Show, the player editor, on three devices |
 | **Waits for a test** | The catcher's knee: side panel › **Display** › **Pants under gear**. It starts on New in the test app and on Original in the official app, where he plays most: when the spike shows, he picks New |
 | **Base** | Peanuts Native `dev` of 2026-12-22 (`d90eb7bf5`). `engine/` is at 2026-12-25 (`4c2f71a9b`), without the reuse change of #2080 |

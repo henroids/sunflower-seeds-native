@@ -45,6 +45,7 @@ public final class GameRows extends LinearLayout {
         cover = new ImageView(c);
         cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
         cover.setBackground(Look.round(Look.CHIP, Look.dp(c, 11)));
+        dev.peanuts.ui.Scoreboard.seedCover(cover);   // PEANUTS(sunflower): the bulb seed for a game with no picture
         cover.setOutlineProvider(new ViewOutlineProvider() {
             @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dev.peanuts.ui.Scoreboard.radius(Look.dp(c, 11))); }
         });
@@ -66,11 +67,11 @@ public final class GameRows extends LinearLayout {
         version.setBackground(Look.round(Look.CHIP, Look.dp(c, 999)));
         version.setPadding(Look.dp(c, 9), Look.dp(c, 3), Look.dp(c, 9), Look.dp(c, 3));
         version.setVisibility(GONE);
-        line.addView(version);
+        LayoutParams vl = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vl.rightMargin = Look.dp(c, 8);   // gone with the version, so the time then starts under the name
+        line.addView(version, vl);
         time = text(c, 13, Look.QUIET, false);
-        LayoutParams tl = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tl.leftMargin = Look.dp(c, 8);
-        line.addView(time, tl);
+        line.addView(time);
         col.addView(line);
         head.addView(col, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         addView(head);

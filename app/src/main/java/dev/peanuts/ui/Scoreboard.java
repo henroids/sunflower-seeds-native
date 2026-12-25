@@ -55,16 +55,29 @@ public final class Scoreboard {
 
     /** A game's tile with no picture (PUi.tile, Ui.tile): the bulb seed on an olive cell in place of the letter on yellow; false on the plain look */
     public static boolean seedTile(TextView t) {
-        if (!ON) return false;
-        Context c = t.getContext();
+        Drawable d = seedCell(t.getContext());
+        if (d == null) return false;
+        t.setBackground(d);
+        t.setTextColor(android.graphics.Color.TRANSPARENT);   // only hidden, as tileIcon's picture does
+        return true;
+    }
+
+    /** A game's cover in the in-game menus (GameMenu, GameRows): the same cell behind the picture, so it shows while the game has none; nothing on the plain look */
+    public static void seedCover(ImageView cover) {
+        Drawable d = seedCell(cover.getContext());
+        if (d == null) return;
+        cover.setBackground(d);
+        cover.setPadding(0, 0, 0, 0);   // the seed's inset is the background's alone: a picture fills the square
+    }
+
+    /** The bulb seed on an olive cell, or null on the plain look */
+    private static Drawable seedCell(Context c) {
         Drawable s = seed(c);
-        if (s == null) return false;
+        if (s == null) return null;
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setColor(CELL);
         g.setStroke(Math.max(1, dp(c, 1)), LINE);
-        t.setBackground(new android.graphics.drawable.LayerDrawable(new Drawable[] {g, new android.graphics.drawable.InsetDrawable(s, 0.16f)}));
-        t.setTextColor(android.graphics.Color.TRANSPARENT);   // only hidden, as tileIcon's picture does
-        return true;
+        return new android.graphics.drawable.LayerDrawable(new Drawable[] {g, new android.graphics.drawable.InsetDrawable(s, 0.16f)});
     }
 
     /** A game's launcher shortcut with no cover yet (Shortcuts.icon, GameShortcuts.letterIcon): the bulb seed on the app icon's board; null on the plain look */

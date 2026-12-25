@@ -11,6 +11,7 @@ how the game runs.
 
 | Build | Change | Result |
 |---|---|---|
+| 0.2.205 | The seed in the in-game menus where the game has no picture (the game menu and the second screen's copy of it) | Waits for a look |
 | 0.2.204 | Peanuts Native's engine changes up to 2026-12-25 (4c2f71a9b): textures the game gives up leave the engine's list, safer saves, the gyroscope after deep sleep, screen errors. The 0.2.203 pants-under-gear choice is unchanged | **Fixed** the growing list: it levels off near 7,300 textures in 85,000 frames. Speed as before: Thor Docked 48.1 over three amateur games, Duo Handheld 46.5 |
 | 0.2.203 | The step that keeps the pants behind the gear is changed, with a live choice in the side panel. Install guide, hand-off page | Open. The spike did not show on 2026-12-26 with any choice, the game's own included |
 | 0.2.202 | Logs go up only at the press of a button. The graphics load is not asked for again once Android has refused it | Waits for a test |
