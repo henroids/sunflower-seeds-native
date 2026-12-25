@@ -2606,7 +2606,7 @@ done:
 // refused as well (the vertex is in front of it, or too far behind), so a refused triangle nearby shuts out the right one after it. A triangle also takes a vertex beside it, up to
 // an overshoot the game sets, and pulls it onto its plane as if it went on: past the outer edge of a knee pad that is a spike in the air. The changes to the module:
 //   - the overshoot a triangle may have is GP_EDGE, enough for the seams between the gear's own triangles;
-//   - near: a vertex moves at most half as far;
+//   - a vertex moves at most half as far (the overshoot alone left small spikes at the knee);
 //   - the block that compares and keeps the distance (entered where the overshoot is 0) is entered only for an accepted triangle (both triangles of a pair);
 //   - once the vertex's depth behind the first triangle is known, the second's is computed too (its instructions copied up), and a pair in which neither depth is in
 //     range goes straight to the loop's continue. Such a pair changes nothing any more, so this one only saves time.
@@ -2634,7 +2634,7 @@ static int gp_clone(gp_t *g, uint32_t id, size_t from) {
     c[2] = g->map[id] = g->next++;
     return 1;
 }
-uint32_t *vka_spv_gear_push(const uint32_t *w, size_t nw, int near, size_t *out_n, char *err, size_t errn) {
+uint32_t *vka_spv_gear_push(const uint32_t *w, size_t nw, size_t *out_n, char *err, size_t errn) {
     enum { ROOM = 1024 };
     uint32_t *ret = NULL; const char *no = NULL; *out_n = 0;
     if (nw < 6 || w[3] > (1u << 20)) { snprintf(err, errn, "not a module"); return NULL; }
@@ -2708,7 +2708,7 @@ uint32_t *vka_spv_gear_push(const uint32_t *w, size_t nw, int near, size_t *out_
         memcpy(g.o + g.n, w + i, (size_t)(w[i] >> 16) * 4);
         if (sub) g.o[g.n + sw] = sub;
         if (i == g.def[far]) {
-            float f; memcpy(&f, w + i + 3, 4); f *= near ? 0.25f : 1; memcpy(g.o + g.n + 3, &f, 4);   // the square of the distance
+            float f; memcpy(&f, w + i + 3, 4); f *= 0.25f; memcpy(g.o + g.n + 3, &f, 4);   // the square of the distance
             g.n += 4; memcpy(&sub, &GP_EDGE, 4); gp_put(&g, GpConstant, w[i + 1], edge = g.next++, sub, 0, 3); continue;
         }
         g.n += w[i] >> 16;

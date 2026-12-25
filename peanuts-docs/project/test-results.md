@@ -82,7 +82,7 @@ By the owner, on the devices:
 | Blocks of noise over portraits (Duo, T30) | to 0.2.143 | Gone with V39 since 0.2.144 |
 | Black skin with the last two passes left out | 0.2.145 to 0.2.147 | That switch was taken out |
 | White skin and blonde hair on the created player (Duo) | 0.2.176 | Fixed in 0.2.180 |
-| A small grey spike at the catcher's knee | all | **Fixed** since 0.2.207 and 1.0.51 by leaving out the step that made it. A little jersey can show through the chest protector's trim |
+| A small grey spike at the catcher's knee | all | **Fixed** since 0.2.208 and 1.0.52: no spike in 33 recorded pitches |
 | Hair looks wrong in the player editor's close-up | since 1.0.24 | **Open** |
 | Sound off after a phone call | once | Not seen again |
 | Real players with black skin | 1.0.22, once | Not seen again |
@@ -141,6 +141,7 @@ them, so they don't count as the game's own speed.
 | 0.2.162 | 2026-11-28 | Gen8 V39 | Docked | Hidden | 56 | 29 | 45.3 | 37.4 | 18.1 | 2803 / 3187 |
 | 0.2.190 | 2026-12-24 | Gen8 V39 | Docked | Hidden | 22 | 11 | 52.3 | 45.5 | 15.5 | 2803 / 3187 |
 | 0.2.204 | 2026-12-26 | Gen8 V39 | Docked | Hidden | 45 | 21 | 48.1 | 34.3 | 16.3 | 2803 / 3187 |
+| 0.2.207 | 2026-12-26 | Gen8 V39 | Docked | Hidden | 25 | 14 | 52.7 | 46.8 | 14.4 | 2803 / 3187 |
 
 ### Retroid Pocket Duo
 
