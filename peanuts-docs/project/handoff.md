@@ -8,10 +8,10 @@ and what was tried without success. Facts about the game itself are in its
 
 | | |
 |---|---|
-| **Official app** | `sunflower-v1.0.51`, branch `main`. Same code as test build 0.2.207 |
-| **Test app** | 0.2.207, branch `mlb-the-show-26` |
+| **Official app** | `sunflower-v1.0.52`, branch `main`. Same code as test build 0.2.208 |
+| **Test app** | 0.2.208, branch `mlb-the-show-26` |
 | **Works** | Menus, exhibitions, Road to the Show, the player editor, on three devices |
-| **Waits for a test** | Fix A for the catcher's knee: side panel › **Display** › **Pants under gear**. Both apps start on Off, which has no spike |
+| **Waits for a test** | Nothing. The knee fix was seen on one catcher: look at others in passing |
 | **Base** | Peanuts Native `dev` of 2026-12-22 (`d90eb7bf5`). `engine/` is at 2026-12-25 (`4c2f71a9b`), without the reuse change of #2080 |
 
 ## The owner and his rules
@@ -86,10 +86,8 @@ More, with builds and numbers: the [build history](build-history.md).
 
 ## Open work, in order
 
-1. **The catcher's knee.** The game's step that moves clothing out from behind the gear also pulls it past the pad's edge out
-   into the air. Both apps start with the step off (the owner's choice, 2026-12-26). Fix A and Fix B keep the step without
-   that and are to try. Unless one is clearly better than Off, Off stays for good and the choice goes (`GearTest`,
-   `DM_VK_GEAR_PUSH` 1 and 3, `vka_spv_gear_push`). Details are in the game note's Open section.
+1. **The catcher's knee: done in 0.2.208 and 1.0.52.** The game's step that moves clothing out from behind the gear also
+   pulled it past the pad's edge into the air. `vka_spv_gear_push` changes the step for good. The game note has the details.
 2. **The wait for the graphics chip.** The main thread asks again and again whether the chip is done. Measure it with Crowd
    control on before changing anything.
 3. **A full game on the Xperia** on the newer base.

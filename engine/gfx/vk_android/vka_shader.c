@@ -815,17 +815,17 @@ vka_shader *vka_shader_remap(vka_shader *s, uint64_t map) {
     pthread_mutex_unlock(&mu);
     return v;
 }
-// MLB The Show 26's clothing step (compute e0818838838d85df) with vka_spv_gear_push's changes, as shaders of their own (other keys, as vka_shader_remap's). Each made once; NULL when
+// MLB The Show 26's clothing step (compute e0818838838d85df) with vka_spv_gear_push's changes, as a shader of its own (another key, as vka_shader_remap's). Made once; NULL when
 // the module is not as expected (logged) or for any other shader. The recording thread's only (vka_draw.c vka_dispatch)
-#define GEAR_PUSH_VARIANT(near) (VKA_GEAR_PUSH_KEY ^ 0x4745415250555300ull ^ (uint64_t)(near))   // ("GEARPUS"): no library key
-int vka_shader_is_gear_push(const vka_shader *s) { return s->key == GEAR_PUSH_VARIANT(0) || s->key == GEAR_PUSH_VARIANT(1); }
-vka_shader *vka_shader_gear_push(vka_shader *s, int near) {
-    static vka_shader *made[2]; static int done[2]; vka_shader *v = NULL;
+#define GEAR_PUSH_VARIANT (VKA_GEAR_PUSH_KEY ^ 0x47454152505553ull)   // ("GEARPUS"): no library key
+int vka_shader_is_gear_push(const vka_shader *s) { return s->key == GEAR_PUSH_VARIANT; }
+vka_shader *vka_shader_gear_push(vka_shader *s) {
+    static vka_shader *v; static int done;
     if (s->key != VKA_GEAR_PUSH_KEY) return NULL;
-    if (done[near]) return made[near];
-    done[near] = 1;
+    if (done) return v;
+    done = 1;
     char err[256] = ""; size_t nb = 0, on = 0; const dmsh_vk_module *m = vka_shlib_module(s->lib, s->e, DMSH_VK_MOD_BASE);
-    uint32_t *w = m ? lib_words(s->lib, s->e, m, &nb, err, sizeof err) : NULL, *o = w ? vka_spv_gear_push(w, nb / 4, near, &on, err, sizeof err) : NULL;
+    uint32_t *w = m ? lib_words(s->lib, s->e, m, &nb, err, sizeof err) : NULL, *o = w ? vka_spv_gear_push(w, nb / 4, &on, err, sizeof err) : NULL;
     free(w);
     VkShaderModule mod = VK_NULL_HANDLE;
     if (o) { VkShaderModuleCreateInfo ci = {VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, .codeSize = on * 4, .pCode = o}; VkResult r = vk.vkCreateShaderModule(V.dev, &ci, NULL, &mod);
@@ -834,8 +834,8 @@ vka_shader *vka_shader_gear_push(vka_shader *s, int near) {
     if (mod && (v = calloc(1, sizeof *v))) {
         *v = *s; memset(v->mods, 0, sizeof v->mods); v->mods[DMSH_VK_MOD_BASE] = mod;
         v->vin = v->fout = NULL; v->img = NULL; v->tex = NULL; v->gslink = NULL;
-        v->key = GEAR_PUSH_VARIANT(near); made[near] = v;
-        VLOG("clothing step %016llx: the changed module is made (DM_VK_GEAR_PUSH=%d)", (unsigned long long)s->key, near ? 3 : 1);
+        v->key = GEAR_PUSH_VARIANT;
+        VLOG("clothing step %016llx: the changed module is made (DM_VK_GEAR_PUSH)", (unsigned long long)s->key);
     } else { if (mod) vk.vkDestroyShaderModule(V.dev, mod, NULL); VRED("clothing step %016llx: not changed, the game's own runs: %s", (unsigned long long)s->key, err[0] ? err : "out of memory"); }
     return v;
 }

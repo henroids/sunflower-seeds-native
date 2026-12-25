@@ -233,7 +233,6 @@ pack where they are: the game runs from them.
   [Tested devices](../../README.md#tested-devices).
 - **The menu in the game:** a swipe in from the left edge opens the game menu, with **Stop the game**.
 - **On-screen controls** are hidden until you touch the screen, and hide again when you use a controller.
-- **A little clothing** can show through a player's gear, such as a catcher's chest protector. It changes nothing in the game.
 
 ## Updating
 

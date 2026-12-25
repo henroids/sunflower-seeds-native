@@ -414,7 +414,7 @@ static uint32_t *insert_body(const uint32_t *w, size_t n, const uint32_t *ins, s
 int main(void) {
     int val = have_val();
     size_t n = sizeof SPV_TRI_VERT / 4, on = 0; char err[200] = "";
-    for (int e = 0; e < 2; e++) CHECK(!vka_spv_gear_push(SPV_TRI_VERT, n, e, &on, err, sizeof err) && !on && err[0], "vka_spv_gear_push leaves a module of another shape alone, with a reason");
+    CHECK(!vka_spv_gear_push(SPV_TRI_VERT, n, &on, err, sizeof err) && !on && err[0], "vka_spv_gear_push leaves a module of another shape alone, with a reason");
     err[0] = 0;
     {   // depth = fma(product, k, product) + k, with a precise product and a separate colour add.
         static const uint32_t shader[] = {

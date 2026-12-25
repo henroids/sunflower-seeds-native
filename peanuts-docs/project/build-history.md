@@ -11,8 +11,9 @@ how the game runs.
 
 | Build | Change | Result |
 |---|---|---|
-| 0.2.207 | Pants under gear starts on Off: the step that made the knee spike is left out | In use: no spike in the owner's recording. Fix A still to try |
-| 0.2.206 | Two fixes for the knee spike, live in the side panel: cloth past the pad's edge is left alone (Fix A), and moves at most half as far (Fix B) | Waits for a test |
+| 0.2.208 | Fix B of 0.2.206 is built in, and the Pants under gear test is gone | **Fixed** the knee spike: none in 33 pitches of the owner's recordings with Fix B |
+| 0.2.207 | Pants under gear starts on Off: the step that made the knee spike is left out | No spike, but a white jersey shows through the catcher's chest protector when he leans. Thor 52.7 |
+| 0.2.206 | Two fixes for the knee spike, live in the side panel: cloth past the pad's edge is left alone (Fix A), and moves at most half as far too (Fix B) | Fix A still had small spikes. **Fix B is clean** at the knees and the chest |
 | 0.2.205 | The seed in the in-game menus where the game has no picture (the game menu and the second screen's copy of it) | Waits for a look |
 | 0.2.204 | Peanuts Native's engine changes up to 2026-12-25 (4c2f71a9b): textures the game gives up leave the engine's list, safer saves, the gyroscope after deep sleep, screen errors. The 0.2.203 pants-under-gear choice is unchanged | **Fixed** the growing list: it levels off near 7,300 textures in 85,000 frames. Speed as before: Thor Docked 48.1 over three amateur games, Duo Handheld 46.5 |
 | 0.2.203 | The step that keeps the pants behind the gear is changed, with a live choice in the side panel. Install guide, hand-off page | **Didn't help:** the spike stayed with New, Original and Strict. It goes with Off, so the step is the cause |
@@ -108,6 +109,7 @@ It gets what was played in the test app first.
 
 | Version | Date | Test builds it holds |
 |---|---|---|
+| 1.0.52 | 2026-12-26 | to 0.2.208 |
 | 1.0.51 | 2026-12-26 | to 0.2.207 |
 | 1.0.50 | 2026-12-26 | to 0.2.204, with Pants under gear starting on Original |
 | 1.0.49 | 2026-12-23 | to 0.2.201 |
