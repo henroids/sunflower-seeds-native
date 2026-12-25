@@ -233,7 +233,8 @@ first.
 
 To send a game run's log without a cable, **Settings** › **Help** › **Send logs to GitHub** takes a GitHub key that
 can write to a log repository of your own (keep that repository private: logs name the device). The in-game panel's
-**Stop and send the log** then sends it at once, and Home sends any finished run it has not sent yet.
+**Stop and send the log** then sends it at once, and **Settings** › **Help** › **Send new logs** sends the finished runs not
+sent yet. Nothing is sent by itself.
 
 ## Documentation
 

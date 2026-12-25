@@ -26,6 +26,7 @@ public final class DeviceStats {
     private final File proc;
     private File main;   // the main cluster's policy folder, found once
     private boolean found;
+    private boolean gpuBusyDenied;   // Android refused gpu_busy_percentage once (the RP Duo does): it refuses every time and logs each try, so it is not asked again
 
     public DeviceStats(File root) {
         kgsl = new File(root, "sys/class/kgsl/kgsl-3d0");
@@ -39,8 +40,12 @@ public final class DeviceStats {
 
     /** The GPU's load now, 0..100; -1 unread */
     public int gpuBusy() {
-        String s = read(new File(kgsl, "gpu_busy_percentage"));
-        if (s == null) return -1;
+        if (gpuBusyDenied) return -1;
+        File f = new File(kgsl, "gpu_busy_percentage");
+        String s;
+        try { s = new String(Files.readAllBytes(f.toPath()), StandardCharsets.US_ASCII).trim(); }
+        catch (java.nio.file.AccessDeniedException e) { gpuBusyDenied = true; return -1; }
+        catch (IOException | RuntimeException e) { return -1; }
         int i = 0;
         while (i < s.length() && Character.isDigit(s.charAt(i))) i++;
         if (i == 0) return -1;

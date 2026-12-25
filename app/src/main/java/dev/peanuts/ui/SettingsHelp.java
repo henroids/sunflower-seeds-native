@@ -118,7 +118,8 @@ public final class SettingsHelp {
         put(m, "My reports", "Your reports on peanuts-native.dev with their review, replies and the versions that fix them. A fix in the version you have asks you to try again. Shows only in builds with the site link.", null);
         put(m, "Report updates", "Checks your reports once a day and shows a notice when one gets a reply, a review or a fix. Asks to show notifications when you turn it on.", "Off");
         put(m, "peanuts-native.dev", "Links this user to an account on peanuts-native.dev: you approve a code there, and the app can then send your reports and logs. Unlink removes the link from this phone and the site.", "Not linked");
-        put(m, "Send logs to GitHub", "Sends each game run's log to the project's private log repository on its own, with your GitHub key, so it can be looked at without a cable.", null);   // PEANUTS(sunflower): LogUpload
+        put(m, "Send new logs", "Sends the logs of finished game runs that were not sent yet to the private log repository, with the GitHub key saved under Send logs to GitHub.", null);   // PEANUTS(sunflower): LogUpload.sendPending
+        put(m, "Send logs to GitHub", "Saves your GitHub key, so logs can go to the project's private log repository without a cable. Nothing is sent by itself: use Send new logs, or Stop and send the log in the game's panel.", null);   // PEANUTS(sunflower): LogUpload
         // Developer
         put(m, "Advanced", "Every switch the app's host offers, by area, with a search. Each starts at Auto, which writes nothing.", "Auto");
         put(m, "Tester settings", "Shows the rows made for testing in a game's settings: advanced resolution, Upscaler and Dynamic resolution.", "Off");
