@@ -105,6 +105,6 @@ uint32_t *vka_spv_lower_addr64(vka_addr64_res *lo, const uint32_t *spv, size_t n
 // Whether every module made goes through vka_spv_lower_addr64: sw the DM_VK_I64_ADDR_LOWER value (-1 unset, 0 off, else on), has_int64 the device's shaderInt64
 static inline int vka_spv_addr64_wanted(int sw, int has_int64) { return sw < 0 ? !has_int64 : sw != 0; }
 
-// MLB The Show 26's clothing step (compute e0818838838d85df): its distance test only for a triangle it accepts, and (early) a pair of triangles neither of which can count left at once
-// (vka_spvpatch.c has the why). NULL: not that module's shape, nothing changed (err says what was missing)
-uint32_t *vka_spv_gear_push(const uint32_t *w, size_t nw, int early, size_t *out_n, char *err, size_t errn);
+// MLB The Show 26's clothing step (compute e0818838838d85df): cloth beside the gear's edge is left where it is (near: and cloth moves at most half as far), and a pair of triangles
+// neither of which can count is left at once (vka_spvpatch.c has the why). NULL: not that module's shape, nothing changed (err says what was missing)
+uint32_t *vka_spv_gear_push(const uint32_t *w, size_t nw, int near, size_t *out_n, char *err, size_t errn);

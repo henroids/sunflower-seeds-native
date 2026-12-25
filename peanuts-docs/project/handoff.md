@@ -9,9 +9,9 @@ and what was tried without success. Facts about the game itself are in its
 | | |
 |---|---|
 | **Official app** | `sunflower-v1.0.50`, branch `main`. Same code as test build 0.2.204, with the pants-under-gear choice added |
-| **Test app** | 0.2.205, branch `mlb-the-show-26` |
+| **Test app** | 0.2.206, branch `mlb-the-show-26` |
 | **Works** | Menus, exhibitions, Road to the Show, the player editor, on three devices |
-| **Waits for a test** | The catcher's knee: side panel › **Display** › **Pants under gear**. It starts on New in the test app and on Original in the official app, where he plays most: when the spike shows, he picks New |
+| **Waits for a test** | The catcher's knee: side panel › **Display** › **Pants under gear**. Fix A and Fix B are new in 0.2.206. It starts on Fix A in the test app |
 | **Base** | Peanuts Native `dev` of 2026-12-22 (`d90eb7bf5`). `engine/` is at 2026-12-25 (`4c2f71a9b`), without the reuse change of #2080 |
 
 ## The owner and his rules
@@ -86,11 +86,9 @@ More, with builds and numbers: the [build history](build-history.md).
 
 ## Open work, in order
 
-1. **The catcher's knee and the clothing step.** The game has a compute step that moves the pants out from behind the gear
-   (`e0818838838d85df`). It remembers the distance of a triangle it has refused, and that can shut out the right one.
-   `vka_spv_gear_push` in `vka_spvpatch.c` changes that and leaves pairs that can't count early. On made-up data with two layers
-   of gear, the game's step left up to about a tenth of the points where they were, and the changed one moved them. Whether that is the spike is not known until it is seen on a device. If **New** helps, it becomes
-   the default in both apps, and the test row goes. If not, take all of it out.
+1. **The catcher's knee.** The game's step that moves the pants out from behind the gear also pulls cloth past the pad's edge
+   out into the air. Fix A and Fix B in 0.2.206 stop that. When one is right: make it permanent in both apps and take the
+   choice out (`GearTest`, `DM_VK_GEAR_PUSH`). Details are in the game note's Open section.
 2. **The wait for the graphics chip.** The main thread asks again and again whether the chip is done. Measure it with Crowd
    control on before changing anything.
 3. **A full game on the Xperia** on the newer base.
