@@ -815,6 +815,28 @@ vka_shader *vka_shader_remap(vka_shader *s, uint64_t map) {
     pthread_mutex_unlock(&mu);
     return v;
 }
+// MLB The Show 26's clothing step (compute e0818838838d85df) with vka_spv_gear_push's changes, as a shader of its own (another key, as vka_shader_remap's). Made once; NULL when
+// the module is not as expected (logged) or for any other shader. The recording thread's only (vka_draw.c vka_dispatch)
+vka_shader *vka_shader_gear_push(vka_shader *s) {
+    static vka_shader *v; static int done;
+    if (s->key != VKA_GEAR_PUSH_KEY) return NULL;
+    if (done) return v;
+    done = 1;
+    char err[256] = ""; size_t nb = 0, on = 0; const dmsh_vk_module *m = vka_shlib_module(s->lib, s->e, DMSH_VK_MOD_BASE);
+    uint32_t *w = m ? lib_words(s->lib, s->e, m, &nb, err, sizeof err) : NULL, *o = w ? vka_spv_gear_push(w, nb / 4, 1, &on, err, sizeof err) : NULL;
+    free(w);
+    VkShaderModule mod = VK_NULL_HANDLE;
+    if (o) { VkShaderModuleCreateInfo ci = {VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, .codeSize = on * 4, .pCode = o}; VkResult r = vk.vkCreateShaderModule(V.dev, &ci, NULL, &mod);
+             if (r) { snprintf(err, sizeof err, "vkCreateShaderModule %d", r); mod = VK_NULL_HANDLE; } }
+    free(o);
+    if (mod && (v = calloc(1, sizeof *v))) {
+        *v = *s; memset(v->mods, 0, sizeof v->mods); v->mods[DMSH_VK_MOD_BASE] = mod;
+        v->vin = v->fout = NULL; v->img = NULL; v->tex = NULL; v->gslink = NULL;
+        v->key = s->key ^ 0x47454152505553ull;   // ("GEARPUS"): no library key
+        VLOG("clothing step %016llx: the changed module is made (DM_VK_GEAR_PUSH)", (unsigned long long)s->key);
+    } else { if (mod) vk.vkDestroyShaderModule(V.dev, mod, NULL); VRED("clothing step %016llx: not changed, the game's own runs: %s", (unsigned long long)s->key, err[0] ? err : "out of memory"); }
+    return v;
+}
 VkShaderModule vka_shader_module(vka_shader *s, int variant) {
     if (variant < 0 || variant > VKA_MOD_CENTROID_INPUT) return VK_NULL_HANDLE;
     if (s->mods[variant]) return s->mods[variant];

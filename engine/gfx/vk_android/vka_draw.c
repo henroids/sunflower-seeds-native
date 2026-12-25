@@ -4019,7 +4019,13 @@ void vka_dispatch(vka_dstate *d, const p_dispatch *dp) {
     if (bad) { g_skipped++; g_skip_dev[VKS_SHADER]++; return; }
     if (!sh[5]) SKIP("dispatch with no compute shader bound: skipped");
     vka_layout lay; if (!vka_layout_of(sh, 1, &lay)) SKIP("dispatch skipped: no pipeline layout");
-    VkPipeline p = vka_cs_pipeline_frame(sh[5], &lay);   // (VK_NULL_HANDLE while being made in the background, DM_VK_CS_ASYNC: the dispatch skipped)
+    // DM_VK_GEAR_PUSH (live): MLB The Show 26's step that moves cloth out from behind gear. 0 (default) the game's own, 1 with vka_spv_gear_push's changes (the game's own
+    // while that pipeline is being made), 2 left out (a test: cloth shows through the gear)
+    int gear = sh[5]->key == VKA_GEAR_PUSH_KEY ? (int)VKA_ENV("DM_VK_GEAR_PUSH", 0) : 0;
+    if (gear == 2) { g_dispatches++; return; }
+    VkPipeline p = VK_NULL_HANDLE; vka_shader *gs = gear == 1 ? vka_shader_gear_push(sh[5]) : NULL;
+    if (gs && (p = vka_cs_pipeline_frame(gs, &lay))) sh[5] = gs;
+    if (!p) p = vka_cs_pipeline_frame(sh[5], &lay);   // (VK_NULL_HANDLE while being made in the background, DM_VK_CS_ASYNC: the dispatch skipped)
     if (vka_nan_on()) vka_tex_watch_dispatch(sh[5]->key);
     if (!p) { g_skipped++; if (vka_pso_last_pending()) g_skip_warm++; else g_skip_dev[VKS_PIPELINE]++; return; }   // g_skip_warm
     d->b.dispatch[0] = (uint32_t)dp->x; d->b.dispatch[1] = (uint32_t)dp->y; d->b.dispatch[2] = (uint32_t)dp->z; d->b.nvn2 = (uint32_t)vka_nvn2();

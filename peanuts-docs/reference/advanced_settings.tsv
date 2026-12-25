@@ -182,6 +182,7 @@ DM_NVN_TEXPOOL_RANGE	developer	Memory			text			both
 DM_NVN_TSV	developer	Diagnostics			text			both						
 DM_NVN_TSV_CALLS	developer	Diagnostics			text			both						
 DM_NVN_VLOG	developer	Diagnostics			text			both						
+DM_NVN_WRITE_LOG	developer	Diagnostics			text			both						
 DM_NXIMPORT_LIB	internal	Packing			text			both						libnximport path for direct NSP/XCI RomFS reads
 DM_NX_KEYS	developer	Diagnostics			text			both						
 DM_OE_SCRIPT	developer	Diagnostics			text			both						
@@ -220,7 +221,6 @@ DM_PROBE_HEAPNAME	developer	Diagnostics			text			both
 DM_PROBE_LIMIT	developer	Diagnostics			text			both						
 DM_PROBE_LIVE	developer	Diagnostics			text			both						
 DM_PROBE_POLL	developer	Diagnostics			text			both						
-DM_NVN_WRITE_LOG	developer	Diagnostics			text			both						
 DM_PROBE_WATCH	developer	Diagnostics			text			both						
 DM_PROFILE_MANIFEST	developer	Diagnostics			text			both						
 DM_PROFILE_PAIRS	developer	Diagnostics			text			both						
@@ -321,6 +321,7 @@ DM_VK_BAR_KEEP	developer	Diagnostics			text			both
 DM_VK_BAR_NARROW	developer	Graphics			text			both						
 DM_VK_BAR_SCOPED	developer	Graphics			text			both						
 DM_VK_BC_RT	developer	Graphics			text			both						
+DM_VK_BC_TAKE	developer	Graphics			text			both						
 DM_VK_BIGIMG_MB	developer	Diagnostics			text			both						
 DM_VK_BIND_LOG	developer	Diagnostics			text			both						
 DM_VK_BIND_LOG_N	developer	Diagnostics			text			both						
@@ -383,6 +384,7 @@ DM_VK_FSR3_WAVE	developer	Diagnostics			text		1 (quad shuffles) with Turnip, 0 w
 DM_VK_FSR_SHARP	developer	Graphics			text			both						
 DM_VK_GAR_MEMO	developer	Performance			text			both						
 DM_VK_GATE_EVENT	developer	Graphics			text			both						
+DM_VK_GEAR_PUSH	developer	Graphics			text			both						
 DM_VK_GIVEBACK_ASYNC	developer	Graphics			text			both						
 DM_VK_GMEM_BYPASS	developer	Graphics			text		On	both						
 DM_VK_GMEM_REACH	developer	Diagnostics			text			both						
@@ -559,6 +561,7 @@ DM_VK_SHLIB_MODS	internal	Diagnostics			text			both						set by the launcher
 DM_VK_SHPOOL_LOG	developer	Diagnostics			text			both						
 DM_VK_SHUFFLE_LDS	developer	Graphics			text		1 (shuffles through workgroup memory) with Turnip, 0 with other drivers	both						
 DM_VK_SKIP_FS	developer	Graphics			text			both						
+DM_VK_SKIP_VS	developer	Diagnostics			text			both						
 DM_VK_SKIP_WARN	developer	Diagnostics			number	0..100 %|0,5,10,25		both						
 DM_VK_SPARSE_PLAIN_ALL	developer	Graphics			text			both						
 DM_VK_SPARSE_PLAIN_TRACK	developer	Graphics			text			both						
@@ -622,6 +625,7 @@ DM_VK_VB_FILTER	developer	Graphics			text			both
 DM_VK_VEGETATION	advanced	Graphics	Full vegetation		toggle			game		Game settings > Full vegetation				
 DM_VK_VIEW_LEARN	developer	Graphics			text			both						
 DM_VK_VIEW_RELIST	developer	Graphics			text			both						
+DM_VK_VIN_1010102_UINT	developer	Diagnostics			text			both						
 DM_VK_VIN_DYN	developer	Graphics			text		On where the device has it; off with Qualcomm's driver before 512.800	both						
 DM_VK_VIN_SCALED_CVT	developer	Graphics			text		1 with Qualcomm's driver, 0 with others	both						
 DM_VK_VIN_SKIP	developer	Graphics			text			both						

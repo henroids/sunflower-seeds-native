@@ -645,6 +645,8 @@ uint32_t *vka_shader_memu_words(vka_shader *s, size_t *nb, char *err, size_t err
 vka_shader *vka_shader_by_key(uint64_t key);   // the game library's shader of key (the library loaded first if needed); NULL = not there or refused
 VkShaderModule vka_shader_module(vka_shader *s, int variant);
 int vka_shader_centroid_loc(uint64_t key);   // the profile's centroid_input location of this pixel shader, -1 for none
+#define VKA_GEAR_PUSH_KEY 0xe0818838838d85dfull   // MLB The Show 26's clothing step (PLAYERCOMPUTESHADERS)
+vka_shader *vka_shader_gear_push(vka_shader *s);   // it with vka_spv_gear_push's changes (DM_VK_GEAR_PUSH), NULL = another shader or not possible
 vka_shader *vka_shader_remap(vka_shader *s, uint64_t map);   // a pixel shader with its inputs moved / made constant for another mesh module (vka_spv_input_remap), NULL = refused
 void vka_shader_pfb_hook(void);               // vka_dev.c, once the device's functions are loaded: modules made from then on report their pool reads (vka_tex_pfb_flags)
 void vka_shader_addr64_hook(int has_int64);    // vka_dev.c, before vka_shader_pfb_hook: modules with address-only 64-bit integers made without them (DM_VK_I64_ADDR_LOWER)

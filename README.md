@@ -16,6 +16,9 @@
 > nxnative. It contains no game code, firmware or keys. Almost all of the code changes were written by an AI coding
 > assistant; see [AI use](#ai-use).
 
+> [!TIP]
+> Setting it up for the first time? Follow [Installing, step by step](peanuts-docs/players/install-mlb-the-show-26.md).
+
 ## What it is
 
 Sunflower Seeds Native runs the Switch version of MLB The Show 26 on an Android handheld without an emulator. As in
@@ -127,96 +130,31 @@ fork carries. Peanuts Native's list of the games it runs is kept in
   Sony Xperia 1 V and a Retroid Pocket Duo (8 GB of RAM). See [Tested devices](#tested-devices).
 - **Your own** dump of MLB The Show 26 from your own Switch: the base game and update 1.0.19, as `.nsp` or `.xci` files.
 - **Your own** `prod.keys` and firmware dump from the same console.
-- A PC to prepare the game (Linux, or Windows with WSL; macOS also works), with a USB cable and `adb` to copy it to the
-  handheld. Neither app prepares games on the phone: Rebuild, Import again and Update shaders are hidden, and a prepared
-  game comes in with Import pack.
+- A PC to prepare the game (Linux, or Windows with WSL). The app does not prepare games on the device.
 
 Nobody from this project will ask you for keys or game files, and none are linked from here. Do not share a `.nup`,
 a pack or anything else made from your game.
 
 ## Install
 
-### 1. Install the app
+**New here? The [step-by-step guide](peanuts-docs/players/install-mlb-the-show-26.md) goes from an empty PC to the first
+game**, with every line to copy and what to do when something goes wrong. In short:
 
-Download the newest `sunflower-seeds-<version>.apk` from the
-[Releases](https://github.com/henroids/sunflower-seeds-native/releases) page (tags `sunflower-v1.0.N`) and open it on
-the handheld. Android asks to allow installs from your browser or file manager: **Settings** › **Apps** › your browser
-› **Install unknown apps** › on.
+1. On the PC, set up the [packer's tools](peanuts-docs/players/install-mlb-the-show-26.md#2-get-the-pc-ready) once.
+2. Make the game files from your own copy. One command makes the `.nup` (base game and update together) and the pack:
 
-After that the app checks for new releases itself and shows a page with the notes and an **Update** button.
+   ```sh
+   PEANUTS_PYTHON=~/peanuts-env/bin/python scripts/peanuts-build.sh "MLB26.nsp" "MLB26-update.nsp" --keys ~/prod.keys
+   ```
 
-### 2. Set up the app once
+   With the device connected over USB and `adb`, `--push` copies them to `/sdcard/Sunflower Roms/MLB The Show 26/`.
+3. Install the newest `sunflower-seeds-<version>.apk` from the
+   [Releases](https://github.com/henroids/sunflower-seeds-native/releases) page (tags `sunflower-v1.0.N`). Later the app
+   finds its updates itself.
+4. In the app, allow file access, add your keys and firmware, and add the folder with the game. Then pick the driver in
+   **Settings** › **Graphics** › **GPU driver**.
 
-Open **Sunflower Seeds**. The first screen, **Set up your games**, has four steps:
-
-1. **Keys**: pick your `prod.keys`.
-2. **Game folder**: pick the folder the prepared game will go into (the default the PC builder uses is
-   `/sdcard/Sunflower Roms`). When **Allow file access** appears, tap **Open settings**, turn on **All files access**, and
-   go back.
-3. **Updates & DLC**: skip; the update is inside the `.nup` (below).
-4. **Firmware**: pick your firmware folder or `.zip`. The app takes the system fonts from it.
-
-Then **Settings** › **GPU driver**: install and pick the driver for your device from [Tested devices](#tested-devices)
-(Turnip Gen8 V39 on all three). Run **Settings** › **Readiness check**
-afterwards.
-
-### 3. Make a `.nup` from your NSP or XCI files
-
-The app reads a game as a **`.nup`**: one file that holds the game's files already decrypted, with the base game and
-its update together. You make it on the PC, from your `.nsp` or `.xci` files, with the importer in this repository.
-Nothing is uploaded anywhere.
-
-Combining the base game and the update **is part of this step**: give the importer both files and the `.nup` holds
-both, the update's files over the base's. You do not need a separate merge first. If you already merged the base and
-the update into one `.nsp` or `.xci` with another tool, give that one file instead; the importer reads every title in
-a file. Either way the merge happens before (or as part of) the conversion, never after.
-
-On Linux or WSL, from a clone of this repository:
-
-```sh
-sudo apt install cmake gcc zlib1g-dev adb          # once (Debian/Ubuntu names)
-cmake -S engine/peanuts/import -B .build/nximport -DCMAKE_BUILD_TYPE=Release
-cmake --build .build/nximport --target nximport_cli
-
-# check what is in your files: you should see "kind base" and "kind update  version 1245184"
-.build/nximport/nximport_cli --keys ~/prod.keys probe "MLB26.nsp" "MLB26-update.nsp"
-
-# base + update -> one .nup (the order of the files does not matter)
-.build/nximport/nximport_cli --keys ~/prod.keys nup \
-  "MLB The Show 26 [0100AA7024094000][v1245184].nup" 0100AA7024094000 \
-  "MLB26.nsp" "MLB26-update.nsp"
-
-# optional: check the .nup; it ends in "ok, <files>, <size> GiB"
-.build/nximport/nximport_cli verify "MLB The Show 26 [0100AA7024094000][v1245184].nup"
-```
-
-The `.nup` is about the size of the game plus its update. You only make it once; keep it for later builds.
-
-### 4. Prepare the game and copy it to the handheld
-
-The PC builder rewrites the game's code, translates its shaders, and with `--push` copies the `.nup`, the pack and the
-icon to the handheld over USB. Step 3 is done for you if you give it the `.nsp` / `.xci` files instead of a `.nup`
-(it makes the `.nup` the same way, beside the first file). Set up its Python environment once as described in
-[peanuts-docs/development/BUILDER.md](peanuts-docs/development/BUILDER.md#linux) (Python 3.14, Capstone, lz4, `zbic`, SPIRV-Tools and .NET 10),
-turn on **USB debugging** on the handheld (**Settings** › **About phone** › tap **Build number** seven times, then
-**Settings** › **System** › **Developer options** › **USB debugging**), connect it, and run:
-
-```sh
-PEANUTS_PYTHON=~/peanuts-env/bin/python scripts/peanuts-build.sh \
-  "MLB The Show 26 [0100AA7024094000][v1245184].nup" --keys ~/prod.keys --push
-```
-
-It takes a while (most of it is the shader translation). The game lands in
-`/sdcard/Sunflower Roms/MLB The Show 26/` on the handheld. To use another folder, add `--dest "/sdcard/<folder>"` and pick
-that folder as the **Game folder** in the app.
-
-### 5. Play
-
-In the app, **Settings** › **Library** › **Rescan**. MLB The Show 26 appears on Home as a card: **Play** starts it,
-**Settings** (or **⋯**) opens its own page (picture, speed, saves, storage).
-
-After an app update that changes the shader chain, the release notes say so: run step 4 again with the same `.nup`
-(no need to repeat step 3).
+An update of the app that needs new game files says so in its notes: run the command again with the same files.
 
 ### Saves
 
@@ -240,6 +178,8 @@ sent yet. Nothing is sent by itself.
 
 - [peanuts-docs/mlb-the-show-26-skin-and-hair.md](peanuts-docs/mlb-the-show-26-skin-and-hair.md): the black skin and hair, and how
   they were fixed.
+- [peanuts-docs/players/install-mlb-the-show-26.md](peanuts-docs/players/install-mlb-the-show-26.md): installing, step by step.
+- [peanuts-docs/project/handoff.md](peanuts-docs/project/handoff.md): where the project stands and how it is worked on.
 - [games/0100AA7024094000/README.md](games/0100AA7024094000/README.md): the game's note (what was found, what is
   open).
 - [peanuts-docs/reference/nvn-objects.md](peanuts-docs/reference/nvn-objects.md): the general mechanisms, with the other games they
