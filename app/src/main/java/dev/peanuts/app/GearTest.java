@@ -9,16 +9,16 @@ import java.io.IOException;
 /**
  * PEANUTS(sunflower): a test for MLB The Show 26 alone: the step that keeps the pants behind the gear (engine/gfx/vk_android/vka_spvpatch.c
  * vka_spv_gear_push), changed live from the in-game panel's Display tab. Fix A leaves cloth beside the gear's edge alone; Fix B also moves cloth half as
- * far at most. The test app begins each start with Fix A, the official app with Original, the game's own; a switch is a line in the log ("ctl: env DM_VK_GEAR_PUSH=...").
+ * far at most. Each start begins
+ * with Off, the step left out: no spike, and a little jersey through the chest protector's trim when the catcher leans; a switch is a line in the log ("ctl: env DM_VK_GEAR_PUSH=...").
  * It goes once the result is in.
  */
 final class GearTest {
     private GearTest() {}
 
-    static final String[] NAMES = {"Fix A", "Fix B", "Original", "Off"};
-    private static final int[] PUSH = {1, 3, 0, 2};   // DM_VK_GEAR_PUSH
-    private static final boolean TEST_APP = BuildConfig.APPLICATION_ID.endsWith(".sunflowertest");
-    private static int at = TEST_APP ? 0 : 2;   // this run's
+    static final String[] NAMES = {"Off", "Fix A", "Fix B", "Original"};
+    private static final int[] PUSH = {2, 1, 3, 0};   // DM_VK_GEAR_PUSH
+    private static int at;   // this run's
 
     static boolean offered(String titleId) { return dev.peanuts.ui.Scoreboard.ON && Prefs.crowdGame(titleId); }
     static int at() { return at; }

@@ -37,7 +37,7 @@ draws into memory through one texture and reads it through another.
 |---|---|
 | Game | MLB The Show 26, title ID `0100AA7024094000`, **update 1.0.19 (v1245184) only** |
 | Works | Boot, menus, exhibitions, Road to the Show (new and loaded careers), create-a-player with correct skin, faces, hair colour and beards (since 1.0.24) |
-| Known issues | A small grey spike sometimes sticks out of the catcher's knee pad (every version so far); some hair styles look wrong in the player editor's close-up; phones slow down as they heat up; the sound can stay off after a phone call comes in during a game; once, real players' skin was black in one session and right in the next (not reproduced). The full list is in the [game's note](games/0100AA7024094000/README.md#open) |
+| Known issues | A little clothing can show through a player's gear; some hair styles look wrong in the player editor's close-up; phones slow down as they heat up; the sound can stay off after a phone call comes in during a game; once, real players' skin was black in one session and right in the next (not reproduced). The full list is in the [game's note](games/0100AA7024094000/README.md#open) |
 
 ### Tested devices
 
