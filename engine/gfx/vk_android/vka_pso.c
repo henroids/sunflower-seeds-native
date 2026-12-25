@@ -2822,7 +2822,7 @@ static void cs_queue(gval *g, vka_shader *cs, const vka_layout *lay, VkShaderMod
 }
 // A compute pipeline the frame path made, into the prewarm list: no masks (klen 0), the integer retype's {umask, smask} (16), or with float images all five (40)
 static void cs_note(vka_shader *cs, uint64_t um, uint64_t sm, uint64_t fm, uint64_t h4, uint64_t h2) {
-    if (cs->key == (VKA_GEAR_PUSH_KEY ^ 0x47454152505553ull)) return;   // a variant's key is not in the library the next start's list is read with (vka_shader_gear_push)
+    if (vka_shader_is_gear_push(cs)) return;   // a variant's key is not in the library the next start's list is read with (vka_shader_gear_push)
     vka_shader *s5[5] = {cs, NULL, NULL, NULL, NULL}; uint64_t m[5] = {um, sm, fm, h4, h2};
     pw_note(VKA_PW_CS, s5, m, fm ? 40 : um | sm ? 16 : 0);
 }
