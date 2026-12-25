@@ -65,7 +65,7 @@ final class SidePanel extends FrameLayout {
     // The ids of the rows a rebuild gives the focus back to (restyle)
     private static final int ID_SIZE = 5000, ID_TEXT = 5001, ID_LAYOUT = 5002, ID_RATE = 5010, ID_OWN = 5011, ID_CONSOLE = 5012, ID_RES = 5013, ID_RES_PRESET = 5014, ID_UP = 5015, ID_SHARP = 5016,
             ID_DRS = 5017, ID_FG = 5018, ID_FG_TARGET = 5019, ID_OVERLAY = 5020, ID_LINES = 5021, ID_LOOK = 5022, ID_FIT = 5023, ID_PICTURE = 5024, ID_PLACE = 5025, ID_CRT = 5026,
-            ID_MAP = 5030, ID_ONE = 5031, ID_TOUCH = 5032, ID_SCREEN = 5040 /* PEANUTS(sunflower): Second screen */, ID_OPT_GROUP = 6000 /* 16 at most */, ID_OPT = 6300 /* the restart options by place (6300-6399) */;
+            ID_MAP = 5030, ID_ONE = 5031, ID_TOUCH = 5032, ID_SCREEN = 5040 /* PEANUTS(sunflower): Second screen */, ID_GEAR = 5041 /* PEANUTS(sunflower): GearTest */, ID_OPT_GROUP = 6000 /* 16 at most */, ID_OPT = 6300 /* the restart options by place (6300-6399) */;
 
     SidePanel(Activity a, Rows rows) {
         super(a);
@@ -722,6 +722,11 @@ final class SidePanel extends FrameLayout {
         under.accept(level);
 
         picture(k);
+
+        if (GearTest.offered(g)) {   // PEANUTS(sunflower)
+            k.section("Test");
+            k.choice(ID_GEAR, "flask", "Pants under gear", "If a grey spike shows on the catcher's knee, pick New and see if it goes. Off lets the pants show through the gear.", GearTest.NAMES, GearTest.at(), i -> GearTest.set(act, i));
+        }
 
         k.section("Filter");
         int crt = CrtFilter.mode(act, g);

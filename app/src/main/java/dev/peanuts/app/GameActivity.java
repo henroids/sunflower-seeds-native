@@ -798,6 +798,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             if (hide) env.add("DM_VK_SKIP_VS=" + Prefs.crowdKeys(id));
             crowdNote = "Crowd control " + (hide ? "on: the crowd hidden" : "off: the crowd drawn");   // PEANUTS(sunflower): which the game started with, for the logs (noted with the frame generation line)
         }
+        if (GearTest.offered(id)) env.add(GearTest.line());   // PEANUTS(sunflower)
         env.add("DM_VK_PSO_ASYNC=" + (Prefs.psoAsync(this, id) ? 2 : 0));   // Game settings › Background pipelines (an env.txt line of the player's comes later and wins)
         if (Prefs.ramSaver(this, id)) { env.add("DM_MEM_FILEBACK=1"); env.add("DM_MEM_FILEBACK_KINDS=shader,texture"); }   // Game settings › RAM saver: texture pools in a file in TMPDIR, the cache folder (vka_mem.c "File-backed pools"); lines of env.txt or the game's own come later and win
         String padMap = Prefs.padMap(this, id);   // Button mapping (Game settings, Settings): wins over the label swap's A/B for the buttons it names

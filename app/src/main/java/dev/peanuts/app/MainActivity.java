@@ -533,9 +533,10 @@ public final class MainActivity extends Activity {
             help.addView(new Ui.Setting(this, "📤", "Send log", v -> sendLog(uid)).value("A report with the newest log, to peanuts-native.dev").chevron(this).view);
         }
         Ui.Setting up = new Ui.Setting(this, "⬆️", "Send logs to GitHub", null);   // PEANUTS: LogUpload
-        up.value(LogUpload.on(this) ? "On: each session's log goes up by itself" : "Off").chevron(this);
-        up.view.setOnClickListener(v -> LogUpload.settings(this, () -> up.value(LogUpload.on(this) ? "On: each session's log goes up by itself" : "Off")));
+        up.value(LogUpload.on(this) ? "Key saved: logs go only when you send them" : "Off").chevron(this);
+        up.view.setOnClickListener(v -> LogUpload.settings(this, () -> up.value(LogUpload.on(this) ? "Key saved: logs go only when you send them" : "Off")));
         help.addView(up.view);
+        help.addView(new Ui.Setting(this, "📤", "Send new logs", v -> LogUpload.sendPending(this)).value("The finished game runs' logs not sent yet").chevron(this).view);   // PEANUTS: LogUpload.sendPending
         help.addView(new Ui.Setting(this, "🧰", "Tester settings", null).toggle(this, Prefs.testerRows(this), (b, on) -> Prefs.testerRows(this, on))
                 .says("Showing the rows made for testing: Advanced resolution, Upscaler and Dynamic resolution", "Hidden: a game with Resolution choices shows just those").view);   // (Prefs.simpleRes)
         if (BuildConfig.NX_RELEASE) {   // a test build always takes adb's commands (Prefs.adbControl); the Peanuts release has the switch too
@@ -674,7 +675,6 @@ public final class MainActivity extends Activity {
         dev.peanuts.ui.LibrarySettings.resume(this);   // back from Android's All files access page: a firmware folder picked before the access is read now (GitHub issue #42)
         ExitWatch.resume(this);
         dev.peanuts.play.PlayMode.renew(this);   // the Nextendo game token renewed in the background, so the next Play reads a fresh one
-        LogUpload.sendPending(this);   // PEANUTS: finished sessions' logs to the owner's log repository, when a key is set
         updateTick();   // a game that ended unexpectedly: "The game stopped unexpectedly", once (and every 2 s while a game runs and Home shows)
     }
 

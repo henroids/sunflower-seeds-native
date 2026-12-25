@@ -204,11 +204,11 @@ int vka_spv_subgroup_rows(const uint32_t *w, size_t nw) {
 uint32_t *vka_spv_subgroup_single(const uint32_t *w, size_t nw, size_t *out_nw, int *changed, char *err, size_t errn) {
 #define FAIL(...) do { snprintf(err, errn, __VA_ARGS__); goto fail; } while (0)
     enum { CapOp = 17, CapGroupNonUniform = 61, CapGroupNonUniformQuad = 68, SGSubgroupMaxSize = 37, SGSubgroupId = 40 };
-    uint8_t *bi = NULL, *bi_keep = NULL, *chain = NULL; int32_t *cval = NULL; vec_t o = {0}; *changed = 0;   // bi_keep
+    uint8_t *bi = NULL, *bi_keep = NULL, *chain = NULL; int32_t *cval = NULL; uint32_t *pos = NULL; vec_t o = {0}; *changed = 0;   // bi_keep, pos
     if (nw < 5 || w[0] != 0x07230203) { snprintf(err, errn, "not SPIR-V"); return NULL; }
     uint32_t bound = w[3], nb = bound;
-    bi = calloc(bound, 1); bi_keep = calloc(bound, 1); chain = calloc(bound, 1); cval = malloc((size_t)bound * 4);   // bi_keep
-    if (!bi || !bi_keep || !chain || !cval) FAIL("out of memory");
+    bi = calloc(bound, 1); bi_keep = calloc(bound, 1); chain = calloc(bound, 1); cval = malloc((size_t)bound * 4); pos = malloc(65536 * 4);   // bi_keep, pos
+    if (!bi || !bi_keep || !chain || !cval || !pos) FAIL("out of memory");
     for (uint32_t i = 0; i < bound; i++) cval[i] = -1;
     uint32_t t_u32 = 0, t_v4u = 0, t_bool = 0; size_t first_fn = nw; int any = 0, keep_sg = 0;   // keep_sg
     for (size_t i = 5; i < nw;) {
@@ -228,14 +228,18 @@ uint32_t *vka_spv_subgroup_single(const uint32_t *w, size_t nw, size_t *out_nw, 
         else if (op >= OpGNUElect && op <= OpGNUShuffleDown) any = 1;
 
         else if ((op >= 340 && op <= 344) || (op >= 349 && op <= 366)) keep_sg = 1;
+        // A built-in another instruction names stays. Only the id operands count (vka_spv_ids, by the grammar): an index, an extended instruction's number or a
+        // switch literal that equals the variable's id is no use of it, and keeping the variable for one left its BuiltIn decoration without the capability it needs
         if (i >= first_fn && op != OpLoad && op != OpAccessChain && op != OpInBoundsAccessChain) {
-            for (uint32_t k = 1; k < len; k++) if (w[i + k] < bound && bi[w[i + k]]) bi_keep[w[i + k]] = 1;
+            size_t np, res, rt; vka_spv_ids(w + i, len, pos, &np, &res, &rt);
+            for (size_t k = 0; k < np; k++) if (w[i + pos[k]] < bound && bi[w[i + pos[k]]]) bi_keep[w[i + pos[k]]] = 1;
         }
 
         i += len;
     }
     for (uint32_t i = 0; i < bound && !any; i++) any = bi[i] != 0;
-    if (!any) { free(bi); free(bi_keep); free(chain); free(cval); return NULL; }   // nothing to do //
+    for (uint32_t i = 0; i < bound && !keep_sg; i++) keep_sg = bi_keep[i];   // a built-in that stays keeps the capabilities its decoration needs
+    if (!any) { free(bi); free(bi_keep); free(chain); free(cval); free(pos); return NULL; }   // nothing to do //
     if (!t_u32) FAIL("no 32-bit unsigned type");
     uint32_t mk_v4 = t_v4u ? 0 : nb++, mk_bool = t_bool ? 0 : nb++; if (!t_v4u) t_v4u = mk_v4; if (!t_bool) t_bool = mk_bool;
     uint32_t c0 = nb++, c1 = nb++, cv0 = nb++, cv1 = nb++, ctrue = nb++;   // uint 0, uint 1, uvec4(0), uvec4(1, 0, 0, 0), true
@@ -300,10 +304,10 @@ uint32_t *vka_spv_subgroup_single(const uint32_t *w, size_t nw, size_t *out_nw, 
         i += len;
     }
     o.w[3] = nb;
-    free(bi); free(bi_keep); free(chain); free(cval);
+    free(bi); free(bi_keep); free(chain); free(cval); free(pos);
     *out_nw = o.n; return o.w;
 fail:
-    free(bi); free(bi_keep); free(chain); free(cval); free(o.w);
+    free(bi); free(bi_keep); free(chain); free(cval); free(pos); free(o.w);
     return NULL;
 #undef FAIL
 }
@@ -2595,3 +2599,111 @@ done:
     return o.w;   // NULL when the module declares no Int64
 }
 
+
+// ---------- A clothing step that keeps the distance of a triangle it refused ----------
+// MLB The Show 26's e0818838838d85df (PLAYERCOMPUTESHADERS) moves each listed cloth vertex lying just behind a gear triangle onto that triangle. It walks up to 500 pairs of
+// candidate triangles and keeps the best one: the smallest barycentric overshoot, then, where that is 0, the smallest distance. The distance is kept for a triangle that was
+// refused as well (the vertex is in front of it, or too far behind), so a refused triangle nearby shuts out the right one after it. Two changes to the module:
+//   - the block that compares and keeps the distance (entered where the overshoot is 0) is entered only for an accepted triangle (both triangles of a pair);
+//   - early: once the vertex's depth behind the first triangle is known, the second's is computed too (its instructions copied up), and a pair in which neither depth is in
+//     range goes straight to the loop's continue. With the first change such a pair changes nothing, so the result is the same with and without this one.
+// Matched by shape, not by result ID (the translator's IDs move between versions): anything unexpected leaves the module alone
+enum { GpExtInst = 12, GpConstant = 43, GpStore = 62, GpFNegate = 127, GpIAdd = 128, GpLogicalOr = 166, GpLogicalAnd = 167, GpLogicalNot = 168, GpINotEqual = 171, GpUGE = 174,
+       GpFOrdEqual = 180, GpFOrdLess = 184, GpFOrdGE = 190, GpLoopMerge = 246, GpSelMerge = 247, GpLabel = 248, GpBranch = 249, GpBranchCond = 250, GpNMax = 80 };
+typedef struct { const uint32_t *w; uint32_t *def, *map, bound, next, *o; size_t n, cap; } gp_t;   // def: the word offset of the instruction that makes an ID (0 none); map: its copy
+static uint32_t gp_op(const gp_t *g, uint32_t id) { return id < g->bound && g->def[id] ? g->w[g->def[id]] & 0xffff : 0; }
+static const uint32_t *gp_in(const gp_t *g, uint32_t id) { return g->w + g->def[id]; }
+static int gp_zero(const gp_t *g, uint32_t id) { return gp_op(g, id) == GpConstant && !gp_in(g, id)[3]; }
+static void gp_put(gp_t *g, uint32_t op, uint32_t a, uint32_t b, uint32_t c, uint32_t d, int n) { uint32_t x[5] = {(uint32_t)(n + 1) << 16 | op, a, b, c, d}; memcpy(g->o + g->n, x, (size_t)(n + 1) * 4); g->n += (size_t)n + 1; }
+static uint32_t gp_bin(gp_t *g, uint32_t op, uint32_t type, uint32_t a, uint32_t b) { uint32_t id = g->next++; gp_put(g, op, type, id, a, b, 4); return id; }
+static uint32_t gp_un(gp_t *g, uint32_t op, uint32_t type, uint32_t a) { uint32_t id = g->next++; gp_put(g, op, type, id, a, 0, 3); return id; }
+// The instructions id depends on that come at or after word `from`, copied to the output with new IDs (map); 0 = one that is not plain arithmetic or a plain read
+static int gp_clone(gp_t *g, uint32_t id, size_t from) {
+    if (id >= g->bound) return 0;
+    if (g->def[id] < from || g->map[id]) return 1;
+    const uint32_t *in = gp_in(g, id); uint32_t op = in[0] & 0xffff, len = in[0] >> 16;
+    if (!(op == OpLoad && len == 4) && op != OpAccessChain && op != OpBitcast && op != GpExtInst && !(op >= GpFNegate - 1 && op <= 133) && !(op >= 194 && op <= 199)) return 0;
+    for (uint32_t k = 3; k < len; k++) if (!spv_op_literal(op, k, in, 1) && !gp_clone(g, in[k], from)) return 0;
+    if (g->n + len > g->cap) return 0;
+    uint32_t *c = g->o + g->n; memcpy(c, in, len * 4); g->n += len;
+    for (uint32_t k = 3; k < len; k++) if (!spv_op_literal(op, k, in, 1) && g->map[in[k]]) c[k] = g->map[in[k]];
+    c[2] = g->map[id] = g->next++;
+    return 1;
+}
+uint32_t *vka_spv_gear_push(const uint32_t *w, size_t nw, int early, size_t *out_n, char *err, size_t errn) {
+    enum { ROOM = 1024 };
+    uint32_t *ret = NULL; const char *no = NULL; *out_n = 0;
+    if (nw < 6 || w[3] > (1u << 20)) { snprintf(err, errn, "not a module"); return NULL; }
+    gp_t g = {.w = w, .def = calloc(w[3], 4), .map = calloc(w[3], 4), .bound = w[3], .next = w[3], .o = malloc((nw + ROOM) * 4), .cap = ROOM - 128};
+    size_t blk = 0, merge = 0, site[2] = {0}, at = 0, lnot = 0; int ns = 0, ng = 0, nl = 0;
+    uint32_t acc = 0, sacc[2] = {0}, scond[2] = {0}, ge[2] = {0}, geblk[2] = {0}, valid[2] = {0}, d[2] = {0}, cont = 0, tbool = 0, lim = 0, zero = 0, ivar = 0, one = 0, tint = 0, tu = 0, count = 0;
+    if (!g.def || !g.map || !g.o) { no = "out of memory"; goto done; }
+    for (size_t i = 5; i < nw; i += w[i] >> 16) {   // where each ID is made
+        uint32_t op = w[i] & 0xffff, len = w[i] >> 16, id = 0;
+        if (!len || i + len > nw) { no = "a cut instruction"; goto done; }
+        if (op == GpLabel) id = w[i + 1];
+        else if (len >= 3 && (op == GpConstant || op == OpVariable || op == GpExtInst || op == OpLoad || op == OpAccessChain || (op >= 79 && op <= 215 && op != 99))) id = w[i + 2];
+        if (id >= g.bound) { no = "an ID past the bound"; goto done; }
+        if (id) g.def[id] = (uint32_t)i;
+    }
+    for (size_t i = 5; i < nw; i += w[i] >> 16) {
+        uint32_t op = w[i] & 0xffff;
+        if (op == GpLabel) { blk = i; merge = 0; acc = 0; }
+        else if (op == GpINotEqual) acc = w[i + 2];
+        else if (op == GpSelMerge) merge = i;
+        else if (op == GpLoopMerge) { nl++; cont = w[i + 2]; }
+        else if (op == GpFOrdGE && gp_op(&g, w[i + 4]) == GpFNegate && gp_op(&g, w[i + 3]) == GpExtInst) {   // depth >= -limit
+            if (ng < 2) { ge[ng] = w[i + 2]; geblk[ng] = w[blk + 1]; } ng++;
+        } else if (op == GpBranchCond && merge && acc && gp_op(&g, w[i + 1]) == GpFOrdEqual) {   // overshoot == 0, in a block that knows whether the triangle is accepted
+            const uint32_t *c = gp_in(&g, w[i + 1]);
+            if (gp_op(&g, c[3]) != GpExtInst || gp_in(&g, c[3])[4] != GpNMax || !gp_zero(&g, c[4])) continue;
+            if (ns < 2) { site[ns] = merge; sacc[ns] = acc; scond[ns] = w[i + 1]; } ns++;
+        }
+    }
+    if (ns != 2 || ng != 2 || nl != 1) { no = "not two places where the distance is kept, two depth tests and one loop"; goto done; }
+    tbool = gp_in(&g, ge[0])[1];
+    if (early) {
+        for (size_t i = 5; i < nw; i += w[i] >> 16) {
+            if ((w[i] & 0xffff) == GpBranchCond) { for (int k = 0; k < 2; k++) if (w[i + 2] == geblk[k]) valid[k] = w[i + 1]; }
+            else if ((w[i] & 0xffff) == GpFOrdLess && w[i + 3] == gp_in(&g, ge[0])[3] && gp_zero(&g, w[i + 4])) zero = w[i + 4];
+        }
+        for (int k = 0; k < 2; k++) d[k] = gp_in(&g, ge[k])[3];
+        lim = gp_in(&g, ge[0])[4]; at = g.def[d[0]] + (gp_in(&g, d[0])[0] >> 16);   // just after the first depth
+        if (!zero || gp_in(&g, ge[1])[4] == 0 || !gp_op(&g, valid[0]) || !gp_op(&g, valid[1]) || g.def[valid[0]] >= at || g.def[valid[1]] >= at) { no = "the triangles' index tests do not come before the first depth"; goto done; }
+        // the continue block: !(uint(i + 1) >= count), with i + 1 made in the body
+        lnot = gp_op(&g, cont) == GpLabel ? g.def[cont] + 2 : 0;
+        if (!lnot || (w[lnot] & 0xffff) != GpLogicalNot || gp_op(&g, w[lnot + 3]) != GpUGE) { no = "the loop's end test is not as expected"; goto done; }
+        const uint32_t *t = gp_in(&g, w[lnot + 3]), *b = gp_op(&g, t[3]) == OpBitcast ? gp_in(&g, t[3]) : NULL, *a = b && gp_op(&g, b[3]) == GpIAdd ? gp_in(&g, b[3]) : NULL;
+        if (!a || gp_op(&g, a[3]) != OpLoad || gp_op(&g, a[4]) != GpConstant) { no = "the loop's counter is not as expected"; goto done; }
+        count = t[4]; tu = b[1]; tint = a[1]; one = a[4]; ivar = gp_in(&g, a[3])[3];
+    }
+    memcpy(g.o, w, 20); g.n = 5;
+    for (size_t i = 5; i < nw; i += w[i] >> 16) {
+        if (early && i == at) {   // the second depth and the limit here; neither triangle in range: the next pair
+            uint32_t in[2]; g.cap = g.n + ROOM - 256;
+            if (!gp_clone(&g, d[1], at) || !gp_clone(&g, lim, at)) { no = "the second depth cannot be made beside the first"; goto done; }
+            for (int k = 0; k < 2; k++) {
+                uint32_t dk = g.map[d[k]] ? g.map[d[k]] : d[k], a = gp_bin(&g, GpFOrdGE, tbool, dk, g.map[lim] ? g.map[lim] : lim), b = gp_bin(&g, GpFOrdLess, tbool, dk, zero);
+                in[k] = gp_bin(&g, GpLogicalAnd, tbool, gp_bin(&g, GpLogicalAnd, tbool, a, b), valid[k]);
+            }
+            uint32_t any = gp_bin(&g, GpLogicalOr, tbool, in[0], in[1]), body = g.next++, skip = g.next++;
+            gp_put(&g, GpSelMerge, body, 0, 0, 0, 2); gp_put(&g, GpBranchCond, any, body, skip, 0, 3);
+            gp_put(&g, GpLabel, skip, 0, 0, 0, 1);
+            uint32_t inc = gp_bin(&g, GpIAdd, tint, gp_un(&g, OpLoad, tint, ivar), one);
+            gp_put(&g, GpStore, ivar, inc, 0, 0, 2); gp_put(&g, GpBranch, cont, 0, 0, 0, 1);
+            gp_put(&g, GpLabel, body, 0, 0, 0, 1);
+        }
+        uint32_t sub = 0;   // the operand of this instruction that changes, as word 1 (a branch's condition) or 3 (the end test's)
+        for (int k = 0; k < 2; k++) if (i == site[k]) scond[k] = gp_bin(&g, GpLogicalAnd, tbool, scond[k], sacc[k]);
+        for (int k = 0; k < 2; k++) if (i == site[k] + 3) sub = scond[k];
+        if (early && i == lnot) sub = gp_bin(&g, GpUGE, tbool, gp_un(&g, OpBitcast, tu, gp_un(&g, OpLoad, tint, ivar)), count);
+        memcpy(g.o + g.n, w + i, (size_t)(w[i] >> 16) * 4);
+        if (sub) g.o[g.n + (i == lnot ? 3 : 1)] = sub;
+        g.n += w[i] >> 16;
+    }
+    g.o[3] = g.next; *out_n = g.n; ret = g.o; g.o = NULL;
+done:
+    if (no) snprintf(err, errn, "%s", no);
+    free(g.def); free(g.map); free(g.o);
+    return ret;
+}
