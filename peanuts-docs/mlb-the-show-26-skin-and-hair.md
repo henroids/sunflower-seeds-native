@@ -3,7 +3,7 @@
 This is the account of the main problem this fork was made for: in MLB The Show 26, players made in the game
 (create-a-player, Road to the Show) had black faces, black skin and hair without colour. It covers what was seen, how
 each cause was found, the fixes, and the wrong turns. The short, current facts are in the game's note,
-[dm/games/0100AA7024094000/README.md](../games/0100AA7024094000/README.md), and the general mechanisms in
+[games/0100AA7024094000/README.md](../games/0100AA7024094000/README.md), and the general mechanisms in
 [docs/reference/nvn-objects.md](reference/nvn-objects.md). Version numbers are this fork's releases: `0.2.x` is the test
 app, `1.0.x` the official app.
 
@@ -48,7 +48,7 @@ looked right while generated players did not.
 | Hair tips and beards without colour | The storage take ran before draws only, not before compute dispatches | The same take before each dispatch | 0.2.30 |
 | Body skin black (faces right in the editor, arms and hands black but shiny) on a loaded career | The palette's image was freed two frames after its texture object was finalized; the averaging pass read it through a texture object made later, which got a new, empty image | Small GPU-drawn images stay alive for as long as their memory pool does (within a 64 MiB budget); a later texture object over the same memory takes them over unless the CPU has since filled that memory | 1.0.24 |
 
-The code is in `dm/gfx/vk_android/vka_tex.c` (`take_src`, `vka_tex_id_take`, `mtl_read_texels`, `linger_*`) and
+The code is in `engine/gfx/vk_android/vka_tex.c` (`take_src`, `vka_tex_id_take`, `mtl_read_texels`, `linger_*`) and
 `vka_draw.c` (`vka_dispatch`). Each fix is general, not a rule for this game: any game that draws through one texture
 object and reads through another benefits.
 

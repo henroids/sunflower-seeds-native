@@ -1,12 +1,13 @@
-name: Android bug report
-description: Peanuts Native on Android crashes, hangs, draws wrong, runs slowly or will not prepare a game
+name: Problem report
+description: Sunflower Seeds crashes, hangs, draws wrong, runs slowly or will not install
 labels: [android]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. Your phone is probably not the one this was tested on, so these details are what a problem is traced with.
-        Never attach game files, keys or anything extracted from a game. Logs and screenshots are fine.
+        Thanks for the report. Your device is probably not one of the three this was tested on, so these details are what a problem is traced with.
+        Never attach the game, a `.nup`, a pack, keys, firmware or anything else made from a game. A screenshot is fine, and so is the log from Settings › Help › Share log.
+        The log names your device and its folders: look through it before you attach it.
   - type: textarea
     id: what
     attributes:
@@ -54,17 +55,17 @@ body:
   - type: input
     id: game
     attributes:
-      label: Game title ID and version
-      description: As the game's card shows them. The README's Games table lists the versions that run.
-      placeholder: "040074A01BF12000, update 458752"
+      label: Game version
+      description: As the game's card shows it. Only update 1.0.19 of MLB The Show 26 runs.
+      placeholder: "1.0.19"
     validations:
       required: true
   - type: input
     id: release
     attributes:
-      label: Peanuts Native release
-      description: Settings › About shows the build tag.
-      placeholder: "v0.1.0"
+      label: Sunflower Seeds version
+      description: Settings › About shows it.
+      placeholder: "1.0.49"
     validations:
       required: true
   - type: dropdown

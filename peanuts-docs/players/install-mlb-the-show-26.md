@@ -297,7 +297,8 @@ The reason is in the last line that starts with `[RED]`.
 | It gets slow after some minutes | The device is too warm. Set **Mode** to 720p, and give it air |
 | Slow from the start | **Crowd control** is off |
 
-Still stuck? **Settings** › **Help** › **Share log** makes a file that says what happened. Never attach the game, the
+Still stuck? **Settings** › **Help** › **Share log** makes a file that says what happened. Then
+[report it](../../README.md#reporting-problems). Never attach the game, the
 `.nup`, the pack, keys or firmware to anything.
 
 ## Removing it

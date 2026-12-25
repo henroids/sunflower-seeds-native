@@ -9,7 +9,7 @@ and what was tried without success. Facts about the game itself are in its
 | | |
 |---|---|
 | **Official app** | `sunflower-v1.0.49`, branch `main`. Same code as test build 0.2.201 |
-| **Test app** | branch `mlb-the-show-26`. 0.2.202: logs only at the press of a button. The build after it: the clothing step below |
+| **Test app** | 0.2.203, branch `mlb-the-show-26` |
 | **Works** | Menus, exhibitions, Road to the Show, the player editor, on three devices |
 | **Waits for a test** | The catcher's knee: side panel › **Display** › **Pants under gear** in the test app |
 | **Base** | Peanuts Native `dev` of 2026-12-22 (`d90eb7bf5`) |
@@ -44,11 +44,14 @@ Rules for keys and game files are in [AGENTS.md](../../AGENTS.md#rules).
 | Sony Xperia 1 V (Adreno 740) | Turnip Gen8 V39 | Heat, after about a quarter of an hour |
 | Retroid Pocket Duo (Adreno 722), two screens | Turnip Gen8 V39 with the options the app sets | The graphics chip |
 
-Numbers per build: the note's [Performance](../../games/0100AA7024094000/README.md#performance). Settings for each device:
+Every game and build: [test results](test-results.md) and [build history](build-history.md). New logs go into the table with
+`python3 scripts/play_numbers.py <folder with logs> --write`. Settings for each device:
 [Recommended setup](../../README.md#recommended-setup).
 
 ## How a build gets to him
 
+0. Add the build's row to [build-history.md](build-history.md): the number after the newest release. Without it the build stops. Afterwards
+   put the result in, also when it didn't help.
 1. A push to `mlb-the-show-26` that touches the app, the engine, the packer or the game's profile starts `test-apk.yml`. It
    takes about ten minutes and publishes `v0.2.N`. Don't start it by hand as well.
 2. The test app finds the release and shows its notes.
@@ -79,7 +82,7 @@ can't be installed over the old app. Never tell him to uninstall first: that can
 | Sharing one copy between bindings of the same range, against the knee spike | No change to the spike |
 | Drivers on the Duo: T23, T26, T30, Turnip Duo v5.1 | Don't start, noise blocks, or flicker |
 
-More, with builds and numbers: [What the tests found](../../README.md#what-the-tests-found) and the note.
+More, with builds and numbers: the [build history](build-history.md).
 
 ## Open work, in order
 
@@ -94,5 +97,4 @@ More, with builds and numbers: [What the tests found](../../README.md#what-the-t
 4. **Hair in the player editor's close-up.** Needs a screenshot and the style's name.
 5. **Background pipelines** on again for this game, after a look at the skin.
 6. **Sound off after a phone call,** and **black skin of real players once.** Each seen once. Wait for a log.
-7. **This repository:** a row for each build with what came of it, one page with all test results, and a list of what was
-   never tested. Issues are switched off on GitHub while the forms for them exist.
+7. **Never tested:** the list in the [test results](test-results.md#never-tested).
