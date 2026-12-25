@@ -725,7 +725,7 @@ final class SidePanel extends FrameLayout {
 
         if (GearTest.offered(g)) {   // PEANUTS(sunflower)
             k.section("Test");
-            k.choice(ID_GEAR, "flask", "Pants under gear", "Watch the catcher's knee while you change it. New is the fix. Off lets the pants show through the gear.", GearTest.NAMES, GearTest.at(), i -> GearTest.set(act, i));
+            k.choice(ID_GEAR, "flask", "Pants under gear", "If a grey spike shows on the catcher's knee, pick New and see if it goes. Off lets the pants show through the gear.", GearTest.NAMES, GearTest.at(), i -> GearTest.set(act, i));
         }
 
         k.section("Filter");

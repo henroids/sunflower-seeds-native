@@ -82,7 +82,7 @@ By the owner, on the devices:
 | Blocks of noise over portraits (Duo, T30) | to 0.2.143 | Gone with V39 since 0.2.144 |
 | Black skin with the last two passes left out | 0.2.145 to 0.2.147 | That switch was taken out |
 | White skin and blonde hair on the created player (Duo) | 0.2.176 | Fixed in 0.2.180 |
-| A small grey spike at the catcher's knee | all | **Open.** 0.2.203 has a change to try |
+| A small grey spike at the catcher's knee | all | **Open.** 0.2.203 has a change to try. It isn't judged yet: on 2026-12-26 the spike never showed, not even with the game's own step |
 | Hair looks wrong in the player editor's close-up | since 1.0.24 | **Open** |
 | Sound off after a phone call | once | Not seen again |
 | Real players with black skin | 1.0.22, once | Not seen again |
@@ -140,6 +140,7 @@ them, so they don't count as the game's own speed.
 | 0.2.128 | 2026-11-26 | Gen8 V39 | Docked | Hidden | 5 | 2 | 52.1 | 43.9 | 16.1 | 2803 / 3187 |
 | 0.2.162 | 2026-11-28 | Gen8 V39 | Docked | Hidden | 56 | 29 | 45.3 | 37.4 | 18.1 | 2803 / 3187 |
 | 0.2.190 | 2026-12-24 | Gen8 V39 | Docked | Hidden | 22 | 11 | 52.3 | 45.5 | 15.5 | 2803 / 3187 |
+| 0.2.204 | 2026-12-26 | Gen8 V39 | Docked | Hidden | 45 | 21 | 48.1 | 34.3 | 16.3 | 2803 / 3187 |
 
 ### Retroid Pocket Duo
 
@@ -179,6 +180,7 @@ them, so they don't count as the game's own speed.
 | 0.2.182 | 2026-12-23 | Gen8 V39 | Handheld | Hidden | 31 | 15 | 47.0 | 41.1 | 17.2 | 2400 / 2803 |
 | 0.2.184 | 2026-12-23 | Gen8 V39 | Handheld | Hidden | 10 | 4 | 46.0 | 38.0 | 17.2 | 2400 / 2803 |
 | 0.2.184 | 2026-12-23 | Gen8 V39 | Handheld | Hidden | 11 | 3 | 47.8 | 40.5 | 17.2 | 2400 / 2803 |
+| 0.2.204 | 2026-12-26 | Gen8 V39 | Handheld | Hidden | 7 | 2 | 46.5 | 41.1 | 17.0 | 2400 / 2803 |
 
 ### Sony Xperia 1 V
 
