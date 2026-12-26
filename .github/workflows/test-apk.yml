@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       games:
-        description: 'Title IDs, comma-separated (games/<title ID>)'
-        required: true
-        default: '0100AA7024094000'
+        description: 'Title IDs, comma-separated (games/<title ID>); empty: every MLB The Show with a profile'
+        required: false
+        default: ''
       app_id:
         description: 'dev.nxnative.android.<app_id> (lower-case letters and digits)'
         required: true
@@ -23,7 +23,7 @@ on:
         default: 'Sunflower Seeds test'
   push:
     branches: [mlb-the-show-26]
-    paths: ['.github/workflows/test-apk.yml', 'games/0100AA7024094000/**', 'app/**', 'engine/**', 'packer/**', 'crates/**']
+    paths: ['.github/workflows/test-apk.yml', 'games/**', 'app/**', 'engine/**', 'packer/**', 'crates/**']
 
 permissions:
   contents: write   # the release
@@ -69,10 +69,11 @@ jobs:
           printf '%s' "$KEY" | base64 -d > "$RUNNER_TEMP/sign.keystore"
       - name: Build
         env:
-          GAMES: ${{ inputs.games || '0100AA7024094000' }}
+          GAMES: ${{ inputs.games }}
           APP_ID: ${{ inputs.app_id || 'sunflowertest' }}
           LABEL: ${{ inputs.label || 'Sunflower Seeds test' }}
         run: |
+          [ -n "$GAMES" ] || GAMES=$(grep -l -P "^name\tMLB The Show" games/*/game.tsv | cut -d/ -f2 | paste -sd,)
           export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"
           echo "sdk.dir=$ANDROID_HOME" > app/local.properties
           cd app

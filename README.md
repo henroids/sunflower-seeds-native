@@ -1,7 +1,7 @@
 <h1 align="center">Sunflower Seeds Native</h1>
 
 <p align="center">
-  MLB The Show 26 (Nintendo Switch) running natively on an Android handheld, from your own dump.
+  MLB The Show (Nintendo Switch) running natively on an Android handheld, from your own dump.
 </p>
 
 <p align="center">
@@ -11,19 +11,31 @@
 </p>
 
 > [!NOTE]
-> An unofficial, personal fork of [Peanuts Native](https://github.com/igawa6/peanuts-native), made to play one game:
-> MLB The Show 26. Not affiliated with Nintendo, Sony Interactive Entertainment, MLB, Peanuts Native, Banana Native or
+> An unofficial, personal fork of [Peanuts Native](https://github.com/igawa6/peanuts-native), made to play one series:
+> MLB The Show, today the year 26. Not affiliated with Nintendo, Sony Interactive Entertainment, MLB, Peanuts Native, Banana Native or
 > nxnative. It contains no game code, firmware or keys. Almost all of the code changes were written by an AI coding
 > assistant; see [AI use](#ai-use).
 
 > [!TIP]
-> Setting it up for the first time? Follow [Installing, step by step](peanuts-docs/players/install-mlb-the-show-26.md).
+> Setting it up for the first time? Follow [Installing, step by step](peanuts-docs/players/install-mlb-the-show.md).
+
+## Report a problem
+
+**[Tell us what went wrong](https://github.com/henroids/sunflower-seeds-native/issues/new/choose)**: what happened, where in the game,
+your device and its GPU driver, and the log from **Settings** › **Help** › **Share log**.
+
+- Look through the log first: it names your device and its folders, and reports are public.
+- Never attach the game, a `.nup`, a pack, keys or firmware.
+- [Problems already known](#status). Problems with Peanuts Native itself belong
+  [there](https://github.com/igawa6/peanuts-native/issues), but only if they happen in that app too.
 
 ## What it is
 
-Sunflower Seeds Native runs the Switch version of MLB The Show 26 on an Android handheld without an emulator. As in
+Sunflower Seeds Native runs the Switch version of MLB The Show on an Android handheld without an emulator. As in
 Peanuts Native, the game's own ARM64 code is rewritten once to run directly on the phone's CPU, the system services it
 calls are answered by the app, and its graphics (NVN) are replayed on Vulkan with its shaders translated ahead of time.
+
+The app is made for any year of the series. A year runs once it has a profile here, and MLB The Show 26 is the first.
 
 The fork adds the game's profile (`games/0100AA7024094000`) and the host fixes the game needed. The main one, and the
 reason for the project, was that players made in the game (create-a-player, Road to the Show) had black faces, black
@@ -122,8 +134,12 @@ Changes to Crowd control and Mode apply from the next start of the game; 2nd scr
 
 ## Supported games
 
-MLB The Show 26 (`0100AA7024094000`), update 1.0.19, and nothing else: the apps show only the games whose profile this
-fork carries. Peanuts Native's list of the games it runs is kept in
+| Year | Title ID | Update |
+|---|---|---|
+| MLB The Show 26 | `0100AA7024094000` | 1.0.19 only |
+
+The apps show only the games whose profile this fork carries, and each year needs one of its own. The builds take every
+MLB The Show in `games/`, and each year keeps its own folder, files, settings and saves. Peanuts Native's list of the games it runs is kept in
 [peanuts-docs/players/supported-games.md](peanuts-docs/players/supported-games.md).
 
 ## What you need
@@ -139,10 +155,13 @@ a pack or anything else made from your game.
 
 ## Install
 
-**New here? The [step-by-step guide](peanuts-docs/players/install-mlb-the-show-26.md) goes from an empty PC to the first
+**New here? The [step-by-step guide](peanuts-docs/players/install-mlb-the-show.md) goes from an empty PC to the first
 game**, with every line to copy and what to do when something goes wrong. In short:
 
-1. On the PC, set up the [packer's tools](peanuts-docs/players/install-mlb-the-show-26.md#2-get-the-pc-ready) once.
+**On Windows, [MLB The Show Setup](MLB-The-Show-Setup.cmd) does steps 1 and 2 for you**: download it, double-click it and pick
+your files ([how](peanuts-docs/players/install-mlb-the-show.md#the-easy-way-on-windows-mlb-the-show-setup)).
+
+1. By hand: on the PC, set up the [packer's tools](peanuts-docs/players/install-mlb-the-show.md#2-get-the-pc-ready) once.
 2. Make the game files from your own copy. One command makes the `.nup` (base game and update together) and the pack:
 
    ```sh
@@ -176,18 +195,11 @@ can write to a log repository of your own (keep that repository private: logs na
 **Stop and send the log** then sends it at once, and **Settings** › **Help** › **Send new logs** sends the finished runs not
 sent yet. Nothing is sent by itself.
 
-## Reporting problems
-
-[Open an issue](https://github.com/henroids/sunflower-seeds-native/issues/new/choose) with what happened, where in the game, your
-device and its GPU driver, and the log from **Settings** › **Help** › **Share log**. Look through the log first: it names your device
-and its folders, and issues are public. Never attach the game, a `.nup`, a pack, keys or firmware. Problems with Peanuts Native
-itself belong [there](https://github.com/igawa6/peanuts-native/issues), but only if they happen in that app too.
-
 ## Documentation
 
 - [peanuts-docs/mlb-the-show-26-skin-and-hair.md](peanuts-docs/mlb-the-show-26-skin-and-hair.md): the black skin and hair, and how
   they were fixed.
-- [peanuts-docs/players/install-mlb-the-show-26.md](peanuts-docs/players/install-mlb-the-show-26.md): installing, step by step.
+- [peanuts-docs/players/install-mlb-the-show.md](peanuts-docs/players/install-mlb-the-show.md): installing, step by step.
 - [peanuts-docs/project/how-it-runs.md](peanuts-docs/project/how-it-runs.md): how the port works, why it is fast, and what the log says.
 - [peanuts-docs/project/test-results.md](peanuts-docs/project/test-results.md) and [build-history.md](peanuts-docs/project/build-history.md):
   every measured game, and every build with its result.

@@ -4,7 +4,7 @@ Using Peanuts Native: setting it up, playing, the settings, and what to do when 
 
 ## Start here
 
-- MLB The Show 26 from an empty PC to the first game: [Installing, step by step](install-mlb-the-show-26.md).
+- MLB The Show from an empty PC to the first game: [Installing, step by step](install-mlb-the-show.md).
 - What a device needs: the README's [What you need](../../README.md#what-you-need), your keys and games included.
 - Installing the app and building a first game: the README's [Install](../../README.md#install), and
   [How do I go from a fresh install to a running game?](faq/getting-started.md#how-do-i-go-from-a-fresh-install-to-a-running-game)

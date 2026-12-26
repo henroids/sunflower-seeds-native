@@ -18,6 +18,7 @@ Building, testing and changing the app, its games and its kits. How a change get
 | [release-and-kits.md](release-and-kits.md) | What the maintainer runs for a release: prewarm seeds, the checks of the APK, the kits' commands, the rules of the mod catalogue |
 | [shader-chain.md](shader-chain.md) | Changing a shader chain tool: the procedure, the byte comparison, the shader impact report |
 | [BUILDER.md](BUILDER.md) | Building a game on a computer: Peanuts Native Builder on Windows, the script on macOS and Linux |
+| [windows-installer.md](windows-installer.md) | MLB The Show Setup, the double-click installer for Windows: how it is built and checked, and how to make one for another project |
 | [INCREMENTAL-BUILD.md](INCREMENTAL-BUILD.md) | A build that takes what it can from earlier builds of the same game |
 | [NSP-DIRECT.md](NSP-DIRECT.md) | Building and playing straight from NSP or XCI dumps |
 | [PACK-UPGRADE.md](PACK-UPGRADE.md) | What happens to a built game when the app's tools change |

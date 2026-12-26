@@ -1,0 +1,117 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MLB The Show Setup" Width="820" Height="664" WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#060805" Foreground="#E6EEC6" FontFamily="{DynamicResource Sans}" FontSize="15" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <!-- Pixel, Led and Sans are the app's fonts (window.ps1) -->
+    <SolidColorBrush x:Key="Cell" Color="#0B0F09"/>
+    <SolidColorBrush x:Key="Line" Color="#2E3524"/>
+    <SolidColorBrush x:Key="Text" Color="#E6EEC6"/>
+    <SolidColorBrush x:Key="Label" Color="#8A937A"/>
+    <SolidColorBrush x:Key="Mint" Color="#BFF2CC"/>
+    <SolidColorBrush x:Key="Lavender" Color="#D9D4F5"/>
+    <SolidColorBrush x:Key="Amber" Color="#E9A93F"/>
+    <SolidColorBrush x:Key="Off" Color="#555D49"/>
+    <Style x:Key="LabelText" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{DynamicResource Pixel}"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{StaticResource Label}"/><Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="ValueText" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{DynamicResource Led}"/><Setter Property="FontSize" Value="34"/>
+      <Setter Property="Foreground" Value="{StaticResource Mint}"/><Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Square" TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource Cell}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Edge" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.8"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Big" TargetType="Button" BasedOn="{StaticResource Square}">
+      <Setter Property="FontFamily" Value="{DynamicResource Pixel}"/><Setter Property="FontSize" Value="17"/>
+      <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource Off}"/></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="Main" TargetType="Button" BasedOn="{StaticResource Big}">
+      <Style.Triggers><Trigger Property="IsEnabled" Value="True">
+        <Setter Property="Background" Value="{StaticResource Mint}"/><Setter Property="BorderBrush" Value="{StaticResource Mint}"/><Setter Property="Foreground" Value="#060805"/>
+      </Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="Tick" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Border x:Name="Edge" Width="20" Height="20" Background="{StaticResource Cell}" BorderBrush="{StaticResource Label}" BorderThickness="2">
+              <Rectangle x:Name="Lit" Margin="3" Fill="{StaticResource Mint}" Visibility="Hidden"/>
+            </Border>
+            <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Lit" Property="Visibility" Value="Visible"/></Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource Off}"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Strip" TargetType="Button" BasedOn="{StaticResource Square}">
+      <Setter Property="Background" Value="#5A59A6"/><Setter Property="BorderBrush" Value="#5A59A6"/><Setter Property="Width" Value="46"/>
+    </Style>
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="{StaticResource Cell}"/><Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="52"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Border x:Name="Header" Background="#5A59A6">
+      <DockPanel LastChildFill="False">
+        <TextBlock DockPanel.Dock="Left" Text="MLB THE SHOW SETUP" FontFamily="{DynamicResource Pixel}" FontSize="22" Foreground="#F4F2FF" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource Strip}" ToolTip="Close">
+          <Path Data="M0,0 L11,11 M11,0 L0,11" Stroke="#F4F2FF" StrokeThickness="2"/>
+        </Button>
+        <Button x:Name="SmallButton" DockPanel.Dock="Right" Style="{StaticResource Strip}" ToolTip="Minimize">
+          <Path Data="M0,1 L12,1" Stroke="#F4F2FF" StrokeThickness="2"/>
+        </Button>
+      </DockPanel>
+    </Border>
+    <Canvas x:Name="Board" Grid.Row="1" ClipToBounds="True" IsHitTestVisible="False"/>
+    <Grid Grid.Row="1" Margin="20,14,20,20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="118"/><RowDefinition Height="104"/><RowDefinition Height="16"/><RowDefinition Height="98"/><RowDefinition Height="16"/>
+        <RowDefinition Height="52"/><RowDefinition Height="42"/><RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <Image x:Name="Logo" Width="118" Height="118" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,-6,0,0"/>
+      <StackPanel Margin="138,6,0,0">
+        <TextBlock Text="NOW" Style="{StaticResource LabelText}" HorizontalAlignment="Left"/>
+        <TextBlock x:Name="Now" FontFamily="{DynamicResource Led}" FontSize="46" Foreground="{StaticResource Amber}" Margin="0,-4,0,0"/>
+        <TextBlock x:Name="Note" TextWrapping="Wrap" FontSize="16" MaxHeight="42" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+      <UniformGrid x:Name="Cells" Grid.Row="1" Rows="1" Margin="-6,0"/>
+      <Border Grid.Row="3" Background="{StaticResource Cell}" BorderBrush="{StaticResource Line}" BorderThickness="2">
+        <UniformGrid x:Name="Innings" Rows="1"/>
+      </Border>
+      <Grid Grid.Row="5">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+        <Button x:Name="MainButton" Style="{StaticResource Main}"/>
+        <Button x:Name="OpenButton" Grid.Column="2" Style="{StaticResource Big}" Content="OPEN THE FILES"/>
+      </Grid>
+      <CheckBox x:Name="BinBox" Grid.Row="6" Style="{StaticResource Tick}" VerticalAlignment="Center"
+                Content="When the new .nup is checked, put my game and update files in the Recycle Bin"/>
+      <Border Grid.Row="7" Background="{StaticResource Cell}" BorderBrush="{StaticResource Line}" BorderThickness="2">
+        <TextBox x:Name="Log" IsReadOnly="True" IsTabStop="False" Background="Transparent" Foreground="{StaticResource Label}" BorderThickness="0" Padding="10,6"
+                 FontFamily="{DynamicResource Led}" FontSize="18" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Hidden"/>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
