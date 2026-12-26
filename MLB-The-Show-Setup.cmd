@@ -81,6 +81,22 @@ $Layout = @'
         </ControlTemplate>
       </Setter.Value></Setter>
     </Style>
+    <Style x:Key="Choice" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Pixel}"/><Setter Property="FontSize" Value="14"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Edge" Width="134" Height="38" Margin="0,0,10,0" Background="{StaticResource Cell}" BorderBrush="{StaticResource Line}" BorderThickness="2">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Edge" Property="Background" Value="{StaticResource Mint}"/><Setter Property="Foreground" Value="#060805"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
     <Style x:Key="Strip" TargetType="Button" BasedOn="{StaticResource Square}">
       <Setter Property="Background" Value="#5A59A6"/><Setter Property="BorderBrush" Value="#5A59A6"/><Setter Property="Width" Value="46"/>
     </Style>
@@ -133,6 +149,31 @@ $Layout = @'
   </Grid>
 </Window>
 '@
+$Question = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Your keys and firmware" Width="600" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#0B0F09" Foreground="#E6EEC6" FontFamily="{DynamicResource Sans}" FontSize="15" UseLayoutRounding="True">
+  <Border BorderBrush="{DynamicResource Mint}" BorderThickness="2">
+    <StackPanel>
+      <Border Background="#5A59A6" Padding="18,10"><TextBlock Text="YOUR KEYS AND FIRMWARE" FontFamily="{DynamicResource Pixel}" FontSize="18" Foreground="#F4F2FF"/></Border>
+      <StackPanel Margin="20,16,20,20">
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,16" Text="Your device needs them too. Should they be in the folder you copy to it?"/>
+        <StackPanel x:Name="Rows"/>
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Label}" FontSize="14" Margin="0,4,0,18">
+          <Run Text="Copy: your own files stay where they are."/><LineBreak/>
+          <Run Text="Move: when all is done, your own files go to the Recycle Bin. One copy is kept in Ubuntu for the next time."/><LineBreak/>
+          <Run Text="Leave out: you add them on your device yourself."/>
+        </TextBlock>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+          <Button x:Name="Start" Style="{DynamicResource Main}" Height="46" Content="START" IsDefault="True"/>
+          <Button Grid.Column="2" Style="{DynamicResource Big}" Height="46" Content="BACK" IsCancel="True"/>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
+'@
 $Linux = @'
 # The part of MLB The Show Setup that runs in Ubuntu inside Windows (WSL). window.ps1 starts it in its own folder, where files.txt says which
 # files were picked: no path goes through a command line, where brackets and spaces in a name would be read as something else.
@@ -171,6 +212,7 @@ picked() {
 game=$(picked Game) || { echo "$game"; exit 1; }
 update=$(picked Update) || { echo "$update"; exit 1; }
 keys=$(picked Keys) || { echo "$keys"; exit 1; }
+firmware=$(picked Firmware) || { echo "$firmware"; exit 1; }
 offline="The download failed. Check the internet connection."
 
 echo "getting the latest tools"
@@ -212,12 +254,87 @@ pack=$(sed -n 's/^pack:   //p' "$log" | tail -n 1)
 put() { cp -rl "$1" "$2" 2>/dev/null || cp -r "$1" "$2"; }
 name=$(basename "$nup" .nup | LC_ALL=C sed 's/ *\[[^]]*\]//g; s/\xc2\xae//g; s/\xe2\x84\xa2//g; s/  */ /g; s/^ //; s/ $//')
 send=$out/"Copy to your device"
-to=$send/"Sunflower Roms/$name"
+all=$send/"Sunflower Roms"
+to=$all/${name:?}
 work=$to/$(basename "$(dirname "$pack")")
-rm -rf "$to"
+rm -rf "${to:?}"
 mkdir -p "$work" && put "$nup" "$to/" && put "$pack" "$work/" || stop "The files could not be put together."
 icon=${nup%.nup}.png
 [ ! -f "$icon" ] || put "$icon" "$to/"
+
+# Everything else the device needs goes into the same folder: the app, the driver, the keys and the firmware. What can't be had doesn't stop
+# the run: the window names it (##LACKS), and the app asks for it on the device
+got=$out/downloads
+mkdir -p "$got"
+load() {   # address, file, SHA-256 ('' when none is known): a file that is here and right is not loaded again
+    right() { [ -s "$1" ] && { [ -z "$2" ] || echo "$2  $1" | sha256sum -c --status; }; }
+    right "$got/$2" "$3" && return
+    curl -fsSL --retry 2 -o "$got/$2.part" "$1" && right "$got/$2.part" "$3" && mv "$got/$2.part" "$got/$2"
+}
+rm -f "${all:?}"/sunflower-seeds-*.apk
+rm -rf "${all:?}/GPU driver" "${all:?}/Keys and firmware"
+echo "getting the app"
+# (by its tags: GitHub's list of releases answers only so many askers an hour, and its "latest" can be the test app)
+app=
+for v in $(git ls-remote --tags --refs https://github.com/henroids/sunflower-seeds-native 'sunflower-v*' | sed 's/.*sunflower-v//' | sort -rV | head -n 3); do
+    file=sunflower-seeds-$v.apk
+    load "https://github.com/henroids/sunflower-seeds-native/releases/download/sunflower-v$v/$file" "$file" "" && put "$got/$file" "$all/" && app=$v && break
+done
+[ -n "$app" ] || echo "##LACKS the app"
+echo "getting the GPU driver"
+mkdir -p "$all/GPU driver"
+while IFS="$(printf '\t')" read -r file sum url devices; do
+    case $file in ''|'#'*) continue ;; esac
+    load "$url" "$file" "$sum" && put "$got/$file" "$all/GPU driver/" || echo "##LACKS the GPU driver"
+done < scripts/installer/drivers.tsv
+# The keys and the firmware, each as the person chose it (KeysHow, FirmwareHow: window.ps1): Copy, Move or Leave. Move keeps the file in "Your files"
+# here, compares it with the person's own, and only then says ##MOVED: the window takes the original away when the whole run has ended well
+mine=$out/"Your files"
+mkdir -p "$all/Keys and firmware"
+take() {   # from, to: a file, or a folder's .nca files and nothing else that lies in it
+    if [ -d "$1" ]; then (shopt -s nullglob nocaseglob; mkdir -p "$2" && cp -r "$1"/*.nca "$2/"); else cp "$1" "$2"; fi
+}
+same() {
+    [ -d "$1" ] || { cmp -s "$1" "$2"; return; }
+    (shopt -s nullglob nocaseglob; for f in "$1"/*.nca; do diff -rq "$f" "$2/${f##*/}" >/dev/null || exit 1; done)
+}
+include() {   # Keys or Firmware, the file, its name in the folder, what the window calls it
+    how=$(tr -d '\r' < "$here/files.txt" | sed -n "s/^$1How=//p") from=$2 moved=
+    if [ -z "$from" ] || [ "$how" = Leave ]; then echo "##LACKS $4"; return; fi
+    case $from in "$mine"/*) how=Copy ;; esac   # moved in an earlier run: this is the one that is kept
+    if [ "$how" = Move ]; then
+        new=${mine:?}/new
+        rm -rf "$new" && mkdir -p "$new" && take "$from" "$new/$3" && same "$from" "$new/$3" && rm -rf "${mine:?}/${3:?}" && mv "$new/$3" "$mine/$3" &&
+            moved=$mine/$3 from=$mine/$3 || echo "$4 could not be moved, so the original stays where it is"
+    fi
+    take "$from" "$all/Keys and firmware/$3" || { echo "##LACKS $4"; return; }
+    [ -z "$moved" ] || echo "##MOVED $1 $(wslpath -w "$moved")"
+}
+include Keys "$keys" prod.keys "your prod.keys"
+case $firmware in *.[Zz][Ii][Pp]) name=firmware.zip ;; *) name=firmware ;; esac
+include Firmware "$firmware" "$name" "your firmware"
+rmdir "$all/Keys and firmware" 2>/dev/null
+cat > "$all/Read me first.txt" <<'END'
+MLB The Show on your device
+
+Copy this whole folder, Sunflower Roms, to your device. Then, on the device:
+
+1. Open the sunflower-seeds .apk in this folder to install the app.
+2. Open Sunflower Seeds and allow file access.
+3. Add your keys: "Keys and firmware", prod.keys. Not there? Then you left them
+   out: pick your own.
+4. Add your firmware: "Keys and firmware", firmware (a folder or a .zip).
+5. Add this folder, Sunflower Roms, as your games folder.
+6. Settings > Graphics > GPU driver > Pick a zip file: "GPU driver", the .zip there.
+   Then choose it under "On this phone".
+7. Play.
+
+After that you can delete "Keys and firmware", "GPU driver" and the .apk from the
+device. Keep the game's own folder: the game runs from it.
+
+Never share this folder. It holds your own game, keys and firmware.
+END
+sed -i 's/$/\r/' "$all/Read me first.txt"
 # The person's own files go only after the finished .nup was read whole and every part of it matched (Bin: window.ps1)
 if grep -q "^Bin=1" "$here/files.txt" && [ "$game" != "$nup" ]; then
     echo "checking the finished .nup once more"
@@ -444,9 +561,9 @@ function AddText($panel, [string]$style, [string]$text) {
   $t = New-Object Windows.Controls.TextBlock -Property @{ Text = $text; Style = $window.Resources[$style] }
   [void]$panel.Children.Add($t); return $t
 }
-# The four status cells: Ubuntu, and the files, each a button
+# The status cells: Ubuntu, and the files, each a button
 $cells = @{}
-foreach ($kind in 'Ubuntu', 'Game', 'Update', 'Keys') {
+foreach ($kind in 'Ubuntu', 'Game', 'Update', 'Keys', 'Firmware') {
   $stack = New-Object Windows.Controls.StackPanel
   [void](AddText $stack 'LabelText' $(if ($kind -eq 'Keys') { 'PROD.KEYS' } else { $kind.ToUpper() }))
   $value = AddText $stack 'ValueText' ''
@@ -468,26 +585,30 @@ $innings = @(foreach ($name in 'TOOLS', 'MERGE', 'PACK', 'GRAPHICS', 'FINISH') {
 })
 
 # ---------- What it shows ----------
-$files = @{ Game = ''; Update = ''; Keys = '' }
+$files = @{ Game = ''; Update = ''; Keys = ''; Firmware = '' }   # (the firmware: a .zip, or the folder of its .nca files)
+$how = @{ Keys = 'Copy'; Firmware = 'Copy' }   # what goes into the folder for the device: Copy, Move or Leave (AskHow)
 if (Test-Path -LiteralPath $Memo) {
   foreach ($line in [IO.File]::ReadAllLines($Memo)) {
     $name, $path = $line -split '=', 2
     if ($path -and $files.ContainsKey($name) -and (Test-Path -LiteralPath $path)) { $files[$name] = $path }
+    if ($name -match '^(Keys|Firmware)How$' -and $path -in 'Copy', 'Move', 'Leave') { $how[$Matches[1]] = $path }
   }
 }
 $script:job = $null; $script:ubuntu = HaveUbuntu
 $script:step = -1; $script:share = ''   # the step at work (-1: none, 5: all done) and how far it is
 $script:ready = ''; $script:why = ''; $script:version = ''; $script:restart = $false
 $script:nup = ''; $script:gone = $false   # the .nup that passed its check in this run; whether the person's files went to the Recycle Bin
+$script:lacks = @()   # what the finished folder does not have
+$script:moved = @{}   # the kept file of each that was to be moved, compared with the original (##MOVED)
 
 function Refresh {
   $busy = $null -ne $script:job
-  foreach ($kind in 'Ubuntu', 'Game', 'Update', 'Keys') {
+  foreach ($kind in 'Ubuntu', 'Game', 'Update', 'Keys', 'Firmware') {
     $have = $(if ($kind -eq 'Ubuntu') { $script:ubuntu } else { [bool]$files[$kind] })
     $c = $cells[$kind]
     $c.Value.Text = $(if ($kind -eq 'Update' -and $have -and $script:version) { $script:version } elseif ($have) { 'READY' } else { '--' })
     $c.Value.Foreground = $window.Resources[$(if ($have) { 'Mint' } else { 'Off' })]
-    $c.Hint.Text = $(if ($kind -eq 'Ubuntu') { if ($have) { 'Installed' } else { 'Install' } } elseif ($have) { 'Change' } elseif ($kind -eq 'Update') { 'If it is a file of its own' } else { 'Choose' })
+    $c.Hint.Text = $(if ($kind -eq 'Ubuntu') { if ($have) { 'Installed' } else { 'Install' } } elseif ($have) { 'Change' } elseif ($kind -eq 'Update') { 'If separate' } else { 'Choose' })
     $c.Button.IsHitTestVisible = $c.Button.Focusable = -not $busy -and ($kind -ne 'Ubuntu' -or -not $have)
     $c.Button.ToolTip = $(if ($kind -ne 'Ubuntu' -and $have) { $files[$kind] })
     [Windows.Controls.ToolTipService]::SetIsEnabled($c.Button, $true)
@@ -502,12 +623,13 @@ function Refresh {
   $chosen = $files['Game'] -and ($made -or $files['Keys'])   # (.Keys would be read as the table's own)
   $ui.Now.Text, $ui.Note.Text = $(
     if ($busy) { ('GETTING THE TOOLS', $(if ($files['Update']) { 'MERGING GAME AND UPDATE' } else { 'READING YOUR GAME' }), 'PACKING THE GAME', 'PREPARING GRAPHICS', 'FINISHING')[$script:step]; 'Keep this window open. The first time takes long. You can stop and go on later.' }
-    elseif ($script:ready) { 'DONE'; 'Copy the folder "Sunflower Roms" to your device, with your prod.keys and firmware. ' + $(if ($script:gone) { 'Your game and update are in the Recycle Bin.' } else { 'Never share these files.' }) }
+    elseif ($script:ready) { 'DONE'; 'Copy the folder "Sunflower Roms" to your device. ' + $(if ($script:lacks) { "Not in it: $($script:lacks -join ', '). Never share this folder." } else { 'Everything is in it, with your keys: never share it.' }) + $(if ($script:gone) { ' Your game and update are in the Recycle Bin.' }) }
     elseif ($script:why) { 'STOPPED'; $script:why }
     elseif ($script:restart) { 'RESTART WINDOWS'; 'Then open this file again. If a black window asks for a user name and a password, choose them.' }
     elseif (-not $script:ubuntu) { 'INSTALL UBUNTU'; 'It runs inside Windows and is needed once. Windows asks for your permission.' }
-    elseif (-not $chosen) { 'CHOOSE YOUR FILES'; 'Your own game, update and keys. They are only read, and nothing is uploaded.' }
-    else { 'READY TO START'; 'Your files are only read, and nothing is uploaded.' })
+    elseif (-not $chosen) { 'CHOOSE YOUR FILES'; 'Your own game, update, keys and firmware. They are only read, and nothing is uploaded.' }
+    elseif (-not $files['Firmware']) { 'READY TO START'; 'Without your firmware the folder is not complete. You can choose it now, or add it on the device.' }
+    else { 'READY TO START'; 'One folder will hold all your device needs. Your files are only read, and nothing is uploaded.' })
   $ui.MainButton.Content = $(if ($busy) { 'STOP FOR NOW' } elseif ($script:ubuntu) { 'MAKE THE GAME FILES' } else { 'INSTALL UBUNTU' })
   $ui.MainButton.IsEnabled = [bool]($busy -or -not $script:ubuntu -or $chosen)
   $ui.OpenButton.IsEnabled = [bool]$script:ready -and -not $busy
@@ -529,6 +651,8 @@ function TakeLine([string]$line) {
   switch -Regex -CaseSensitive ($line) {
     '^##STEP (\d)' { Advance ([int]$Matches[1]); return }
     '^##STOP (.*)' { $script:why = $Matches[1] -replace '^\[RED\] ', ''; return }
+    '^##MOVED (\w+) (.*)' { $script:moved[$Matches[1]] = $Matches[2]; return }
+    '^##LACKS (.*)' { $script:lacks += $Matches[1]; return }
     '^##CHECKED (.*)' { $script:nup = $Matches[1]; return }
     '^##DONE (.*)' { $script:ready = $Matches[1]; $script:step = 5; return }
     '^\s*$' { return }
@@ -549,11 +673,23 @@ $choose = {
   $kind = [string]$this.Tag
   if ($kind -eq 'Ubuntu') { InstallUbuntu; Refresh; return }
   $ask = New-Object Microsoft.Win32.OpenFileDialog -Property @{
-    Title = @{ Game = 'Choose your game'; Update = 'Choose your update'; Keys = 'Choose your prod.keys' }[$kind]
-    Filter = $(if ($kind -eq 'Keys') { 'prod.keys|*.keys|All files|*.*' } else { 'Switch games (*.nsp, *.xci, *.nsz, *.xcz, *.nup)|*.nsp;*.xci;*.nsz;*.xcz;*.nup' })
+    Title = @{ Game = 'Choose your game'; Update = 'Choose your update'; Keys = 'Choose your prod.keys'; Firmware = 'Choose your firmware: its .zip, or any one file in its folder' }[$kind]
+    Filter = $(if ($kind -eq 'Keys') { 'prod.keys|*.keys|All files|*.*' } elseif ($kind -eq 'Firmware') { 'Firmware (.zip, or a file in its folder)|*.zip;*.nca;00|All files|*.*' } else { 'Switch games (*.nsp, *.xci, *.nsz, *.xcz, *.nup)|*.nsp;*.xci;*.nsz;*.xcz;*.nup' })
   }
   if (-not $ask.ShowDialog($window)) { return }
-  Pick $kind $ask.FileName
+  $path = $ask.FileName
+  if ($kind -eq 'Firmware' -and -not ($path = FirmwareOf $path)) {
+    [void][Windows.MessageBox]::Show($window, 'This is no firmware. Choose its .zip, or any one of the .nca files in its folder.', $window.Title, 'OK', 'Information'); return
+  }
+  Pick $kind $path
+}
+# The firmware a picked file stands for: the .zip itself, or the folder with the .nca files (each may be a folder that holds a file 00); '' when it is none
+function FirmwareOf([string]$path) {
+  if ($path -like '*.zip') { return $path }
+  $folder = Split-Path -LiteralPath $path
+  if ($folder -like '*.nca') { $folder = Split-Path -LiteralPath $folder }
+  if (@(Get-ChildItem -LiteralPath $folder | Where-Object { $_.Name -like '*.nca' } | Select-Object -First 1)) { return $folder }
+  return ''
 }
 function Pick([string]$kind, [string]$path) {
   if ($kind -eq 'Game' -and $path -ne $files.Game) { $files.Update = '' }   # another game: the last one's update isn't its
@@ -562,17 +698,65 @@ function Pick([string]$kind, [string]$path) {
   Save; Refresh
 }
 function Save {   # (without the mark that Set-Content puts at the start of a UTF-8 file)
-  [IO.File]::WriteAllLines($Memo, [string[]]@(@($files.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) + "Bin=$([int][bool]$ui.BinBox.IsChecked)"))
+  [IO.File]::WriteAllLines($Memo, [string[]]@(
+    $files.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }
+    $how.GetEnumerator() | ForEach-Object { "$($_.Key)How=$($_.Value)" }
+    "Bin=$([int][bool]$ui.BinBox.IsChecked)"))
 }
 # The person's game and update files, to the Recycle Bin: only after a run that ended well and whose .nup passed its check (TakeLine), and only the files
 # picked here. The keys stay. The .nup takes their place as the game, so a later run needs none of them
 function Bin-Files {
-  Add-Type -AssemblyName Microsoft.VisualBasic
   try {
-    foreach ($path in @($files['Game'], $files['Update']) | Where-Object { $_ } | Select-Object -Unique) { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($path, 'OnlyErrorDialogs', 'SendToRecycleBin') }
+    foreach ($path in @($files['Game'], $files['Update']) | Where-Object { $_ } | Select-Object -Unique) { ToBin $path }
     $script:gone = $true
   } catch { Say "a file could not go to the Recycle Bin: $($_.Exception.Message)" $false; return }
   $files['Game'] = $script:nup; $files['Update'] = ''; $ui.BinBox.IsChecked = $false; Save
+}
+# The originals of the keys and the firmware that were moved: after a run that ended well, and only those that Ubuntu compared with the kept file
+function Bin-Moved {
+  foreach ($kind in 'Keys', 'Firmware') {
+    if ($how[$kind] -ne 'Move' -or -not $script:moved[$kind]) { continue }
+    try { ToBin $files[$kind]; $files[$kind] = $script:moved[$kind] } catch { Say "an original could not go to the Recycle Bin: $($_.Exception.Message)" $false }
+  }
+  Save
+}
+function ToBin([string]$path) {   # a file, or a firmware folder's .nca files: whatever else lies in that folder stays
+  Add-Type -AssemblyName Microsoft.VisualBasic
+  $bin = [Microsoft.VisualBasic.FileIO.FileSystem]
+  if (-not (Test-Path -LiteralPath $path -PathType Container)) { $bin::DeleteFile($path, 'OnlyErrorDialogs', 'SendToRecycleBin'); return }
+  foreach ($nca in @(Get-ChildItem -LiteralPath $path | Where-Object { $_.Name -like '*.nca' })) {
+    if ($nca.PSIsContainer) { $bin::DeleteDirectory($nca.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin') } else { $bin::DeleteFile($nca.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin') }
+  }
+}
+# The question before a start: are the keys and the firmware to be copied into the folder for the device, moved there, or left out?
+function NewHow {
+  $ask = [Windows.Markup.XamlReader]::Parse($Question)
+  $ask.Resources.MergedDictionaries.Add($window.Resources)
+  $rows = $ask.FindName('Rows')
+  foreach ($kind in 'Keys', 'Firmware' | Where-Object { $files[$_] }) {
+    $row = New-Object Windows.Controls.StackPanel -Property @{ Orientation = 'Horizontal'; Margin = '0,0,0,12' }
+    $label = AddText $row 'LabelText' $(if ($kind -eq 'Keys') { 'PROD.KEYS' } else { 'FIRMWARE' })
+    $label.Width = 120; $label.VerticalAlignment = 'Center'
+    foreach ($choice in 'Copy', 'Move', 'Leave') {
+      [void]$row.Children.Add((New-Object Windows.Controls.RadioButton -Property @{
+        Content = $(if ($choice -eq 'Leave') { 'LEAVE OUT' } else { $choice.ToUpper() }); Tag = "$kind $choice"; GroupName = $kind
+        IsChecked = $how[$kind] -eq $choice; Style = $window.Resources['Choice'] }))
+    }
+    [void]$rows.Children.Add($row)
+  }
+  $ask.FindName('Start').Add_Click({ $ask.DialogResult = $true }.GetNewClosure())
+  return $ask
+}
+function TakeHow($ask) {   # its answers
+  foreach ($row in $ask.FindName('Rows').Children) { foreach ($c in $row.Children) { if ($c -is [Windows.Controls.RadioButton] -and $c.IsChecked) { $kind, $choice = $c.Tag -split ' '; $how[$kind] = $choice } } }
+}
+function AskHow {
+  if (-not $files['Keys'] -and -not $files['Firmware']) { return $true }
+  $ask = NewHow
+  $ask.Owner = $window
+  if (-not $ask.ShowDialog()) { return $false }
+  TakeHow $ask
+  return $true
 }
 function InstallUbuntu {
   $script:why = ''; $script:restart = $false
@@ -586,7 +770,7 @@ function InstallUbuntu {
 }
 function Start-Work {
   [IO.File]::WriteAllText((Join-Path $State 'make-game-files.sh'), ($Linux -replace "`r", '') + "`n")
-  $ui.Log.Text = ''; $script:counting = $false; $script:ready = ''; $script:why = ''; $script:step = 0; $script:share = ''; $script:version = ''; $script:nup = ''; $script:gone = $false
+  $ui.Log.Text = ''; $script:counting = $false; $script:ready = ''; $script:why = ''; $script:step = 0; $script:share = ''; $script:version = ''; $script:nup = ''; $script:gone = $false; $script:lacks = @(); $script:moved = @{}
   Save
   $script:job = Start-Job -ScriptBlock $Behind -ArgumentList $Distro, $State
 }
@@ -602,14 +786,14 @@ function Read-Work {
   foreach ($line in @(Receive-Job $script:job -ErrorAction SilentlyContinue)) { TakeLine "$line" }
   if ($over) {
     Remove-Job $script:job -Force; $script:job = $null
-    if ($script:ready -and $script:nup -and $ui.BinBox.IsChecked) { Bin-Files }
+    if ($script:ready) { Bin-Moved; if ($script:nup -and $ui.BinBox.IsChecked) { Bin-Files } }
     if (-not $script:ready -and -not $script:why) { $script:why = 'The reason is in the last lines below. Starting again uses what is finished.' }
   }
   Refresh
 }
 foreach ($c in $cells.Values) { $c.Button.Add_Click($choose) }
 $ui.MainButton.Add_Click({
-  if ($script:job) { Stop-Work } elseif ($script:ubuntu) { Start-Work } else { InstallUbuntu }
+  if ($script:job) { Stop-Work } elseif (-not $script:ubuntu) { InstallUbuntu } elseif (AskHow) { Start-Work }
   Refresh
 })
 $ui.BinBox.Add_Click({

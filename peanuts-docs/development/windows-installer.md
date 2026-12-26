@@ -10,8 +10,10 @@ second half is written so that it can be handed to another project's chat as it 
 |---|---|
 | [`MLB-The-Show-Setup.cmd`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/MLB-The-Show-Setup.cmd) | The one file people get. Built, never edited |
 | [`scripts/installer/window.ps1`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/scripts/installer/window.ps1) | What the window does |
-| [`scripts/installer/window.xaml`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/scripts/installer/window.xaml) | How the window looks |
+| [`scripts/installer/window.xaml`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/scripts/installer/window.xaml), `question.xaml` | How the window and its question look |
 | [`scripts/installer/make-game-files.sh`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/scripts/installer/make-game-files.sh) | The work itself. It runs in Ubuntu inside Windows (WSL) |
+| [`scripts/installer/drivers.tsv`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/scripts/installer/drivers.tsv) | The recommended GPU drivers: file, fingerprint, address, devices |
+| [`tests/installer_ubuntu.sh`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/tests/installer_ubuntu.sh) | Runs the Ubuntu part to the end and checks that the finished folder is complete |
 | `scripts/installer/art/` | The app's fonts, cut down to the letters used, and its logo |
 | [`scripts/build_installer.py`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/scripts/build_installer.py) | Puts them into the one file. `--check` fails when it is out of date |
 | [`tests/installer_windows.ps1`](https://github.com/henroids/sunflower-seeds-native/blob/mlb-the-show-26/tests/installer_windows.ps1) | Runs it on a real Windows and draws every state of the window |
@@ -21,7 +23,7 @@ After a change: `python3 scripts/build_installer.py`, then upload. The check's p
 `gh run view <id> --log > run.log` and `python3 scripts/build_installer.py --pictures run.log <folder>`.
 
 **What was checked:** the window on GitHub's Windows machine (Windows PowerShell 5.1) with a stand-in for WSL, and the Ubuntu
-script with stand-ins for the downloads and the builder, 2026-12-26. A whole game made on a person's PC is still to come.
+script with the real downloads of the app and the driver and a stand-in for the builder, 2026-12-26. A whole game made on a person's PC is still to come.
 
 ## Making one for another project
 
@@ -30,8 +32,9 @@ Read the files above first and start from copies of them: they are public. Then 
 | Question | MLB The Show's answer |
 |---|---|
 | Which steps in the install guide does a person type on the PC? | Three: get the tools, check the files, make the game files |
-| Which files do they bring? | Game, update (may be missing), keys |
-| What comes out, and where does it go? | One folder, laid out as the device needs it |
+| Which files do they bring? | Game, update (may be missing), keys, firmware |
+| What comes out, and where does it go? | One folder with everything the device needs, copied as it is |
+| What else does the device need? | The app, the recommended GPU driver, the keys and the firmware |
 | Does it need Ubuntu? | Yes, the builder runs on Linux. Leave WSL out when every tool runs on Windows |
 | What must be refused, and in which words? | Another update: "This update isn't supported. The app needs update 1.0.19." |
 
@@ -61,10 +64,26 @@ A project whose app needs nothing made on the PC needs no installer. Say so inst
 - **The work runs beside the window,** so that it stays alive. The work prints short marker lines (`##STEP 1`, `##STOP <why>`,
   `##DONE <folder>`), and the window turns them into steps, reasons and buttons. Everything else goes to the log.
 - **Stopping is safe.** "Stop for now" ends every tool that was started, and the next run goes on with what is finished.
+- **One folder with everything.** The person copies one folder and needs nothing else. The game's files lie as the app expects
+  them, and beside them the newest official app, the recommended driver, copies of the keys and firmware, and a short
+  `Read me first.txt`. The window says that this folder is never to be shared.
+  - Take the app from the project's own newest official release. Pick it by its tag, because GitHub's "latest" can be a test
+    build.
+  - Take each driver from its maker's release, with the address and the SHA-256 in a list in the repository. A file with
+    another fingerprint isn't used. The list is read from the repository each time, so installers already downloaded get a
+    new recommendation too.
+  - Take the driver's exact file from the logs of the tested devices: "Patched" and other variants are other drivers.
+  - What can't be downloaded doesn't stop the work. The window names what is missing.
+- **Ask what happens to private files.** Before the start a small window asks for each, the keys and the firmware: **Copy** (the
+  one chosen at first), **Move** or **Leave out**. The answer is remembered and shown again the next time.
+  - Move is never a plain move. The file is copied to a place that is kept, compared with the original, and put into the
+    folder from there. The original goes to the Recycle Bin only when the whole run has ended well.
+  - From a folder a person points at, take and remove only the files that belong there (`.nca`). It can be their Downloads.
+  - The next run starts from the kept file. Test that it doesn't clean away the only copy.
 - **Show what it does with the files.** Merging the game and its update into one file is a step with its own name.
 - **Deleting a person's files is a choice, off by default.** It asks once more, and happens only when all of this is true: the box
   is ticked, the run ended well, and the finished file was read whole again and passed. Then only the picked files go, to
-  the Recycle Bin, never the keys. The finished file takes their place in the window, so that the next run doesn't miss them.
+  the Recycle Bin. The finished file takes their place in the window, so that the next run doesn't miss them.
 - **Otherwise the files a person picks are only read.** Nothing is uploaded, and no page or message says where to get games or keys.
 - **A PC without Ubuntu is the normal first case.** The window looks for it when it opens. If it is missing, both the main
   button and the Ubuntu cell install it: `wsl --install -d Ubuntu-24.04`, with Windows' own permission question. Say in the
@@ -79,11 +98,12 @@ A project whose app needs nothing made on the PC needs no installer. Say so inst
 | File names with brackets, spaces, `&` or `'` break on the way into Ubuntu | Write the picked paths into a file and let the Ubuntu script read them. Start both in the same folder |
 | `Start-Process -WorkingDirectory` reads `[ ]` in a folder's name as a pattern | Use `System.Diagnostics.ProcessStartInfo` |
 | PowerShell doesn't tell capitals apart: `$Job` and `$script:job` were one variable | Different words, not different capitals |
-| `$table.Keys` gives the entry named "Keys", if there is one | `$table['Keys']`, or another name |
+| `$table.Keys` gives the entry named "Keys", if there is one. It caught us twice | `$table['Keys']`, or another name, and never loop over `.Keys` |
 | WPF refuses a font made with `New-Object` and put into the window's resources | Hand over `$font.PSObject.BaseObject` |
 | `wsl.exe -l -q` answers in UTF-16 | Take out the zero bytes before comparing |
 | Set-Content adds a mark at the start of a UTF-8 file | `[IO.File]::WriteAllLines` |
 | The art's order in the file differed between Windows and Linux | Sort by the name's text, not by the path |
+| A cleanup such as `rm -rf "$folder"/*` deletes far too much when the name is empty | `"${folder:?}"`, which stops instead |
 | Counting lines flood the log | A new count takes the place of the last one |
 
 ### 5. Check it on a real Windows
@@ -91,8 +111,8 @@ A project whose app needs nothing made on the PC needs no installer. Say so inst
 A stand-in on Linux missed three of the faults above. GitHub's Windows machines found them:
 
 - Copy the workflow and the test. The test runs the window's own code, with a small stand-in for `wsl.exe` that prints a real
-  run's lines, and presses the buttons: nothing chosen, ready, at work, stopped, done, refused. For the deletion it tries every
-  case in which the files must stay.
+  run's lines, and presses the buttons: nothing chosen, ready, at work, stopped, done, refused. For the deletion and for moving it
+  tries every case in which the files must stay.
 - It starts the file as a double-click does, from a folder with a difficult name, and waits for the window.
 - Look at every picture it draws. Use a side branch while trying, named `installer-check`, and delete it afterwards, so that the
   main history gets one upload. Keep the workflow's `continue-on-error` line for such branches: every failed trial sends the
@@ -109,6 +129,7 @@ A stand-in on Linux missed three of the faults above. GitHub's Windows machines 
   - **Install** starts with the installer as the recommended way: a picture of its window, the download link and the four or five
     clicks. The steps by hand fold away under "On Linux, or by hand". The app's own installation follows as the second part.
   - A **Supported games** table: edition, title ID, version. The texts around it name the series.
+- **The folder's contents** as a small table in the install guide, and the steps on the device that take each part from it.
 - **The install guide:** the installer is the main step, with every button named as the window names it, and what Windows asks on
   the way. The steps by hand move behind the first run, in a part of their own. Add the installer's messages to the
   troubleshooting table, and correct the step numbers and links.

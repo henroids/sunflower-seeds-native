@@ -45,6 +45,7 @@ def seeds():
 def build():
     parts = {
         'window.xaml': read('window.xaml'),
+        'question.xaml': read('question.xaml'),
         'make-game-files.sh': read('make-game-files.sh'),
         'art': '\n'.join(f'{p.name} {base64.b64encode(p.read_bytes()).decode()}' for p in sorted((SOURCE / 'art').iterdir(), key=lambda p: p.name) if p.suffix in ('.ttf', '.png')),
         'seeds': seeds(),

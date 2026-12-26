@@ -64,6 +64,22 @@
         </ControlTemplate>
       </Setter.Value></Setter>
     </Style>
+    <Style x:Key="Choice" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Pixel}"/><Setter Property="FontSize" Value="14"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Edge" Width="134" Height="38" Margin="0,0,10,0" Background="{StaticResource Cell}" BorderBrush="{StaticResource Line}" BorderThickness="2">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Mint}"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Edge" Property="Background" Value="{StaticResource Mint}"/><Setter Property="Foreground" Value="#060805"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
     <Style x:Key="Strip" TargetType="Button" BasedOn="{StaticResource Square}">
       <Setter Property="Background" Value="#5A59A6"/><Setter Property="BorderBrush" Value="#5A59A6"/><Setter Property="Width" Value="46"/>
     </Style>

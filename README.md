@@ -161,15 +161,18 @@ You need [a device, your own game and its keys](#what-you-need), and a PC for th
 ### 1. Make the game files on your PC
 
 **On Windows: MLB The Show Setup (recommended).** Pick your files and wait. It installs what it needs, merges the game and its
-update into one `.nup`, checks it, and makes the pack.
+update into one `.nup`, checks it, and makes the pack. You get **one folder with everything for your device**: the game, the app,
+the recommended GPU driver, and your keys and firmware.
 
 <p align="center"><img src="peanuts-docs/images/mlb-the-show-setup.png" width="560" alt="The window of MLB The Show Setup, with every file chosen and ready to start"></p>
 
 1. Open **[MLB-The-Show-Setup.cmd](MLB-The-Show-Setup.cmd)** and click **Download raw file**, the arrow at the top right.
 2. Double-click it. If Windows warns: **More info**, then **Run anyway**.
 3. If the big button says **Install Ubuntu**, click it once and restart the PC when it asks.
-4. Choose your **Game**, **Update** and **prod.keys**, and click **Make the game files**.
-5. When it says **Done**, click **Open the files** and copy the folder **Sunflower Roms** to your device.
+4. Choose your **Game**, **Update**, **prod.keys** and **Firmware**, and click **Make the game files**. It asks whether
+   your keys and firmware should be copied into the folder, moved there, or left out.
+5. When it says **Done**, click **Open the files** and copy the folder **Sunflower Roms** to your device. Never share it: your
+   keys are in it.
 
 <details>
 <summary><b>On Linux, or by hand</b></summary>
@@ -188,11 +191,11 @@ With the device connected over USB and `adb`, `--push` copies them to `/sdcard/S
 
 ### 2. Install the app on your device
 
-1. Install the newest `sunflower-seeds-<version>.apk` from the
+1. Open the `sunflower-seeds-<version>.apk` in **Sunflower Roms** to install it. By hand, it comes from the
    [Releases](https://github.com/henroids/sunflower-seeds-native/releases) page (tags `sunflower-v1.0.N`). Later the app
    finds its updates itself.
-2. In the app, allow file access, add your keys and firmware, and add the folder with the game.
-3. Pick the driver in **Settings** › **Graphics** › **GPU driver**, and play.
+2. In the app, allow file access, add your keys and firmware, and add the folder **Sunflower Roms**.
+3. Pick the driver in **Settings** › **Graphics** › **GPU driver**: the `.zip` in **Sunflower Roms** › **GPU driver**. Then play.
 
 An update of the app that needs new game files says so in its notes: make them again with the same files.
 

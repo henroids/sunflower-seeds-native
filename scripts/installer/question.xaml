@@ -1,0 +1,23 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Your keys and firmware" Width="600" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#0B0F09" Foreground="#E6EEC6" FontFamily="{DynamicResource Sans}" FontSize="15" UseLayoutRounding="True">
+  <Border BorderBrush="{DynamicResource Mint}" BorderThickness="2">
+    <StackPanel>
+      <Border Background="#5A59A6" Padding="18,10"><TextBlock Text="YOUR KEYS AND FIRMWARE" FontFamily="{DynamicResource Pixel}" FontSize="18" Foreground="#F4F2FF"/></Border>
+      <StackPanel Margin="20,16,20,20">
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,16" Text="Your device needs them too. Should they be in the folder you copy to it?"/>
+        <StackPanel x:Name="Rows"/>
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Label}" FontSize="14" Margin="0,4,0,18">
+          <Run Text="Copy: your own files stay where they are."/><LineBreak/>
+          <Run Text="Move: when all is done, your own files go to the Recycle Bin. One copy is kept in Ubuntu for the next time."/><LineBreak/>
+          <Run Text="Leave out: you add them on your device yourself."/>
+        </TextBlock>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+          <Button x:Name="Start" Style="{DynamicResource Main}" Height="46" Content="START" IsDefault="True"/>
+          <Button Grid.Column="2" Style="{DynamicResource Big}" Height="46" Content="BACK" IsCancel="True"/>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
