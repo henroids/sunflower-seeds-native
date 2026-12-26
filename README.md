@@ -157,8 +157,8 @@ a pack or anything else made from your game.
 
 **[The step-by-step guide](peanuts-docs/players/install-mlb-the-show.md)** has every click. In short:
 
-1. **On the PC, once:** open the Windows installer, **[MLB-The-Show-Setup.cmd](https://github.com/henroids/sunflower-seeds-native/blob/main/MLB-The-Show-Setup.cmd)**, click its download button
-   (*Download raw file*) and double-click the file. It installs Ubuntu if you need it, asks for your game, update, keys and firmware, makes your
+1. **On the PC, once:** download the Windows installer, **[MLB-The-Show-Setup.cmd](https://github.com/henroids/sunflower-seeds-native/releases/latest/download/MLB-The-Show-Setup.cmd)**
+   (it is also in the [newest release](https://github.com/henroids/sunflower-seeds-native/releases/latest)), and double-click the file. It installs Ubuntu if you need it, asks for your game, update, keys and firmware, makes your
    game files, and puts everything for your device into one folder, `Sunflower Roms`.
    ([By hand, or on Ubuntu](peanuts-docs/players/install-mlb-the-show.md#the-manual-way).)
 2. **On the device:** copy that folder to it, install the app from it, and add your keys, your firmware and the folder in the app.

@@ -47,7 +47,8 @@ A project whose app needs nothing made on the PC needs no installer. Say so inst
 - Take the look from that project's own app, not from this one.
 - What the window needs: a big line that says what happens now, a cell for each file with the name of the one picked (a long
   name loses its middle, and pointing at it shows the whole path), a row of steps with a percentage, one
-  main button, a button that opens the result, and a small log.
+  main button, a button that opens the result, and a small log. The logo is a progress bar as well: dim,
+  and lit from the bottom as far as the whole job is, as on the app's loading screen. It never goes back when a step counts from 0 again.
 
 ### 2. Name it after the app
 
@@ -74,6 +75,8 @@ A project whose app needs nothing made on the PC needs no installer. Say so inst
     another fingerprint isn't used. The list is read from the repository each time, so installers already downloaded get a
     new recommendation too.
   - Take the driver's exact file from the logs of the tested devices: "Patched" and other variants are other drivers.
+  - Put the installer itself on the newest official release, beside the app, and again whenever it changes (`publish` in
+    `installer.yml`, and `release-apk.yml`). Make test releases with `--latest=false`, or the link to the latest one leads to a test build.
   - What can't be downloaded doesn't stop the work. The window names what is missing.
 - **Ask what happens to private files.** Before the start a small window asks for each, the keys and the firmware: **Copy** (the
   one chosen at first), **Move** or **Leave out**. The answer is remembered and shown again the next time.
@@ -127,8 +130,8 @@ A stand-in on Linux missed three of the faults above. GitHub's Windows machines 
 - **The front page (README):**
   - **Report a problem** near the top, right after the install tip: a link that opens a new report, what to put in it, and
     what never to attach (games, keys, firmware, made files). Move the old section, don't keep two, and correct links to it.
-  - **Install** is four short steps: on the PC, on the device, the driver, play. The first one has the link to the installer, its
-    download button (*Download raw file*) and what it does in one sentence, with a link to the manual way. No picture here.
+  - **Install** is four short steps: on the PC, on the device, the driver, play. The first one has a link that
+    downloads the installer (`releases/latest/download/<file>`) and what it does in one sentence, with a link to the manual way. No picture here.
   - A **Supported games** table: edition, title ID, version. The texts around it name the series.
 - **The folder's contents** as a small table in the install guide, and the steps on the device that take each part from it.
 - **The install guide:** one step, "Make the game files", with two parts: **The easy way: the Windows installer** and **The manual way**.
