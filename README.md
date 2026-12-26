@@ -155,49 +155,20 @@ a pack or anything else made from your game.
 
 ## Install
 
-You need [a device, your own game and its keys](#what-you-need), and a PC for the game files. The
-**[step-by-step guide](peanuts-docs/players/install-mlb-the-show.md)** has every click, and what to do when something goes wrong.
+**[The step-by-step guide](peanuts-docs/players/install-mlb-the-show.md)** has every click. In short:
 
-### 1. Make the game files on your PC
+1. **On the PC, once:** open the Windows installer, **[MLB-The-Show-Setup.cmd](https://github.com/henroids/sunflower-seeds-native/blob/main/MLB-The-Show-Setup.cmd)**, click its download button
+   (*Download raw file*) and double-click the file. It installs Ubuntu if you need it, asks for your game, update, keys and firmware, makes your
+   game files, and puts everything for your device into one folder, `Sunflower Roms`.
+   ([By hand, or on Ubuntu](peanuts-docs/players/install-mlb-the-show.md#the-manual-way).)
+2. **On the device:** copy that folder to it, install the app from it, and add your keys, your firmware and the folder in the app.
+3. **The driver:** add the one from the folder under **Settings** › **Graphics** › **GPU driver**.
+4. **Play.**
 
-**On Windows: MLB The Show Setup (recommended).** Pick your files and wait. It installs what it needs, merges the game and its
-update into one `.nup`, checks it, and makes the pack. You get **one folder with everything for your device**: the game, the app,
-the recommended GPU driver, and your keys and firmware.
+After that the app updates itself. Only if its notes ask for new game files do you need the PC again.
 
-<p align="center"><img src="peanuts-docs/images/mlb-the-show-setup.png" width="560" alt="The window of MLB The Show Setup, with every file chosen and ready to start"></p>
-
-1. Open **[MLB-The-Show-Setup.cmd](MLB-The-Show-Setup.cmd)** and click **Download raw file**, the arrow at the top right.
-2. Double-click it. If Windows warns: **More info**, then **Run anyway**.
-3. If the big button says **Install Ubuntu**, click it once and restart the PC when it asks.
-4. Choose your **Game**, **Update**, **prod.keys** and **Firmware**, and click **Make the game files**. It asks whether
-   your keys and firmware should be copied into the folder, moved there, or left out.
-5. When it says **Done**, click **Open the files** and copy the folder **Sunflower Roms** to your device. Never share it: your
-   keys are in it.
-
-<details>
-<summary><b>On Linux, or by hand</b></summary>
-
-Set up the [packer's tools](peanuts-docs/players/install-mlb-the-show.md#a-get-the-pc-ready) once. Then one command makes the `.nup`
-and the pack:
-
-```sh
-PEANUTS_PYTHON=~/peanuts-env/bin/python scripts/peanuts-build.sh "MLB26.nsp" "MLB26-update.nsp" --keys ~/prod.keys
-```
-
-With the device connected over USB and `adb`, `--push` copies them to `/sdcard/Sunflower Roms/MLB The Show 26/`.
-[Every step, line by line](peanuts-docs/players/install-mlb-the-show.md#making-the-game-files-by-hand).
-
-</details>
-
-### 2. Install the app on your device
-
-1. Open the `sunflower-seeds-<version>.apk` in **Sunflower Roms** to install it. By hand, it comes from the
-   [Releases](https://github.com/henroids/sunflower-seeds-native/releases) page (tags `sunflower-v1.0.N`). Later the app
-   finds its updates itself.
-2. In the app, allow file access, add your keys and firmware, and add the folder **Sunflower Roms**.
-3. Pick the driver in **Settings** › **Graphics** › **GPU driver**: the `.zip` in **Sunflower Roms** › **GPU driver**. Then play.
-
-An update of the app that needs new game files says so in its notes: make them again with the same files.
+> [!WARNING]
+> Never share the folder `Sunflower Roms`. It holds your own game, and your keys if you put them in.
 
 ### Saves
 

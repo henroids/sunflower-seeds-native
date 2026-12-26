@@ -127,13 +127,17 @@ A stand-in on Linux missed three of the faults above. GitHub's Windows machines 
 - **The front page (README):**
   - **Report a problem** near the top, right after the install tip: a link that opens a new report, what to put in it, and
     what never to attach (games, keys, firmware, made files). Move the old section, don't keep two, and correct links to it.
-  - **Install** starts with the installer as the recommended way: a picture of its window, the download link and the four or five
-    clicks. The steps by hand fold away under "On Linux, or by hand". The app's own installation follows as the second part.
+  - **Install** is four short steps: on the PC, on the device, the driver, play. The first one has the link to the installer, its
+    download button (*Download raw file*) and what it does in one sentence, with a link to the manual way. No picture here.
   - A **Supported games** table: edition, title ID, version. The texts around it name the series.
 - **The folder's contents** as a small table in the install guide, and the steps on the device that take each part from it.
-- **The install guide:** the installer is the main step, with every button named as the window names it, and what Windows asks on
-  the way. The steps by hand move behind the first run, in a part of their own. Add the installer's messages to the
-  troubleshooting table, and correct the step numbers and links.
+- **The install guide:** one step, "Make the game files", with two parts: **The easy way: the Windows installer** and **The manual way**.
+  The easy way has the window's picture, the download button, the Windows warning, and then small tables: what each box
+  wants, what the big button says, what each step does, what is in the folder, and what each choice for private files
+  does. Add the installer's messages to the troubleshooting table, and correct the step numbers and links.
+- **Every project's pages look alike.** Models: the front pages and install guides of
+  [Black Mesa Tennis](https://github.com/henroids/black-mesa-tennis#installing) and
+  [Sunflower Seeds Native](https://github.com/henroids/sunflower-seeds-native#install).
 - **The report forms** (`.github/ISSUE_TEMPLATE`): ask for the game and its version, without one edition in the text.
 - **The project's notes:** the build history (one row, what changed), the hand-off page (how to change the installer, what is
   untested), the list of things never tested, and this guide linked from the index of its folder.
