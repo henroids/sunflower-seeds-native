@@ -107,7 +107,10 @@
         <RowDefinition Height="118"/><RowDefinition Height="122"/><RowDefinition Height="16"/><RowDefinition Height="98"/><RowDefinition Height="16"/>
         <RowDefinition Height="52"/><RowDefinition Height="42"/><RowDefinition Height="*"/>
       </Grid.RowDefinitions>
-      <Image x:Name="Logo" Width="118" Height="118" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,-6,0,0"/>
+      <Grid Width="118" Height="118" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,-6,0,0">
+        <Image x:Name="DimLogo" Opacity="0.24"/>
+        <Image x:Name="Logo"/>
+      </Grid>
       <StackPanel Margin="138,6,0,0">
         <TextBlock Text="NOW" Style="{StaticResource LabelText}" HorizontalAlignment="Left"/>
         <TextBlock x:Name="Now" FontFamily="{DynamicResource Led}" FontSize="46" Foreground="{StaticResource Amber}" Margin="0,-4,0,0"/>

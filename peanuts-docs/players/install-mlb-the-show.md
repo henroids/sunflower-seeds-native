@@ -91,8 +91,8 @@ The manual way is for you if you like typing commands or use Ubuntu without Wind
 
 ![MLB The Show Setup, ready to start](../images/mlb-the-show-setup.png)
 
-1. **Download it.** Open [MLB-The-Show-Setup.cmd](https://github.com/henroids/sunflower-seeds-native/blob/main/MLB-The-Show-Setup.cmd) and click the **download button** at the
-   top right of the file, the arrow pointing down (*Download raw file*). It is one small file. If your browser warns about it, choose to keep it.
+1. **Download it.** Click [MLB-The-Show-Setup.cmd](https://github.com/henroids/sunflower-seeds-native/releases/latest/download/MLB-The-Show-Setup.cmd). It is one small file, and it is also in
+   the [newest release](https://github.com/henroids/sunflower-seeds-native/releases/latest), under **Assets**. If your browser warns about it, choose to keep it.
 2. **Double-click it.** Does Windows say that it protected your PC? Click **More info**, then **Run anyway**: that comes up for files from the
    internet without a paid signature. A small text window opens, and then the installer. Leave both open.
 3. **Choose your files.** Click a box and pick the file. The box then shows its name; point at it to see where the file is.
@@ -112,7 +112,7 @@ The manual way is for you if you like typing commands or use Ubuntu without Wind
    | **Stop for now** | Only if you want to go on another day: finished steps are skipped |
 5. **Click Open the files** when it says **Done**. Everything is in the folder **Sunflower Roms**.
 
-While it works, the row of steps shows how far it is:
+While it works, the seed lights up from the bottom with the whole job, and the row of steps shows how far each one is:
 
 | Step | What happens |
 |---|---|

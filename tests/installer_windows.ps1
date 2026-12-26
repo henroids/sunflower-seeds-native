@@ -83,12 +83,14 @@ foreach ($i in 1..60) { Settle 250; if ($script:step -eq 3 -and $script:share) {
 Check ($script:step -eq 3 -and $script:share -eq '62%') "it follows the work (step $($script:step), $($script:share))"
 Check ($script:version -eq '1.0.19') 'it reads the update'
 Check (($ui.Log.Text -split "`n" | Where-Object { $_ -like '*MiB' }).Count -eq 1) 'a count takes one line'
-Shot '4 at work'
+Settle 4000; Shot '4 at work'
+Check ([Math]::Abs($script:lit - 0.76) -lt 0.01 -and $ui.Logo.Clip.Rect.Top -gt 30) "the seed is lit as far as the whole job ($($script:lit))"
+Share 1 100; Check ($script:fill -gt 0.75) 'the seed never goes back'
 Press $ui.MainButton; Check ($null -eq $script:job) 'it stops'; Shot '5 stopped'
 [IO.File]::WriteAllLines($env:STANDIN_LINES, [string[]]($lines + '##STEP 4' + '##DONE \\wsl.localhost\Ubuntu-24.04\home\me\MLB The Show\Copy to your device'))
 Press $ui.MainButton
 foreach ($i in 1..80) { Settle 250; if (-not $script:job) { break } }
-Check ($script:ready -like '\\wsl.localhost\*' -and $ui.OpenButton.IsEnabled) 'it ends with the files'; Shot '6 done'
+Check ($script:ready -like '\\wsl.localhost\*' -and $ui.OpenButton.IsEnabled) 'it ends with the files'; Settle 4000; Check ($script:lit -eq 1) 'the seed is full at the end'; Shot '6 done'
 
 # The person's files: they stay without the tick, without the check and after a stopped run, and go only when all three are there
 function Run-Lines([string[]]$l) {
