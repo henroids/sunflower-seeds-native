@@ -98,6 +98,7 @@ On Linux, or if you would rather do every step yourself: [Making the game files 
    window asks for a **user name** (small letters, no spaces) and a **password**, choose them.
 4. **Choose your files.** Click **Game**, **Update**, **prod.keys** and **Firmware**. Does the game's file already hold the update?
    Then leave **Update** empty. For the firmware pick its `.zip`, or any one file in its folder.
+   Each box then shows the name of what you picked. Point at it to see where the file is.
 5. **Click Make the game files.** It asks first what to do with your keys and firmware:
 
    | | In the folder for your device | Your own files |

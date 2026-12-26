@@ -60,6 +60,12 @@ Check $ui.MainButton.IsEnabled 'it can start without the firmware'
 $fw = "$d\My [fw] 1"; New-Item -ItemType Directory -Force "$fw\a.nca", "$d\none" | Out-Null; foreach ($f in "$fw\a.nca\00", "$fw\b.nca", "$d\none\x.txt") { Set-Content -LiteralPath $f x }
 Check ((FirmwareOf "$fw\b.nca") -eq $fw -and (FirmwareOf "$fw\a.nca\00") -eq $fw -and (FirmwareOf 'C:\f.zip') -eq 'C:\f.zip' -and -not (FirmwareOf "$d\none\x.txt")) 'it knows a firmware by its files'
 Pick 'Firmware' $fw; Shot '3 ready'
+Check ($cells.Game.Hint.Text -eq "MLB (USA) & [Game] it's.nsp" -and $cells.Firmware.Hint.Text -eq 'My [fw] 1' -and $cells.Game.Button.ToolTip -like "$d\*") 'each cell names its file'
+$was = $files.Clone()   # the picture for the pages, with names as people have them
+$files['Game'] = 'C:\Switch\MLB The Show 26 [0100AA7024094000][v0].nsp'; $files['Update'] = 'C:\Switch\MLB The Show 26 [0100AA7024094800][v1245184].nsp'
+$files['Keys'] = 'C:\Switch\prod.keys'; $files['Firmware'] = 'C:\Switch\Firmware.zip'; Refresh; Shot '0 for the pages'
+Check ($cells.Update.Hint.Text -like 'MLB The Show 26*1245184].nsp') 'a long name keeps its start and its version'
+foreach ($k in 'Game', 'Update', 'Keys', 'Firmware') { $files[$k] = $was[$k] }; Refresh
 $q = NewHow; $q.Show(); Shot '3b question' $q
 $c = @($q.FindName('Rows').Children | ForEach-Object { $_.Children } | Where-Object { $_ -is [Windows.Controls.RadioButton] })
 Check (($c | Where-Object IsChecked | ForEach-Object Tag) -join ',' -eq 'Keys Copy,Firmware Copy') 'it asks, and Copy is the start'

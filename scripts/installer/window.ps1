@@ -73,7 +73,7 @@ function Paint([string]$color) { return [Windows.Media.BrushConverter]::new().Co
 $tile = New-Object Windows.Media.DrawingBrush -ArgumentList (New-Object Windows.Media.GeometryDrawing -ArgumentList (Paint '#141912'), $null, (Bulb 0 0))
 $tile.TileMode = 'Tile'; $tile.ViewportUnits = 'Absolute'; $tile.ViewboxUnits = 'Absolute'
 $tile.Viewport = $tile.Viewbox = New-Object Windows.Rect -ArgumentList 0, 0, $pitch, $pitch
-[void]$ui.Board.Children.Add((New-Object Windows.Shapes.Rectangle -Property @{ Width = 820; Height = 612; Fill = $tile }))
+[void]$ui.Board.Children.Add((New-Object Windows.Shapes.Rectangle -Property @{ Width = 820; Height = 630; Fill = $tile }))
 $columns = [int](820 / $pitch) + 1
 $drift = foreach ($spot in @(0, 86, 2, 3), @(1, 30, 60, 4), @(2, 58, 24, 3), @(1, 8, 32, 5), @(0, 104, 54, 4)) {   # pattern, column, row, ticks a step
   $group = New-Object Windows.Media.GeometryGroup
@@ -105,7 +105,7 @@ foreach ($kind in 'Ubuntu', 'Game', 'Update', 'Keys', 'Firmware') {
   $stack = New-Object Windows.Controls.StackPanel
   [void](AddText $stack 'LabelText' $(if ($kind -eq 'Keys') { 'PROD.KEYS' } else { $kind.ToUpper() }))
   $value = AddText $stack 'ValueText' ''
-  $hint = New-Object Windows.Controls.TextBlock -Property @{ FontSize = 14; HorizontalAlignment = 'Center'; Foreground = $window.Resources['Lavender'] }
+  $hint = New-Object Windows.Controls.TextBlock -Property @{ FontSize = 13; Margin = '5,2,5,0'; Height = 36; TextWrapping = 'Wrap'; TextAlignment = 'Center'; Foreground = $window.Resources['Lavender'] }
   [void]$stack.Children.Add($hint)
   $b = New-Object Windows.Controls.Button -Property @{ Content = $stack; Tag = $kind; Style = $window.Resources['Square']; Margin = '6,0' }
   [void]$ui.Cells.Children.Add($b)
@@ -139,6 +139,12 @@ $script:nup = ''; $script:gone = $false   # the .nup that passed its check in th
 $script:lacks = @()   # what the finished folder does not have
 $script:moved = @{}   # the kept file of each that was to be moved, compared with the original (##MOVED)
 
+# A picked file's name for its cell, two lines at most: a long one loses its middle, because the start says the game and the end the version
+function ShortName([string]$path) {
+  $name = Split-Path -Leaf $path
+  if ($name.Length -le 36) { return $name }
+  return $name.Substring(0, 18).TrimEnd() + '...' + $name.Substring($name.Length - 15)
+}
 function Refresh {
   $busy = $null -ne $script:job
   foreach ($kind in 'Ubuntu', 'Game', 'Update', 'Keys', 'Firmware') {
@@ -146,9 +152,9 @@ function Refresh {
     $c = $cells[$kind]
     $c.Value.Text = $(if ($kind -eq 'Update' -and $have -and $script:version) { $script:version } elseif ($have) { 'READY' } else { '--' })
     $c.Value.Foreground = $window.Resources[$(if ($have) { 'Mint' } else { 'Off' })]
-    $c.Hint.Text = $(if ($kind -eq 'Ubuntu') { if ($have) { 'Installed' } else { 'Install' } } elseif ($have) { 'Change' } elseif ($kind -eq 'Update') { 'If separate' } else { 'Choose' })
+    $c.Hint.Text = $(if ($kind -eq 'Ubuntu') { if ($have) { 'Installed' } else { 'Install' } } elseif ($have) { ShortName $files[$kind] } elseif ($kind -eq 'Update') { 'If separate' } else { 'Choose' })
     $c.Button.IsHitTestVisible = $c.Button.Focusable = -not $busy -and ($kind -ne 'Ubuntu' -or -not $have)
-    $c.Button.ToolTip = $(if ($kind -ne 'Ubuntu' -and $have) { $files[$kind] })
+    $c.Button.ToolTip = $(if ($kind -ne 'Ubuntu' -and $have) { "$($files[$kind])`nClick to choose another" })
     [Windows.Controls.ToolTipService]::SetIsEnabled($c.Button, $true)
   }
   for ($k = 0; $k -lt $innings.Count; $k++) {
