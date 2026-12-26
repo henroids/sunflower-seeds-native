@@ -9,6 +9,7 @@ no links to any. You bring your own, and your PC makes the rest from it, for you
 
 - [How it fits together](#how-it-fits-together)
 - [1. What you need](#1-what-you-need)
+- [The easy way on Windows: the installer](#the-easy-way-on-windows-the-installer)
 - [2. Get the PC ready](#2-get-the-pc-ready)
 - [3. Check your game files](#3-check-your-game-files)
 - [4. Make the game files](#4-make-the-game-files)
@@ -82,6 +83,27 @@ Get the package for your chip and don't unpack the `.zip`. The app can also down
 |---|---|
 | AYN Thor, Sony Xperia 1 V (Adreno 740) | **Turnip Gen8 V39** |
 | Retroid Pocket Duo (Adreno 722) | **Turnip Gen8 V39** |
+
+## The easy way on Windows: the installer
+
+One file does steps 2 to 4 for you, without a line to type.
+
+> [!NOTE]
+> It is new and hasn't been run on a real Windows PC yet. If it stops, the steps below do the same by hand, and use what it
+> already finished.
+
+1. Open [`Install-MLB-The-Show-26.cmd`](../../Install-MLB-The-Show-26.cmd) and click **Download raw file**, the arrow at the
+   top right.
+2. Double-click the file. Windows may warn about a file from the internet: **More info**, then **Run anyway**.
+3. Does the big button say **Install Ubuntu, once**? Click it, say **Yes**, and restart the PC. If a black window asks for a
+   **user name** (small letters, no spaces) and a **password**, choose them. Then open the file again.
+4. Choose your **Game**, your **Update 1.0.19** and your **prod.keys**. If the game's file already holds the update, leave
+   that line empty.
+5. Click **Make the game files**. Keep the window open and the PC awake. The first time takes long. If you have to stop,
+   start it again later: it uses what is finished.
+6. When it says **Done**, click **Open the finished files**. The folder **Sunflower Roms** is ready to copy to your device as it
+   is, together with your `prod.keys` and your firmware. How to copy: [step 5](#5-copy-the-files-to-your-device). Then
+   go on with [step 6](#6-set-up-the-app).
 
 ## 2. Get the PC ready
 

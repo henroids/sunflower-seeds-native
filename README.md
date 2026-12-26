@@ -142,7 +142,7 @@ a pack or anything else made from your game.
 **New here? The [step-by-step guide](peanuts-docs/players/install-mlb-the-show-26.md) goes from an empty PC to the first
 game**, with every line to copy and what to do when something goes wrong. In short:
 
-1. On the PC, set up the [packer's tools](peanuts-docs/players/install-mlb-the-show-26.md#2-get-the-pc-ready) once.
+1. On Windows, [the installer](peanuts-docs/players/install-mlb-the-show-26.md#the-easy-way-on-windows-the-installer) does the PC's part. By hand: set up the [packer's tools](peanuts-docs/players/install-mlb-the-show-26.md#2-get-the-pc-ready) once.
 2. Make the game files from your own copy. One command makes the `.nup` (base game and update together) and the pack:
 
    ```sh

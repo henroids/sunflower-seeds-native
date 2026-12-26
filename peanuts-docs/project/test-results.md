@@ -98,7 +98,7 @@ By the owner, on the devices:
 - Effects prepared in the background, off since the black skin
 - A whole game with the on-screen controls
 - The online modes. They need the maker's servers, and aren't a goal
-- Installing from an empty Windows PC to the running game in one go
+- Installing from an empty Windows PC to the running game in one go, and the double-click installer on a real PC
 - An earlier version of the app put over a newer one
 
 ## How it is measured

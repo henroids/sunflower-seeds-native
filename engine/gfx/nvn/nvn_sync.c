@@ -64,6 +64,15 @@ _Atomic uint64_t g_sync_ns;
 // SyncWait's answers by kind, and QueueFinish calls, for diagnostics (vka_draw.c, DM_VK_DISP_OBJ): [0] already signaled, [1] satisfied after a wait, [2] timed out on a fenced
 // sync, [3] a sync never fenced (already signaled at once), [4] QueueFinish   //
 _Atomic uint64_t nvn_sync_wait_n[5];
+// How long the game's threads ask for one answer again and again, by the time between two equal answers of one object (vka_perf.c head_tick turns it on: it reads
+// the clock at every call): [0] a sync not signaled yet, [1] an event's value. behind: how far a sync asked for lies behind the newest submission. word: the event last asked
+_Atomic int nvn_poll_on; _Atomic uint64_t nvn_poll_ns[2], nvn_poll_behind, nvn_poll_syncs; _Atomic uintptr_t nvn_poll_word;
+static void poll_note(int kind, const void *obj, uint32_t answer) {
+    static __thread struct { const void *obj; uint32_t answer; uint64_t t; } last;
+    uint64_t t = now_ns();
+    if (last.obj == obj && last.answer == answer && t - last.t < 1000000) atomic_fetch_add_explicit(&nvn_poll_ns[kind], t - last.t, memory_order_relaxed);
+    last.obj = obj; last.answer = answer; last.t = t;
+}
 NVN(nvnSyncWait, NVNsyncWaitResult, const NVNsync *s, uint64_t timeout) {
     if (sync_low("nvnSyncWait", s, 2, (uint64_t)__builtin_return_address(0))) return NVN_SYNC_WAIT_RESULT_ALREADY_SIGNALED;   // a NULL sync is already signaled
     const sync_t *o = (const sync_t *)s;
@@ -71,6 +80,10 @@ NVN(nvnSyncWait, NVNsyncWaitResult, const NVNsync *s, uint64_t timeout) {
     if (o->fenced == 3) return nvn_gl_sync_wait(o->fence, timeout) ? NVN_SYNC_WAIT_RESULT_CONDITION_SATISFIED : NVN_SYNC_WAIT_RESULT_TIMEOUT_EXPIRED;   // a GL fence (GL interop)
     int (*w)(uint64_t, uint64_t) = o->fenced == 2 ? gpb_wait_acq : gpb_wait;
     if (w(o->fence, 0)) { atomic_fetch_add_explicit(&nvn_sync_wait_n[0], 1, memory_order_relaxed); return NVN_SYNC_WAIT_RESULT_ALREADY_SIGNALED; }
+    if (atomic_load_explicit(&nvn_poll_on, memory_order_relaxed) && !timeout) {
+        poll_note(0, s, 0); atomic_fetch_add_explicit(&nvn_poll_syncs, 1, memory_order_relaxed);
+        uint64_t newest = gpb_last_fence(); atomic_fetch_add_explicit(&nvn_poll_behind, newest > o->fence ? newest - o->fence : 0, memory_order_relaxed);
+    }
     uint64_t t0 = now_ns(); int ok = w(o->fence, timeout); atomic_fetch_add(&g_sync_ns, now_ns() - t0);   // the frame's blocked SyncWait time (@sync_ms)
     atomic_fetch_add_explicit(&nvn_sync_wait_n[ok ? 1 : 2], 1, memory_order_relaxed);
     return ok ? NVN_SYNC_WAIT_RESULT_CONDITION_SATISFIED : NVN_SYNC_WAIT_RESULT_TIMEOUT_EXPIRED;
@@ -83,7 +96,11 @@ NVN(nvnEventInitialize, NVNboolean, NVNevent *e, const NVNeventBuilder *b) {
     *(ev_t *)e = (ev_t){MAGIC('E', 'V', 'N', 'T'), (volatile uint32_t *)(s->pool->mem + s->off), s->pool, s->off}; return 1;
 }
 NVN(nvnEventFinalize, void, NVNevent *e) { ((ev_t *)e)->magic = 0; }
-NVN(nvnEventGetValue, uint32_t, const NVNevent *e) { return *((const ev_t *)e)->val; }
+NVN(nvnEventGetValue, uint32_t, const NVNevent *e) {
+    volatile uint32_t *w = ((const ev_t *)e)->val; uint32_t v = *w;
+    if (atomic_load_explicit(&nvn_poll_on, memory_order_relaxed)) { poll_note(1, e, v); atomic_store_explicit(&nvn_poll_word, (uintptr_t)w, memory_order_relaxed); }
+    return v;
+}
 NVN_NOPROTO(nvnEventGetMemoryPool, const NVNmemoryPool *, const NVNevent *e) { return (const NVNmemoryPool *)((const ev_t *)e)->pool; }
 NVN_NOPROTO(nvnEventGetMemoryOffset, int64_t, const NVNevent *e) { return ((const ev_t *)e)->off; }
 static void ev_signal(const ev_t *e, int mode, uint32_t v) { if (mode == NVN_EVENT_SIGNAL_MODE_ADD) *e->val += v; else *e->val = v; }

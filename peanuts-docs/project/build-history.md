@@ -11,6 +11,7 @@ how the game runs.
 
 | Build | Change | Result |
 |---|---|---|
+| 0.2.209 | Speed test: the graphics chip gets the first part of its work sooner, on and off every 6 seconds by itself; both sides are in the log. A double-click installer for Windows | Not played yet |
 | 0.2.208 | Fix B of 0.2.206 is built in, and the Pants under gear test is gone | **Fixed** the knee spike: none in 33 pitches of the owner's recordings with Fix B |
 | 0.2.207 | Pants under gear starts on Off: the step that made the knee spike is left out | No spike, but a white jersey shows through the catcher's chest protector when he leans. Thor 52.7 |
 | 0.2.206 | Two fixes for the knee spike, live in the side panel: cloth past the pad's edge is left alone (Fix A), and moves at most half as far too (Fix B) | Fix A still had small spikes. **Fix B is clean** at the knees and the chest |

@@ -115,9 +115,9 @@ int64_t vka_cap_period_clamp(int64_t ns);   // the active frame cap's period as 
 static int span_pct(void) { int vka_floor_adpf(void); int p = VKA_ENV("DM_VK_ADPF_SPAN", -1); if (p < 0) p = vka_floor_adpf() ? 100 : 0; return p <= 0 ? 0 : p > 100 ? 100 : p; }
 static int64_t span_target(double period_s, int pct) { (void)period_s; int64_t vka_floor_period_ns(void); return vka_floor_period_ns() * pct / 100; }
 uint64_t vka_floor_span_of(uint64_t f); uint64_t vka_frame_start_ns(uint64_t f); uint64_t now_ns(void);
-static void pace_tick(double period_s);
+static void pace_tick(double period_s); static void head_tick(void);
 void vka_perf_frame(double period_s) {
-    pace_tick(period_s);
+    pace_tick(period_s); head_tick();
     if (period_s > 0.004 && period_s < 0.2) {   // the shortest period the game asked for (vka_dev.c vka_floor_period_ns)
         // a period counts once 60 presents in a row asked for it (within 2 %): a single present at one vsync of a 120 Hz tick (8.3 ms) during a menu or a load
         // had set the GPU floor's period for the rest of the session, so DM_VK_GPU_FLOOR_AUTO aimed at 8.3 ms in a game presenting every 16.7 ms (Super Mario Bros.
@@ -264,6 +264,35 @@ static void pace_cost(uint64_t f, double nf, uint64_t draws, double rec_ms) {
                  rec_ms - dms - pms - bms - cms, (qn - qn0) / nf, (ql - ql0) / 1e6 / nf, (qc - qc0) / 1e6 / nf,
                  (qh[0] - qh0[0] + qh[1] - qh0[1]) / 1e6 / nf, (qh[0] - qh0[0]) / 1e6 / nf, (qh[1] - qh0[1]) / 1e6 / nf, (qh[2] - qh0[2]) / 1e6 / nf, rs, es, ep[0] ? ep : "none", dp[0] ? dp : "no draws timed");
     rtid = rt; etid = et; if (rok) r0 = r1; if (eok) e0 = e1; b0 = bg; p0 = pr; c0 = cm; sl0 = sl; jn0 = jn; ji0 = ji; ce0 = ce; cu0 = cu; cs0 = cs; ql0 = ql; qc0 = qc; qn0 = qn; for (int i = 0; i < 4; i++) qh0[i] = qh[i];
+}
+// ---------- The first part's test (vka_headtest.h) ----------
+// DM_VK_FIRST_PART_AB=<seconds> (restart; default 0, off): DM_VK_FIRST_PART goes on and off every that many seconds, and every minute a line has both sides' frame time,
+// GPU time, recording start to GPU end and the time the game's threads spent asking for the GPU; then what they asked for: how many submissions a sync lies behind the
+// newest one, and where in its submission the event is signaled. Runs on the replay thread, as pace_tick
+#include "vka_headtest.h"
+__attribute__((weak)) _Atomic int nvn_poll_on; __attribute__((weak)) _Atomic uint64_t nvn_poll_ns[2], nvn_poll_behind, nvn_poll_syncs;   // (weak: the self-test links without nvn_sync.c)
+extern int vka_first_part_auto; uint64_t vka_first_parts(void); void vka_signal_place(uint64_t *n, uint64_t *before, uint64_t *all);
+static void head_tick(void) {
+    static int turn_s = -1; static vkht h; static uint64_t draws0, poll0[2], t_line, t_last, first0;
+    if (turn_s < 0) { turn_s = VKA_ENV("DM_VK_FIRST_PART_AB", 0); if (turn_s < 0) turn_s = 0;
+        if (turn_s) { atomic_store(&nvn_poll_on, 1); VLOG("first part test: the GPU's first part sooner, on and off every %d s", turn_s); } }
+    if (!turn_s) return;
+    uint64_t f = vka_frame(), now = now_ns(), draws = 0, poll[2] = {atomic_load(&nvn_poll_ns[0]), atomic_load(&nvn_poll_ns[1])}; gpb_stats(NULL, &draws);
+    vka_first_part_auto = vkht_frame(&h, now, (uint64_t)turn_s * 1000000000ull, f, t_last ? (now - t_last) / 1e6 : 0, draws - draws0, (poll[0] - poll0[0]) / 1e6, (poll[1] - poll0[1]) / 1e6);
+    if (f > VKHT_LATE) vkht_gpu(&h, f - VKHT_LATE, gpb_gpu_ms(f - VKHT_LATE), vka_floor_span_of(f - VKHT_LATE) / 1e6);
+    t_last = now; draws0 = draws; poll0[0] = poll[0]; poll0[1] = poll[1];
+    if (!t_line) t_line = now;
+    if (now - t_line < 60000000000ull) return;
+    t_line = now;
+    char side[2][200];
+    for (int k = 0; k < 2; k++) { const vkht_sum *s = &h.s[k]; double ms = vkht_mean(s->ms, s->n);
+        snprintf(side[k], sizeof side[k], "%llu frames, %.2f ms (%.1f fps), GPU %.2f, start to end %.2f, asking for a sync %.2f and an event %.2f", (unsigned long long)s->n, ms, ms > 0 ? 1000 / ms : 0,
+                 vkht_mean(s->gpu_ms, s->ngpu), vkht_mean(s->span_ms, s->ngpu), vkht_mean(s->sync_ms, s->n), vkht_mean(s->event_ms, s->n)); }
+    uint64_t syncs = atomic_load(&nvn_poll_syncs), sn, sb, sa, first = vka_first_parts(); vka_signal_place(&sn, &sb, &sa);
+    VLOG("first part test up to frame %llu, ms a frame of play: off: %s; on: %s; %llu parts sent sooner since the last line; the syncs asked for lie %.1f submissions behind the newest (%llu asked); "
+         "the event asked for is signaled after %.0f %% of its submission's draws (%llu signals)", (unsigned long long)f, side[0], side[1], (unsigned long long)(first - first0),
+         syncs ? (double)atomic_load(&nvn_poll_behind) / (double)syncs : 0, (unsigned long long)syncs, sa ? 100.0 * (double)sb / (double)sa : 0, (unsigned long long)sn);
+    first0 = first;
 }
 static void pace_tick(double period_s) {
     static vkpace P; static uint64_t sampled;
