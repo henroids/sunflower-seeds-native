@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PEANUTS: the Sunflower Seeds test app's icon: ic_launcher.xml's seed upside down, so the two apps can be told apart on a device (build.gradle's launcherIcon) -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/sb_icon_background" />
+    <foreground><rotate android:drawable="@drawable/sb_icon_fg" android:fromDegrees="180" android:toDegrees="180" /></foreground>
+    <monochrome><rotate android:drawable="@drawable/sb_icon_mono" android:fromDegrees="180" android:toDegrees="180" /></monochrome>
+</adaptive-icon>

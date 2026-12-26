@@ -11,6 +11,7 @@ how the game runs.
 
 | Build | Change | Result |
 |---|---|---|
+| 0.2.211 | Looks: the test app's icon is upside down, to tell it from the official app | Not played yet. The speed test of 0.2.209 goes on in it |
 | 0.2.210 | The app is no longer tied to 26: Home, the drivers page and the settings follow the game played last, and the builds take every year with a profile. The Windows installer is MLB The Show Setup now, in the app's look, and can put the person's files in the Recycle Bin once the finished `.nup` passed its check. Since later the same day its folder holds everything for the device: the game, the app, the recommended driver, the keys and the firmware | Not played yet. The speed test of 0.2.209 goes on in it |
 | 0.2.209 | Speed test: the graphics chip gets the first part of its work sooner, on and off every 6 seconds by itself; both sides are in the log. A double-click installer for Windows, `Install-MLB-The-Show-26.cmd` | Not played yet |
 | 0.2.208 | Fix B of 0.2.206 is built in, and the Pants under gear test is gone | **Fixed** the knee spike: none in 33 pitches of the owner's recordings with Fix B |
