@@ -1,0 +1,4 @@
+# The GPU drivers MLB The Show Setup puts into the folder for the device (make-game-files.sh): the ones the game was tested with, from their maker's
+# own releases. A file whose SHA-256 differs is not used. Installers already downloaded read this list from the repository each time.
+# file	SHA-256	address	for
+Turnip_Gen8_V39.zip	572e415c11b636ea2a4c4968c60a9b24e459302549c8ea38e814dbd07e40654d	https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/download/v39/Turnip_Gen8_V39.zip	AYN Thor, Sony Xperia 1 V (Adreno 740), Retroid Pocket Duo (Adreno 722)

@@ -96,12 +96,32 @@ On Linux, or if you would rather do every step yourself: [Making the game files 
 3. **Install Ubuntu, only if the window asks for it.** The big button then says **Install Ubuntu**. Click it and say **Yes**.
    Windows downloads and installs it by itself, once. Restart the PC when it says so, and open the file again. If a black
    window asks for a **user name** (small letters, no spaces) and a **password**, choose them.
-4. **Choose your files.** Click **Game**, **Update** and **prod.keys**. Does the game's file already hold the update? Then leave
-   **Update** empty.
-5. **Click Make the game files.** It merges the game and its update into one `.nup`, checks it, and makes the pack. Keep the
+4. **Choose your files.** Click **Game**, **Update**, **prod.keys** and **Firmware**. Does the game's file already hold the update?
+   Then leave **Update** empty. For the firmware pick its `.zip`, or any one file in its folder.
+5. **Click Make the game files.** It asks first what to do with your keys and firmware:
+
+   | | In the folder for your device | Your own files |
+   |---|---|---|
+   | **Copy** | yes | stay where they are |
+   | **Move** | yes | go to the Recycle Bin when everything is done. One copy is kept in Ubuntu for the next time |
+   | **Leave out** | no, you add them on the device | stay where they are |
+
+   Then it merges the game and its update into one `.nup`, checks it, and makes the pack. Keep the
    window open and the PC awake: the first time takes long. The row of steps shows how far it is. **Stop for now** ends
    it, and the next time it goes on with what is finished.
 6. **Click Open the files** when it says **Done**, and go on with [step 3](#3-copy-the-files-to-your-device).
+
+You get one folder, **Sunflower Roms**, with everything the device needs:
+
+| In the folder | What it is |
+|---|---|
+| `MLB The Show 26` | The game: the `.nup`, its picture and the pack |
+| `sunflower-seeds-<version>.apk` | The newest official app |
+| `GPU driver` | The recommended driver, Turnip Gen8 V39, from [its maker's page](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v39) |
+| `Keys and firmware` | Your `prod.keys` and your firmware, unless you left them out |
+| `Read me first.txt` | What to do on the device, in seven lines |
+
+If something could not be added, the window names it, and you add it on the device instead.
 
 > [!NOTE]
 > Its window is checked on Windows with every change, but nobody has made a whole game with it yet. If it stops,
@@ -116,25 +136,28 @@ start. It is off unless you tick it, and it asks once more.
 
 - They go only after everything is done and the finished `.nup` was read whole and passed its check. If anything stops or
   the check doesn't pass, they stay.
-- Only the game and update files you picked go. Your `prod.keys` stay.
+- Only the game and update files you picked go. For your keys and firmware there is the question at the start.
 - Empty the Recycle Bin to get the space. Windows deletes files that are too big for it at once, so keep a copy of
   your own first if these are the only ones.
 - The installer then goes on with the finished `.nup`. You can also pick a `.nup` as **Game** yourself.
 
 ## 3. Copy the files to your device
 
-**With MLB The Show Setup:** click **Open the files**, and copy the folder **Sunflower Roms** to your device as it is.
+**With MLB The Show Setup:** click **Open the files**, and copy the folder **Sunflower Roms** to your device as it is. That is all: everything
+is in it. Never share this folder, because your keys are in it.
 
 **By hand:** in Windows Explorer, type `\\wsl.localhost\Ubuntu-24.04\home` into the address bar, open the folder with your user
 name, and then `MLB The Show 26`. On the device, make a folder `Sunflower Roms`, and in it `MLB The Show 26`.
 
-It has to look like this in the end:
+The game has to look like this in the end:
 
 ```text
 Sunflower Roms/MLB The Show 26/MLB The Show 26 [0100AA7024094000][v1245184].nup
 Sunflower Roms/MLB The Show 26/MLB The Show 26 [0100AA7024094000][v1245184].png
 Sunflower Roms/MLB The Show 26/0100AA7024094000-work/android-pack/
 ```
+
+By hand, check that you have:
 
 - [ ] the `.nup`
 - [ ] the `.png` with the same name, the game's picture
@@ -153,7 +176,9 @@ needs `adb` and **USB debugging** on the device. Ubuntu inside Windows doesn't s
 
 ## 4. Set up the app
 
-1. **Install it.** On the device, download the newest `sunflower-seeds-<version>.apk` from
+With the Setup's folder, everything you pick below is in **Sunflower Roms**: the app, **Keys and firmware**, and **GPU driver**.
+
+1. **Install it.** Open the `.apk` in **Sunflower Roms**, or download the newest `sunflower-seeds-<version>.apk` from
    [Releases](https://github.com/henroids/sunflower-seeds-native/releases) and open it. Android asks whether this source
    may install apps: allow it, go back, and tap **Install**.
 2. **Open Sunflower Seeds.** It leads you through four steps:
@@ -173,7 +198,7 @@ needs `adb` and **USB debugging** on the device. Ubuntu inside Windows doesn't s
    and is the biggest gain in speed.
 6. MLB The Show 26 is on Home. Tap **Play**.
 
-You can delete the driver's `.zip` and the copies of your keys and firmware from the device now. Keep the `.nup` and the
+You can delete the driver's `.zip`, the `.apk` and the copies of your keys and firmware from the device now. Keep the `.nup` and the
 pack where they are: the game runs from them.
 
 ## 5. The first game

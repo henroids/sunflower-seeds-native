@@ -36,10 +36,10 @@ function Settle([int]$ms = 150) {
   $t = New-Object Windows.Threading.DispatcherTimer -Property @{ Interval = [TimeSpan]::FromMilliseconds($ms) }
   $t.Add_Tick({ $f.Continue = $false }); $t.Start(); [Windows.Threading.Dispatcher]::PushFrame($f); $t.Stop()
 }
-function Shot([string]$name) {
+function Shot([string]$name, $of = $window) {
   Settle
-  $r = New-Object Windows.Media.Imaging.RenderTargetBitmap -ArgumentList 820, 664, 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
-  $r.Render($window)
+  $r = New-Object Windows.Media.Imaging.RenderTargetBitmap -ArgumentList ([int]$of.ActualWidth), ([int]$of.ActualHeight), 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
+  $r.Render($of)
   $e = New-Object Windows.Media.Imaging.PngBitmapEncoder; $e.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($r))
   $s = [IO.File]::Create("$Out\$name.png"); $e.Save($s); $s.Close()
   $data = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$Out\$name.png"))
@@ -56,7 +56,17 @@ $script:ubuntu = $false; Refresh; Check $cells.Ubuntu.Button.IsHitTestVisible 'w
 $script:ubuntu = $true; Refresh; Check (-not $ui.MainButton.IsEnabled) 'nothing starts without the files'; Shot '2 no files'
 $d = Join-Path $env:TEMP 'picks'; New-Item -ItemType Directory -Force $d | Out-Null
 foreach ($n in 'Game', 'Update', 'Keys') { $f = "$d\MLB (USA) & [$n] it's.nsp"; Set-Content -LiteralPath $f x; Pick $n $f }
-Check $ui.MainButton.IsEnabled 'it can start'; Shot '3 ready'
+Check $ui.MainButton.IsEnabled 'it can start without the firmware'
+$fw = "$d\My [fw] 1"; New-Item -ItemType Directory -Force "$fw\a.nca", "$d\none" | Out-Null; foreach ($f in "$fw\a.nca\00", "$fw\b.nca", "$d\none\x.txt") { Set-Content -LiteralPath $f x }
+Check ((FirmwareOf "$fw\b.nca") -eq $fw -and (FirmwareOf "$fw\a.nca\00") -eq $fw -and (FirmwareOf 'C:\f.zip') -eq 'C:\f.zip' -and -not (FirmwareOf "$d\none\x.txt")) 'it knows a firmware by its files'
+Pick 'Firmware' $fw; Shot '3 ready'
+$q = NewHow; $q.Show(); Shot '3b question' $q
+$c = @($q.FindName('Rows').Children | ForEach-Object { $_.Children } | Where-Object { $_ -is [Windows.Controls.RadioButton] })
+Check (($c | Where-Object IsChecked | ForEach-Object Tag) -join ',' -eq 'Keys Copy,Firmware Copy') 'it asks, and Copy is the start'
+($c | Where-Object Tag -eq 'Firmware Leave').IsChecked = $true; TakeHow $q; $q.Close(); Save
+Check ([IO.File]::ReadAllText($Memo).Contains('FirmwareHow=Leave') -and [IO.File]::ReadAllText($Memo).Contains('KeysHow=Copy')) 'the answer reaches Ubuntu'
+$how['Firmware'] = 'Copy'
+function AskHow { return $true }   # (from here on nobody is there to answer)
 
 $lines = @('getting the latest tools', '##STEP 1', '+ nximport_cli probe', '  update v1245184: /mnt/c/x.nsp  (chosen)',
   '  [   3.1s] romfs                          6400 / 25600 MiB', '  [   9.1s] romfs                          12800 / 25600 MiB',
@@ -81,7 +91,8 @@ function Run-Lines([string[]]$l) {
 }
 function Here { return @('Game', 'Update', 'Keys' | Where-Object { Test-Path -LiteralPath "$d\MLB (USA) & [$_] it's.nsp" }) -join ' ' }
 $end = '##DONE \\wsl.localhost\Ubuntu-24.04\home\me\send'; $good = '##CHECKED \\wsl.localhost\Ubuntu-24.04\home\me\MLB 26.nup'
-Run-Lines @($good, $end); Check ((Here) -eq 'Game Update Keys') 'without the tick the files stay'
+Run-Lines @('##LACKS the app', $good, $end); Check ((Here) -eq 'Game Update Keys') 'without the tick the files stay'
+Check ($ui.Note.Text -like '*Not in it: the app.*') 'it names what is missing'; Shot '9 not all'
 $ui.BinBox.IsChecked = $true
 Run-Lines @($end); Check ((Here) -eq 'Game Update Keys') 'without the check the files stay'
 Run-Lines @($good, '##STOP no'); Check ((Here) -eq 'Game Update Keys') 'after a stopped run the files stay'
@@ -91,6 +102,18 @@ Check ($files['Game'] -like '*MLB 26.nup' -and -not $files['Update'] -and $ui.Ma
 $bin = (New-Object -ComObject Shell.Application).Namespace(10).Items() | Where-Object { $_.Name -like 'MLB (USA)*' }
 Check (@($bin).Count -eq 2) 'both are in the Recycle Bin'
 foreach ($n in 'Game', 'Update', 'Keys') { $f = "$d\MLB (USA) & [$n] it's.nsp"; Set-Content -LiteralPath $f x; Pick $n $f }
+
+# Moving the keys and the firmware: the originals go only when it was chosen, Ubuntu compared them and the run ended well; what else lies beside the firmware stays
+function Own { return "$(Test-Path -LiteralPath "$d\MLB (USA) & [Keys] it's.nsp") $(@(Get-ChildItem -LiteralPath $fw).Count)" }
+Set-Content -LiteralPath "$fw\holiday.jpg" x
+$to = '\\wsl.localhost\Ubuntu-24.04\home\me\Your files'; $did = "##MOVED Keys $to\prod.keys", "##MOVED Firmware $to\firmware"
+Run-Lines ($did + $end); Check ((Own) -eq 'True 3') 'copied: the originals stay'
+$how['Keys'] = $how['Firmware'] = 'Move'
+Run-Lines @($end); Check ((Own) -eq 'True 3') 'not compared: the originals stay'
+Run-Lines ($did + '##STOP no'); Check ((Own) -eq 'True 3') 'stopped: the originals stay'
+Run-Lines ($did + $end); Check ((Own) -eq 'False 1' -and (Test-Path -LiteralPath "$fw\holiday.jpg")) 'moved: the keys and the .nca files are gone, the picture beside them stays'
+Check ($files['Keys'] -eq "$to\prod.keys" -and $files['Firmware'] -eq "$to\firmware") 'the kept files are picked for the next time'
+$f = "$d\MLB (USA) & [Keys] it's.nsp"; Set-Content -LiteralPath $f x; Pick 'Keys' $f; $how['Keys'] = $how['Firmware'] = 'Copy'
 [IO.File]::WriteAllLines($env:STANDIN_LINES, [string[]]@('##STEP 1', "##STOP This update isn't supported. The app needs update 1.0.19."))
 Press $ui.MainButton
 foreach ($i in 1..80) { Settle 250; if (-not $script:job) { break } }
