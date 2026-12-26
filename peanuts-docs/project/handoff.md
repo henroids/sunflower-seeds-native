@@ -78,6 +78,7 @@ can't be installed over the old app. Never tell him to uninstall first: that can
 |---|---|
 | The fastest core for the game's main thread | Slower on the Thor |
 | Skipping the last two passes over the picture | Black skin: they are part of the skin's shading |
+| Sending the graphics chip its first work sooner | No difference on the Duo over 31,000 frames. Out since 0.2.212 |
 | Bilinear in place of SGSR 1 as the upscaler | No difference |
 | Frame generation | He doesn't want it: the game already runs near 60 |
 | Reading the player models' packed values as whole numbers, against the knee spike | The created player lost his skin and hair colours. Taken back |
@@ -90,12 +91,8 @@ More, with builds and numbers: the [build history](build-history.md).
 
 1. **The catcher's knee: done in 0.2.208 and 1.0.52.** The game's step that moves clothing out from behind the gear also
    pulled it past the pad's edge into the air. `vka_spv_gear_push` changes the step for good. The game note has the details.
-2. **The wait for the graphics chip: under test since 0.2.209.** It looks as if the game starts a frame only when the
-   chip is done with the last one, and the chip then stands idle until its first work arrives (about 2.9 ms a frame on
-   the Duo). `DM_VK_FIRST_PART` sends that sooner. The test app turns it on and off every 6 seconds in this game
-   (`DM_VK_FIRST_PART_AB`) and logs both sides once a minute, on lines with `first part test`. If it is faster, make
-   it the game's default and take the test out; if not, take both out. The same line says what the game asks for: a
-   sync, or an event and where in the frame it is signaled.
+2. **The Duo's graphics chip.** It is what limits the Duo: 16 ms of work in a frame of 20. Sending its first work sooner made no
+   difference (0.2.209 to 0.2.211), so only less work for it can help, and nothing that shows goes without the owner's yes.
 3. **The Windows installer,** `MLB-The-Show-Setup.cmd`: its window is checked on GitHub's Windows with every change. A whole game
    made with it on a person's PC is still to come. How it is built, and the guide for other projects:
    [windows-installer.md](../development/windows-installer.md).
