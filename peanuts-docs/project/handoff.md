@@ -91,7 +91,6 @@ More, with builds and numbers: the [build history](build-history.md).
 2. **The wait for the graphics chip.** The main thread asks again and again whether the chip is done. Measure it with Crowd
    control on before changing anything.
 3. **A full game on the Xperia** on the newer base.
-4. **Hair in the player editor's close-up.** Needs a screenshot and the style's name.
-5. **Background pipelines** on again for this game, after a look at the skin.
-6. **Sound off after a phone call,** and **black skin of real players once.** Each seen once. Wait for a log.
-7. **Never tested:** the list in the [test results](test-results.md#never-tested).
+4. **Background pipelines** on again for this game, after a look at the skin.
+5. **Sound off after a phone call,** and **black skin of real players once.** Each seen once. Wait for a log.
+6. **Never tested:** the list in the [test results](test-results.md#never-tested).

@@ -98,7 +98,6 @@ Generated players (create-a-player, Road to the Show). The whole investigation, 
 
 ## Open
 
-- **Hair in the player editor.** Some styles do not look right in the editor's close-up (reported after 1.0.24, not investigated yet). Hair colours were right in 0.2.30.
 - **Real players black once.** In one session (an exhibition, Dodgers against Blue Jays, 1.0.22) every player's skin was black; the next exhibition was right. Not reproduced.
 - **Background pipelines** are off by default for this game (`Prefs.psoAsync`, its own key `vk_pso_async2`): set off while chasing the black skin, which had another cause; the game has been played this way since. Whether it can be on again is not tested.
 - **Sound off after a phone call.** Once, after a call came in during a game and was dismissed, the sound stayed off. The test app logs the audio stream's errors (`[RED] audio #N: AAudio error callback`) to catch it next time.

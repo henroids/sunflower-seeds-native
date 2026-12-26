@@ -83,7 +83,7 @@ By the owner, on the devices:
 | Black skin with the last two passes left out | 0.2.145 to 0.2.147 | That switch was taken out |
 | White skin and blonde hair on the created player (Duo) | 0.2.176 | Fixed in 0.2.180 |
 | A small grey spike at the catcher's knee | all | **Fixed** since 0.2.208 and 1.0.52: no spike in 33 recorded pitches |
-| Hair looks wrong in the player editor's close-up | since 1.0.24 | **Open** |
+| Hair looks wrong in the player editor's close-up | after 1.0.24 | Closed 2026-12-26: the owner no longer sees a fault. No change was made for it by itself |
 | Sound off after a phone call | once | Not seen again |
 | Real players with black skin | 1.0.22, once | Not seen again |
 
