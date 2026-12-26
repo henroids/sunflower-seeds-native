@@ -45,7 +45,8 @@ A project whose app needs nothing made on the PC needs no installer. Say so inst
 - Draw two mock-ups at the window's real size, with the app's real fonts, colours and logo, and let the owner choose. Build
   only the chosen one.
 - Take the look from that project's own app, not from this one.
-- What the window needs: a big line that says what happens now, a cell for each file, a row of steps with a percentage, one
+- What the window needs: a big line that says what happens now, a cell for each file with the name of the one picked (a long
+  name loses its middle, and pointing at it shows the whole path), a row of steps with a percentage, one
   main button, a button that opens the result, and a small log.
 
 ### 2. Name it after the app
