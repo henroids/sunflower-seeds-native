@@ -53,7 +53,7 @@ foreach ($line in $Art -split "`r?`n") {
 }
 $window = [Windows.Markup.XamlReader]::Parse($Layout)
 $ui = @{}
-foreach ($name in 'Header', 'CloseButton', 'SmallButton', 'Board', 'Logo', 'Now', 'Note', 'Cells', 'Innings', 'MainButton', 'OpenButton', 'BinBox', 'Log') { $ui[$name] = $window.FindName($name) }
+foreach ($name in 'Header', 'CloseButton', 'SmallButton', 'Board', 'Logo', 'DimLogo', 'Now', 'Note', 'Cells', 'Innings', 'MainButton', 'OpenButton', 'BinBox', 'Log') { $ui[$name] = $window.FindName($name) }
 foreach ($font in @{ Pixel = 'Silkscreen'; Led = 'VT323'; Sans = 'Space Grotesk' }.GetEnumerator()) {
   $family = New-Object Windows.Media.FontFamily -ArgumentList ([Uri]"$look\"), "./#$($font.Value), Segoe UI"
   $window.Resources[$font.Key] = $family.PSObject.BaseObject   # (WPF does not take PowerShell's wrapper of it)
@@ -64,7 +64,7 @@ function Picture([string]$name) {   # (read whole, so the file is not held open)
   return $b
 }
 $ui.Logo.Source = Picture 'seed.png'
-$window.Icon = $ui.Logo.Source
+$window.Icon = $ui.DimLogo.Source = $ui.Logo.Source
 
 # The bulb board: unlit bulbs over the whole page, and seeds that move across it one bulb at a time
 $pitch = 7.0
@@ -94,6 +94,19 @@ function Drift {
   }
 }
 Drift
+
+# The seed is lit while nothing runs. While it works it lights up from the bottom with the whole job, over a dim one, as on the app's loading screen
+# (PrepareCover.java). It never goes back, though each step counts from 0 again
+$Parts = 0, 0.05, 0.25, 0.45, 0.95, 1   # where each step begins (about: the graphics take the longest)
+$script:fill = 1.0; $script:lit = 1.0   # how far it is to be lit, and how far it is
+function Fill([double]$to) { if ($to -gt $script:fill) { $script:fill = $to } }
+function Glow {   # a little nearer with each tick
+  $gap = $script:fill - $script:lit
+  if ($gap -eq 0) { return }
+  $script:lit = $(if ([Math]::Abs($gap) -lt 0.004) { $script:fill } else { $script:lit + $gap * 0.15 })
+  $top = 99.5 - 80.5 * $script:lit   # the seed's own lowest and highest bulb in the picture
+  $ui.Logo.Clip = New-Object Windows.Media.RectangleGeometry -ArgumentList (New-Object Windows.Rect -ArgumentList 0, $top, 118, (118 - $top))
+}
 
 function AddText($panel, [string]$style, [string]$text) {
   $t = New-Object Windows.Controls.TextBlock -Property @{ Text = $text; Style = $window.Resources[$style] }
@@ -180,8 +193,12 @@ function Refresh {
   $ui.BinBox.IsEnabled = -not $busy -and -not $made
   if ($made) { $ui.BinBox.IsChecked = $false }
 }
-function Advance([int]$step) { if ($step -gt $script:step) { $script:step = $step; $script:share = '' } }
-function Share([double]$done, [double]$all) { if ($all -gt 0) { $script:share = '{0}%' -f [Math]::Min(99, [Math]::Floor(100 * $done / $all)) } }
+function Advance([int]$step) { if ($step -gt $script:step) { $script:step = $step; $script:share = ''; Fill $Parts[$step] } }
+function Share([double]$done, [double]$all) {
+  if ($all -le 0) { return }
+  $script:share = '{0}%' -f [Math]::Min(99, [Math]::Floor(100 * $done / $all))
+  Fill ($Parts[$script:step] + ($Parts[$script:step + 1] - $Parts[$script:step]) * [Math]::Min(1.0, $done / $all))   # (1.0: with a plain 1 PowerShell rounds the share)
+}
 $script:counting = $false   # the log's last line is a count: the next count takes its place
 function Say([string]$line, [bool]$count) {
   $text = $ui.Log.Text
@@ -198,7 +215,7 @@ function TakeLine([string]$line) {
     '^##MOVED (\w+) (.*)' { $script:moved[$Matches[1]] = $Matches[2]; return }
     '^##LACKS (.*)' { $script:lacks += $Matches[1]; return }
     '^##CHECKED (.*)' { $script:nup = $Matches[1]; return }
-    '^##DONE (.*)' { $script:ready = $Matches[1]; $script:step = 5; return }
+    '^##DONE (.*)' { $script:ready = $Matches[1]; Advance 5; return }
     '^\s*$' { return }
     '0x80370102|HCS_E_HYPERV_NOT_INSTALLED' { $script:why = 'Virtualization is off on this PC. Turn it on in its BIOS settings, then try again.'; break }
     '^  update v(\d+): .*\(chosen\)$' { $script:version = '1.0.{0}' -f [Math]::Floor([int]$Matches[1] / 65536); break }
@@ -238,7 +255,7 @@ function FirmwareOf([string]$path) {
 function Pick([string]$kind, [string]$path) {
   if ($kind -eq 'Game' -and $path -ne $files.Game) { $files.Update = '' }   # another game: the last one's update isn't its
   $files[$kind] = $path
-  $script:why = ''; $script:ready = ''; $script:version = ''; $script:step = -1
+  $script:why = ''; $script:ready = ''; $script:version = ''; $script:step = -1; $script:fill = 1.0
   Save; Refresh
 }
 function Save {   # (without the mark that Set-Content puts at the start of a UTF-8 file)
@@ -314,7 +331,7 @@ function InstallUbuntu {
 }
 function Start-Work {
   [IO.File]::WriteAllText((Join-Path $State 'make-game-files.sh'), ($Linux -replace "`r", '') + "`n")
-  $ui.Log.Text = ''; $script:counting = $false; $script:ready = ''; $script:why = ''; $script:step = 0; $script:share = ''; $script:version = ''; $script:nup = ''; $script:gone = $false; $script:lacks = @(); $script:moved = @{}
+  $ui.Log.Text = ''; $script:counting = $false; $script:ready = ''; $script:why = ''; $script:step = 0; $script:fill = 0.0; $script:share = ''; $script:version = ''; $script:nup = ''; $script:gone = $false; $script:lacks = @(); $script:moved = @{}
   Save
   $script:job = Start-Job -ScriptBlock $Behind -ArgumentList $Distro, $State
 }
@@ -357,7 +374,7 @@ $window.Add_Closing({
 $timer = New-Object Windows.Threading.DispatcherTimer -Property @{ Interval = [TimeSpan]::FromMilliseconds(100) }
 $timer.Add_Tick({
   $script:beat++
-  if ($window.WindowState -ne 'Minimized') { Drift }
+  if ($window.WindowState -ne 'Minimized') { Drift; Glow }
   if ($script:job -and $script:beat % 4 -eq 0) { Read-Work }
 })
 $timer.Start()
