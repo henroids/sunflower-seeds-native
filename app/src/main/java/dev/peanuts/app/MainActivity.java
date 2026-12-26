@@ -330,27 +330,34 @@ public final class MainActivity extends Activity {
         refresh();
     }
 
-    // PEANUTS begin: Home's status row on the scoreboard look, for MLB The Show 26, each cell a button: Crowd control (on / off), the console mode (Docked 1080p /
+    // PEANUTS begin: Home's status row on the scoreboard look, for the game played last (any year of the series), each cell a button: Crowd control (on / off), the console mode (Docked 1080p /
     // Handheld 720p), the GPU driver (the driver page: pick an installed one, install another) and the app's version (checks for an update)
     private View statusRow;
+    private String statusGame() {
+        Game last = null;
+        for (Game g : Game.load(this)) if (Profile.of(g.titleId) != null && (last == null || g.used > last.used)) last = g;
+        return last != null ? last.titleId : Profile.first().titleId;
+    }
     private View scoreboardStatus() {
-        String id = Prefs.MLB26;
-        View row = dev.peanuts.ui.Scoreboard.status(this, "CROWD CONTROL", crowdValue(id), "MODE", modeValue(id), "DRIVER", driverValue(id), "APP", BuildConfig.VERSION_NAME, "2ND\nSCREEN", screenValue(id));
+        String now = statusGame();   // each tap asks again: another year may have been played since
+        View row = dev.peanuts.ui.Scoreboard.status(this, "CROWD CONTROL", crowdValue(now), "MODE", modeValue(now), "DRIVER", driverValue(now), "APP", BuildConfig.VERSION_NAME, "2ND\nSCREEN", screenValue(now));
         dev.peanuts.ui.Scoreboard.tap(row, 0, v -> {
+            String id = statusGame();
             if (!Prefs.crowdGame(id)) return;
             Prefs.hideCrowd(this, id, !Prefs.hideCrowd(this, id)); dev.peanuts.ui.Scoreboard.value(row, 0, crowdValue(id));
         });
         dev.peanuts.ui.Scoreboard.tap(row, 1, v -> {
+            String id = statusGame();
             if (ScreenMode.fixed(id) != null) return;
             ScreenMode.set(this, id, 1 - ScreenMode.mode(this, id)); dev.peanuts.ui.Scoreboard.value(row, 1, modeValue(id));
         });
-        dev.peanuts.ui.Scoreboard.tap(row, 2, v -> dev.peanuts.ui.DriverActivity.openForGame(this, id, "MLB The Show 26"));
+        dev.peanuts.ui.Scoreboard.tap(row, 2, v -> { String id = statusGame(); dev.peanuts.ui.DriverActivity.openForGame(this, id, Profile.of(id).name); });
         dev.peanuts.ui.Scoreboard.tap(row, 3, v -> Updater.checkNow(this));
         // the second screen: Settings › Screens › Bottom screen on or off (dev.peanuts.ui.BottomScreen.turn). A device with one screen shows N/A, dimmed
         dev.peanuts.ui.Scoreboard.tap(row, 4, v -> {
             if (!dev.peanuts.companion.Companion.hasSecondDisplay(this)) return;
-            dev.peanuts.ui.BottomScreen.turn(this, id, !dev.peanuts.PeanutsPrefs.bottomScreen(this));
-            dev.peanuts.ui.Scoreboard.value(row, 4, screenValue(id));
+            dev.peanuts.ui.BottomScreen.turn(this, statusGame(), !dev.peanuts.PeanutsPrefs.bottomScreen(this));
+            dev.peanuts.ui.Scoreboard.value(row, 4, screenValue(statusGame()));
         });
         dev.peanuts.ui.Scoreboard.dim(row, 4, !dev.peanuts.companion.Companion.hasSecondDisplay(this));
         statusRow = row;
@@ -369,7 +376,7 @@ public final class MainActivity extends Activity {
     /** Back from the driver page or a game's settings: the row shows what is set now */
     private void statusRefresh() {
         if (statusRow == null) return;
-        String id = Prefs.MLB26;
+        String id = statusGame();
         dev.peanuts.ui.Scoreboard.value(statusRow, 0, crowdValue(id)); dev.peanuts.ui.Scoreboard.value(statusRow, 1, modeValue(id)); dev.peanuts.ui.Scoreboard.value(statusRow, 2, driverValue(id));
         dev.peanuts.ui.Scoreboard.value(statusRow, 4, screenValue(id));   // (changed in the game's Companion page or the side panel)
     }

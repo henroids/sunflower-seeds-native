@@ -612,14 +612,14 @@ public final class Prefs {
     static void instancedDraws(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey("vk_instance", titleId), on).commit(); }
     /** Game settings › Background pipelines (DM_VK_PSO_ASYNC): a pipeline the cache doesn't have yet is made on two background threads instead of on the frame,
      *  so a cold cache gives a short pop-in instead of a freeze (Bananza's heaviest area with an empty cache: worst frame 8.1 s → 3.7 s). On by default.
-     *  PEANUTS(sunflower): except MLB The Show 26, off: it bakes skin, faces and hair once into textures it keeps, and a bake whose pipeline is still being made is
+     *  PEANUTS(sunflower): except MLB The Show, off (found in 26; the other years are taken to do the same): it bakes skin, faces and hair once into textures it keeps, and a bake whose pipeline is still being made is
      *  skipped and not drawn again. Its own key, so an older saved "on" does not carry over */
-    static final String MLB26 = "0100AA7024094000";
+    static boolean theShow(String titleId) { Profile p = Profile.of(titleId); return p != null && p.name.startsWith("MLB The Show"); }
     static boolean psoAsync(Context c, String titleId) {
-        return MLB26.equalsIgnoreCase(titleId) ? of(c).getBoolean(gameKey("vk_pso_async2", titleId), false)
+        return theShow(titleId) ? of(c).getBoolean(gameKey("vk_pso_async2", titleId), false)
                 : of(c).getBoolean(gameKey("vk_pso_async", titleId), Recommend.bool(rec(c, titleId, Recommend.PSO_ASYNC), true));
     }
-    static void psoAsync(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey(MLB26.equalsIgnoreCase(titleId) ? "vk_pso_async2" : "vk_pso_async", titleId), on).commit(); }
+    static void psoAsync(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey(theShow(titleId) ? "vk_pso_async2" : "vk_pso_async", titleId), on).commit(); }
     /**
      * RAM saver (per game, off by default; from Anka Native, NOTICE.md): DM_MEM_FILEBACK=1 with DM_MEM_FILEBACK_KINDS=shader,texture for the host (shader-code pools are
      * file-backed for every game by default; this adds the texture kind), so the game's large write-once texture pools live in a file in the app's cache folder instead of anonymous memory: clean file pages the kernel drops instead of compressing them into

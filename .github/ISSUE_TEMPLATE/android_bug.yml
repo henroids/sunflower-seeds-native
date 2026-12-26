@@ -55,9 +55,9 @@ body:
   - type: input
     id: game
     attributes:
-      label: Game version
-      description: As the game's card shows it. Only update 1.0.19 of MLB The Show 26 runs.
-      placeholder: "1.0.19"
+      label: Game and version
+      description: The year, and the version as the game's card shows it. The front page lists the ones that run.
+      placeholder: "MLB The Show 26, 1.0.19"
     validations:
       required: true
   - type: input

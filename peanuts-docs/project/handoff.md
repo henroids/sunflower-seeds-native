@@ -9,7 +9,7 @@ and what was tried without success. Facts about the game itself are in its
 | | |
 |---|---|
 | **Official app** | `sunflower-v1.0.52`, branch `main`. Same code as test build 0.2.208 |
-| **Test app** | 0.2.209, branch `mlb-the-show-26` |
+| **Test app** | 0.2.210, branch `mlb-the-show-26` |
 | **Works** | Menus, exhibitions, Road to the Show, the player editor, on three devices |
 | **Waits for a test** | Nothing. The knee fix was seen on one catcher: look at others in passing |
 | **Base** | Peanuts Native `dev` of 2026-12-22 (`d90eb7bf5`). `engine/` is at 2026-12-25 (`4c2f71a9b`), without the reuse change of #2080 |
@@ -27,6 +27,8 @@ and sends logs and screenshots. The assistant writes the code, commits and build
   device only.
 - **Frame rates come from the logs.** He isn't asked to write them down.
 - **A new look is shown as a mock-up first,** with a choice of two.
+- **The app and the installer name no year.** What belongs to one year (its files, folders, pack, profile) keeps the year, so
+  that the years stay apart. A new year needs a profile in `games/`, and the builds then take it by its name.
 - **The app's own design everywhere:** the scoreboard look with bulb icons, and no peanuts in names, icons or texts.
 - **Clean code and current docs** with every change: remove what isn't used, and check every place that mentions a thing.
 - **Only his GitHub name** in the repository. No real name, address or device serial.
@@ -88,14 +90,15 @@ More, with builds and numbers: the [build history](build-history.md).
 
 1. **The catcher's knee: done in 0.2.208 and 1.0.52.** The game's step that moves clothing out from behind the gear also
    pulled it past the pad's edge into the air. `vka_spv_gear_push` changes the step for good. The game note has the details.
-2. **The wait for the graphics chip: under test in 0.2.209.** It looks as if the game starts a frame only when the
+2. **The wait for the graphics chip: under test since 0.2.209.** It looks as if the game starts a frame only when the
    chip is done with the last one, and the chip then stands idle until its first work arrives (about 2.9 ms a frame on
    the Duo). `DM_VK_FIRST_PART` sends that sooner. The test app turns it on and off every 6 seconds in this game
    (`DM_VK_FIRST_PART_AB`) and logs both sides once a minute, on lines with `first part test`. If it is faster, make
    it the game's default and take the test out; if not, take both out. The same line says what the game asks for: a
    sync, or an event and where in the frame it is signaled.
-3. **The Windows installer,** `Install-MLB-The-Show-26.cmd`: run against stand-ins for Windows and WSL only. It needs one run
-   on a real PC.
+3. **The Windows installer,** `MLB-The-Show-Setup.cmd`: its window is checked on GitHub's Windows with every change. A whole game
+   made with it on a person's PC is still to come. How it is built, and the guide for other projects:
+   [windows-installer.md](../development/windows-installer.md).
 4. **A full game on the Xperia** on the newer base.
 5. **Background pipelines** on again for this game, after a look at the skin.
 6. **Sound off after a phone call,** and **black skin of real players once.** Each seen once. Wait for a log.

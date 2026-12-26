@@ -1,6 +1,7 @@
 # Installing Sunflower Seeds Native, step by step
 
-From nothing to a running game, for anyone with their own copy of MLB The Show 26 for the Nintendo Switch.
+From nothing to a running game, for anyone with their own copy of MLB The Show for the Nintendo Switch.
+The app is made for any year of the game. Today it runs 26.
 You don't need to be a programmer: on the PC you copy a few lines into a window and wait.
 Plan an evening for the first time. Most of it is the PC working by itself.
 
@@ -9,7 +10,7 @@ no links to any. You bring your own, and your PC makes the rest from it, for you
 
 - [How it fits together](#how-it-fits-together)
 - [1. What you need](#1-what-you-need)
-- [The easy way on Windows: the installer](#the-easy-way-on-windows-the-installer)
+- [The easy way on Windows: MLB The Show Setup](#the-easy-way-on-windows-mlb-the-show-setup)
 - [2. Get the PC ready](#2-get-the-pc-ready)
 - [3. Check your game files](#3-check-your-game-files)
 - [4. Make the game files](#4-make-the-game-files)
@@ -84,26 +85,40 @@ Get the package for your chip and don't unpack the `.zip`. The app can also down
 | AYN Thor, Sony Xperia 1 V (Adreno 740) | **Turnip Gen8 V39** |
 | Retroid Pocket Duo (Adreno 722) | **Turnip Gen8 V39** |
 
-## The easy way on Windows: the installer
+## The easy way on Windows: MLB The Show Setup
 
 One file does steps 2 to 4 for you, without a line to type.
 
 > [!NOTE]
-> It is new and hasn't been run on a real Windows PC yet. If it stops, the steps below do the same by hand, and use what it
-> already finished.
+> Its window is checked on Windows with every change, but nobody has made a whole game with it yet. If it stops, the steps
+> below do the same by hand.
 
-1. Open [`Install-MLB-The-Show-26.cmd`](../../Install-MLB-The-Show-26.cmd) and click **Download raw file**, the arrow at the
-   top right.
+1. Open [`MLB-The-Show-Setup.cmd`](../../MLB-The-Show-Setup.cmd) and click **Download raw file**, the arrow at the top
+   right.
 2. Double-click the file. Windows may warn about a file from the internet: **More info**, then **Run anyway**.
-3. Does the big button say **Install Ubuntu, once**? Click it, say **Yes**, and restart the PC. If a black window asks for a
-   **user name** (small letters, no spaces) and a **password**, choose them. Then open the file again.
-4. Choose your **Game**, your **Update 1.0.19** and your **prod.keys**. If the game's file already holds the update, leave
-   that line empty.
-5. Click **Make the game files**. Keep the window open and the PC awake. The first time takes long. If you have to stop,
-   start it again later: it uses what is finished.
-6. When it says **Done**, click **Open the finished files**. The folder **Sunflower Roms** is ready to copy to your device as it
-   is, together with your `prod.keys` and your firmware. How to copy: [step 5](#5-copy-the-files-to-your-device). Then
-   go on with [step 6](#6-set-up-the-app).
+3. No Ubuntu on the PC yet? The big button then says **Install Ubuntu**. Click it and say **Yes**: Windows downloads and
+   installs it by itself, once. Restart the PC when it says so, and open the file again. If a black window asks for a **user
+   name** (small letters, no spaces) and a **password**, choose them.
+4. Click **Game**, **Update** and **prod.keys**, and choose your files. If the game's file already holds the update, leave
+   **Update** empty.
+5. Click **Make the game files**. It merges the game and its update into one `.nup`, checks it, and makes the pack. Keep the
+   window open and the PC awake. The first time takes long. The row of steps shows
+   how far it is. **Stop for now** ends it, and it goes on with what is finished the next time.
+6. When it says **Done**, click **Open the files**. The folder **Sunflower Roms** is ready to copy to your device as it is,
+   together with your `prod.keys` and your firmware. How to copy: [step 5](#5-copy-the-files-to-your-device). Then go on
+   with [step 6](#6-set-up-the-app).
+
+It works for every year of the game that the app supports, and puts each year into a folder of its own.
+
+**To free space on the PC,** tick **When the new .nup is checked, put my game and update files in the Recycle Bin** before you
+start. It is off unless you tick it, and it asks once more.
+
+- They go only after everything is done and the finished `.nup` was read whole and passed its check. If anything stops or
+  the check doesn't pass, they stay.
+- Only the game and update files you picked go. Your `prod.keys` stay.
+- Empty the Recycle Bin to get the space. Windows deletes files that are too big for it at once, so keep a copy of
+  your own first if these are the only ones.
+- The installer then goes on with the finished `.nup`. You can also pick a `.nup` as **Game** yourself.
 
 ## 2. Get the PC ready
 
@@ -319,7 +334,7 @@ The reason is in the last line that starts with `[RED]`.
 | Slow from the start | **Crowd control** is off |
 
 Still stuck? **Settings** › **Help** › **Share log** makes a file that says what happened. Then
-[report it](../../README.md#reporting-problems). Never attach the game, the
+[report it](../../README.md#report-a-problem). Never attach the game, the
 `.nup`, the pack, keys or firmware to anything.
 
 ## Removing it

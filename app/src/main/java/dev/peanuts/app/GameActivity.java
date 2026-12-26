@@ -723,11 +723,11 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         GameUpscaler.env(this, id, env);   // the Upscaler (Game settings, the in-game panel): the game's own upscaler and the present's scaling
         env.add(CrtFilter.line(this, id));   // the CRT filter (Settings › Display, Game settings, the in-game panel; CrtFilter)
         if (Prefs.drsGame(id)) { int[] drs = Prefs.DRS[Prefs.drs(this, id)]; env.add("DM_DRS=" + drs[0] + "," + drs[1]); }   // dynamic resolution range (Prefs.DRS)
-        // PEANUTS: MLB The Show 26 on the Retroid Pocket Duo (Adreno 722; recommended driver Turnip Gen8 V39). The driver's tiled (GMEM) rendering flickers player skin
+        // PEANUTS: MLB The Show on the Retroid Pocket Duo (found in 26; Adreno 722; recommended driver Turnip Gen8 V39). The driver's tiled (GMEM) rendering flickers player skin
         // black and back: drawn straight to memory (TU_DEBUG=sysmem) at no frame rate cost. Its compiler's preambles make menus and the batter's portrait flicker, and without
         // them alone vertices spike; without preambles and uniform-buffer promotion both are clean (IR3_SHADER_DEBUG=nopreamble,nouboopt, 2026-11-26). The pipeline cache
         // keeps a file of its own for those options (vka_pso.c); Mesa's own cache is off, so no shader compiled without them comes back from it. Other drivers ignore all three
-        if (Prefs.MLB26.equalsIgnoreCase(id) && android.os.Build.MODEL.contains("Retroid Pocket Duo")) {
+        if (Prefs.theShow(id) && android.os.Build.MODEL.contains("Retroid Pocket Duo")) {
             env.add("TU_DEBUG=sysmem"); env.add("IR3_SHADER_DEBUG=nopreamble,nouboopt"); env.add("MESA_SHADER_CACHE_DISABLE=true");
         }
         fpsModeAtStart = onScreen(Prefs.paceCap(this, id));   // what runs, a stored 120 on a 60 Hz display runs at 60 (fps_plan_120 then starts its 60 fps mode)
@@ -798,7 +798,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             if (hide) env.add("DM_VK_SKIP_VS=" + Prefs.crowdKeys(id));
             crowdNote = "Crowd control " + (hide ? "on: the crowd hidden" : "off: the crowd drawn");   // PEANUTS(sunflower): which the game started with, for the logs (noted with the frame generation line)
         }
-        if (BuildConfig.APPLICATION_ID.endsWith(".sunflowertest") && Prefs.crowdGame(id)) env.add("DM_VK_FIRST_PART_AB=6");   // PEANUTS(sunflower): the test app compares the GPU's earlier first part by itself, in MLB The Show 26 (vka_headtest.h)
+        if (BuildConfig.APPLICATION_ID.endsWith(".sunflowertest") && Prefs.crowdGame(id)) env.add("DM_VK_FIRST_PART_AB=6");   // PEANUTS(sunflower): the test app compares the GPU's earlier first part by itself (vka_headtest.h)
         env.add("DM_VK_PSO_ASYNC=" + (Prefs.psoAsync(this, id) ? 2 : 0));   // Game settings › Background pipelines (an env.txt line of the player's comes later and wins)
         if (Prefs.ramSaver(this, id)) { env.add("DM_MEM_FILEBACK=1"); env.add("DM_MEM_FILEBACK_KINDS=shader,texture"); }   // Game settings › RAM saver: texture pools in a file in TMPDIR, the cache folder (vka_mem.c "File-backed pools"); lines of env.txt or the game's own come later and win
         String padMap = Prefs.padMap(this, id);   // Button mapping (Game settings, Settings): wins over the label swap's A/B for the buttons it names

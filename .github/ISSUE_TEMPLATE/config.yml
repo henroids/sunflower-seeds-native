@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Install and use
     url: https://github.com/henroids/sunflower-seeds-native#install
-    about: What you need, and how to make the .nup, prepare MLB The Show 26 on a PC and play it.
+    about: What you need, and how to make the .nup, prepare MLB The Show on a PC and play it.
   - name: Questions and answers
     url: https://github.com/henroids/sunflower-seeds-native/blob/main/peanuts/docs/FAQ.md
     about: The app's screens, settings, GPU drivers and saves.
