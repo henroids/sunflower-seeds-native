@@ -148,34 +148,53 @@ MLB The Show in `games/`, and each year keeps its own folder, files, settings an
   Sony Xperia 1 V and a Retroid Pocket Duo (8 GB of RAM). See [Tested devices](#tested-devices).
 - **Your own** dump of MLB The Show 26 from your own Switch: the base game and update 1.0.19, as `.nsp` or `.xci` files.
 - **Your own** `prod.keys` and firmware dump from the same console.
-- A PC to prepare the game (Linux, or Windows with WSL). The app does not prepare games on the device.
+- A PC to make the game files: Windows 10 or 11, or Linux. The app does not make them on the device.
 
 Nobody from this project will ask you for keys or game files, and none are linked from here. Do not share a `.nup`,
 a pack or anything else made from your game.
 
 ## Install
 
-**New here? The [step-by-step guide](peanuts-docs/players/install-mlb-the-show.md) goes from an empty PC to the first
-game**, with every line to copy and what to do when something goes wrong. In short:
+You need [a device, your own game and its keys](#what-you-need), and a PC for the game files. The
+**[step-by-step guide](peanuts-docs/players/install-mlb-the-show.md)** has every click, and what to do when something goes wrong.
 
-**On Windows, [MLB The Show Setup](MLB-The-Show-Setup.cmd) does steps 1 and 2 for you**: download it, double-click it and pick
-your files ([how](peanuts-docs/players/install-mlb-the-show.md#the-easy-way-on-windows-mlb-the-show-setup)).
+### 1. Make the game files on your PC
 
-1. By hand: on the PC, set up the [packer's tools](peanuts-docs/players/install-mlb-the-show.md#2-get-the-pc-ready) once.
-2. Make the game files from your own copy. One command makes the `.nup` (base game and update together) and the pack:
+**On Windows: MLB The Show Setup (recommended).** Pick your files and wait. It installs what it needs, merges the game and its
+update into one `.nup`, checks it, and makes the pack.
 
-   ```sh
-   PEANUTS_PYTHON=~/peanuts-env/bin/python scripts/peanuts-build.sh "MLB26.nsp" "MLB26-update.nsp" --keys ~/prod.keys
-   ```
+<p align="center"><img src="peanuts-docs/images/mlb-the-show-setup.png" width="560" alt="The window of MLB The Show Setup, with every file chosen and ready to start"></p>
 
-   With the device connected over USB and `adb`, `--push` copies them to `/sdcard/Sunflower Roms/MLB The Show 26/`.
-3. Install the newest `sunflower-seeds-<version>.apk` from the
+1. Open **[MLB-The-Show-Setup.cmd](MLB-The-Show-Setup.cmd)** and click **Download raw file**, the arrow at the top right.
+2. Double-click it. If Windows warns: **More info**, then **Run anyway**.
+3. If the big button says **Install Ubuntu**, click it once and restart the PC when it asks.
+4. Choose your **Game**, **Update** and **prod.keys**, and click **Make the game files**.
+5. When it says **Done**, click **Open the files** and copy the folder **Sunflower Roms** to your device.
+
+<details>
+<summary><b>On Linux, or by hand</b></summary>
+
+Set up the [packer's tools](peanuts-docs/players/install-mlb-the-show.md#a-get-the-pc-ready) once. Then one command makes the `.nup`
+and the pack:
+
+```sh
+PEANUTS_PYTHON=~/peanuts-env/bin/python scripts/peanuts-build.sh "MLB26.nsp" "MLB26-update.nsp" --keys ~/prod.keys
+```
+
+With the device connected over USB and `adb`, `--push` copies them to `/sdcard/Sunflower Roms/MLB The Show 26/`.
+[Every step, line by line](peanuts-docs/players/install-mlb-the-show.md#making-the-game-files-by-hand).
+
+</details>
+
+### 2. Install the app on your device
+
+1. Install the newest `sunflower-seeds-<version>.apk` from the
    [Releases](https://github.com/henroids/sunflower-seeds-native/releases) page (tags `sunflower-v1.0.N`). Later the app
    finds its updates itself.
-4. In the app, allow file access, add your keys and firmware, and add the folder with the game. Then pick the driver in
-   **Settings** › **Graphics** › **GPU driver**.
+2. In the app, allow file access, add your keys and firmware, and add the folder with the game.
+3. Pick the driver in **Settings** › **Graphics** › **GPU driver**, and play.
 
-An update of the app that needs new game files says so in its notes: run the command again with the same files.
+An update of the app that needs new game files says so in its notes: make them again with the same files.
 
 ### Saves
 

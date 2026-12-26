@@ -106,10 +106,12 @@ A stand-in on Linux missed three of the faults above. GitHub's Windows machines 
 - **The front page (README):**
   - **Report a problem** near the top, right after the install tip: a link that opens a new report, what to put in it, and
     what never to attach (games, keys, firmware, made files). Move the old section, don't keep two, and correct links to it.
-  - The installer first in **Install**, with the steps by hand after it.
+  - **Install** starts with the installer as the recommended way: a picture of its window, the download link and the four or five
+    clicks. The steps by hand fold away under "On Linux, or by hand". The app's own installation follows as the second part.
   - A **Supported games** table: edition, title ID, version. The texts around it name the series.
-- **The install guide:** a section for the installer before the steps by hand, with every button named as the window
-  names it, and what Windows asks on the way.
+- **The install guide:** the installer is the main step, with every button named as the window names it, and what Windows asks on
+  the way. The steps by hand move behind the first run, in a part of their own. Add the installer's messages to the
+  troubleshooting table, and correct the step numbers and links.
 - **The report forms** (`.github/ISSUE_TEMPLATE`): ask for the game and its version, without one edition in the text.
 - **The project's notes:** the build history (one row, what changed), the hand-off page (how to change the installer, what is
   untested), the list of things never tested, and this guide linked from the index of its folder.
